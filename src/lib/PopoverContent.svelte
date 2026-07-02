@@ -1,61 +1,32 @@
 <script>
-  /**
-   * @type {any}
-   */
-  export let arrowColor;
-  /**
-   * @type {{ getBoundingClientRect: () => any; }}
-   */
-  export let targetRef;
-  /**
-   * @type {number}
-   */
-  export let zIndex;
-  /**
-   * @type {any}
-   */
-  export let arrow;
-  /**
-   * @type {string}
-   */
-  export let placement;
-  /**
-   * @type {any}
-   */
-  export let action;
-
-  /**
-   * @type {any}
-   */
-  export let preventDefault;
-  /**
-   * @type {any}
-   */
-  export let stopPropagation;
-  /**
-   * @type {any}
-   */
-  export let overlayColor;
+  let {
+    arrowColor,
+    targetRef,
+    zIndex,
+    arrow,
+    placement,
+    action,
+    preventDefault,
+    stopPropagation,
+    overlayColor,
+    onOpen,
+    onSetOpen,
+    children,
+  } = $props();
 
   import Overlay from "./PopoverOverlay.svelte";
-  import { onMount, createEventDispatcher } from "svelte";
+  import { onMount } from "svelte";
 
   /**
    * @type {HTMLDivElement}
    */
-  let contentRef;
+  let contentRef = $state();
   /**
    * @type {HTMLDivElement}
    */
-  let arrowRef;
-  let positionStyle = ``;
-  let arrowStyleProps = ``;
-
-  const dispatch = createEventDispatcher();
-
-  const setOpen = () => {
-    dispatch("setOpen", {});
-  };
+  let arrowRef = $state();
+  let positionStyle = $state(``);
+  let arrowStyleProps = $state(``);
 
   const calculate = () => {
     const targetBound = targetRef.getBoundingClientRect();
@@ -309,7 +280,7 @@
   onMount(() => {
     calculate();
 
-    dispatch("open");
+    onOpen?.();
   });
 </script>
 
@@ -318,7 +289,7 @@
   class="content"
   style="z-index: {zIndex + 10}; {positionStyle}"
 >
-  <slot />
+  {@render children?.()}
   {#if arrow}
     <div
       bind:this={arrowRef}
@@ -334,7 +305,7 @@
   {zIndex}
   {overlayColor}
   {action}
-  on:setOpen={setOpen}
+  {onSetOpen}
   {stopPropagation}
   {preventDefault}
 />

@@ -1,8 +1,8 @@
 <script>
   // atempt to pre-render not good
-  import { onMount, afterUpdate, onDestroy } from "svelte";
+  import { onMount, onDestroy } from "svelte";
   import { fade, fly } from "svelte/transition";
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { findLocaleMatch } from "$lib/stores"; // localization will be once the layout done
   import language from "$lib/store/language.json";
   // Menu items components
@@ -11,6 +11,8 @@
   import Search from "$lib/Search.svelte";
   import Logo from "$lib/Logo.svelte";
   import Moon from "$lib/Moon.svelte";
+
+  let { children } = $props();
 
   //export const prerender = true;
   // experiment
@@ -22,14 +24,14 @@
     width: 0,
   };
 
-  let open = false; // side menu
+  let open = $state(false); // side menu
   let pwd = ""; // password protected - not active for now
   let searchQuery = ""; // active searched value (will be dict with latest searched values)
-  let lang = {};
+  let lang = $state({});
   /**
    * @type {{ href: string; name: any; }[]}
    */
-  let routes;
+  let routes = $state();
   // https://nicobachner.com/sveltekit-theme-switch
 
   function handleSubmit() {
@@ -56,7 +58,7 @@
       return false;
     }
   }
-  let mainColor = "#1c62a8";
+  let mainColor = $state("#1c62a8");
   let color = "black";
   let bgColor = "white";
 
@@ -143,21 +145,21 @@
       {:then lang}
         <!-- Main menu items aka routes list -->
         <nav>
-          <a class="menu-logo" href="/" on:click={tgl} aria-label="H808E home">
+          <a class="menu-logo" href="/" onclick={tgl} aria-label="H808E home">
             <Logo />
           </a>
           {#each routes as route}
             <a
               href={route.href}
-              class:text-blue-300={route.href !== $page.route.id}
-              class:active={route.href === $page.route.id}
-              on:click={tgl}
+              class:text-blue-300={route.href !== page.route.id}
+              class:active={route.href === page.route.id}
+              onclick={tgl}
             >
               {route.name}
             </a>
           {/each}
-          <button on:click={switch_mode}> Switch mode </button>
-          <input type="color" bind:value={mainColor} on:change={select_color} />
+          <button onclick={switch_mode}> Switch mode </button>
+          <input type="color" bind:value={mainColor} onchange={select_color} />
         </nav>
       {:catch error}
         <p>oooo</p>
@@ -165,7 +167,7 @@
     </aside>
   {/if}
   <!-- This is where the page will be rendered -->
-  <slot />
+  {@render children()}
 </div>
 
 <style>

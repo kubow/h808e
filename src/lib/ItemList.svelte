@@ -1,5 +1,5 @@
 <script>
-  export let data_set = [];
+  let { data_set = [] } = $props();
 
   function getHref(item) {
     return item.href || item.ref || "";

@@ -4,9 +4,9 @@
   import ItemList from "$lib/ItemList.svelte";
   import { headerSearchQuery } from "$lib/stores";
 
-  export let data;
+  let { data } = $props();
 
-  let activeView = "text";
+  let activeView = $state("text");
 
   function normalize(value = "") {
     return value
@@ -16,10 +16,10 @@
       .replace(/[\u0300-\u036f]/g, "");
   }
 
-  $: hasListView = data.datasets.length > 0;
-  $: listItems = data.datasets.flatMap((dataset) => dataset.items);
-  $: searchTerm = normalize($headerSearchQuery);
-  $: filteredListItems = searchTerm
+  let hasListView = $derived(data.datasets.length > 0);
+  let listItems = $derived(data.datasets.flatMap((dataset) => dataset.items));
+  let searchTerm = $derived(normalize($headerSearchQuery));
+  let filteredListItems = $derived(searchTerm
     ? listItems.filter((item) =>
         normalize(
           [item.title, item.content, item.summary, item.href, item.ref]
@@ -27,12 +27,14 @@
             .join(" ")
         ).includes(searchTerm)
       )
-    : listItems;
-  $: isFilteringList = activeView === "list" && Boolean(searchTerm);
-  $: listCount = filteredListItems.length;
-  $: if (!data.html && hasListView) {
-    activeView = "list";
-  }
+    : listItems);
+  let isFilteringList = $derived(activeView === "list" && Boolean(searchTerm));
+  let listCount = $derived(filteredListItems.length);
+  $effect(() => {
+    if (!data.html && hasListView) {
+      activeView = "list";
+    }
+  });
 </script>
 
 <svelte:head>
@@ -65,14 +67,14 @@
             <button
               type="button"
               class:active={activeView === "text"}
-              on:click={() => (activeView = "text")}
+              onclick={() => (activeView = "text")}
             >
               Text
             </button>
             <button
               type="button"
               class:active={activeView === "list"}
-              on:click={() => (activeView = "list")}
+              onclick={() => (activeView = "list")}
             >
               List
             </button>

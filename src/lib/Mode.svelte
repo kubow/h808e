@@ -5,7 +5,7 @@
   }
 </script>
 
-<button on:click={toggle}> Switch me & Click me </button>
+<button onclick={toggle}> Switch me & Click me </button>
 
 <style>
   button {

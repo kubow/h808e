@@ -20,14 +20,16 @@
     { zone: "Pacific/Auckland", label: "Auckland", region: "New Zealand", offsetHint: "UTC+12 / UTC+13", points: "620,178 654,188 646,230 616,220", badgeX: 636, badgeY: 206 },
   ];
 
-  export let title = "Interactive time zone map";
-  export let eyebrow = "Time tool";
-  export let lede = "Click a zone overlay to inspect its current local time.";
-  export let showHero = true;
+  let {
+    title = "Interactive time zone map",
+    eyebrow = "Time tool",
+    lede = "Click a zone overlay to inspect its current local time.",
+    showHero = true,
+  } = $props();
 
-  let now = new Date();
+  let now = $state(new Date());
   let timer;
-  let selectedZone = "Europe/Prague";
+  let selectedZone = $state("Europe/Prague");
 
   function getOffsetLabel(zone, date) {
     const formatter = new Intl.DateTimeFormat("en-US", {
@@ -74,15 +76,15 @@
     }).format(date);
   }
 
-  $: overlays = ZONE_OVERLAYS.map((overlay) => ({
+  let overlays = $derived(ZONE_OVERLAYS.map((overlay) => ({
     ...overlay,
     time: formatTime(overlay.zone, now),
     date: formatDate(overlay.zone, now),
     offset: getOffsetLabel(overlay.zone, now),
-  }));
+  })));
 
-  $: activeOverlay =
-    overlays.find((overlay) => overlay.zone === selectedZone) ?? overlays[0];
+  let activeOverlay = $derived(
+    overlays.find((overlay) => overlay.zone === selectedZone) ?? overlays[0]);
 
   onMount(() => {
     timer = setInterval(() => {
@@ -149,8 +151,8 @@
             <polygon
               class:selected={overlay.zone === activeOverlay.zone}
               points={overlay.points}
-              on:click={() => (selectedZone = overlay.zone)}
-              on:keydown={(event) => {
+              onclick={() => (selectedZone = overlay.zone)}
+              onkeydown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
                   selectedZone = overlay.zone;
                 }
@@ -192,7 +194,7 @@
           <button
             type="button"
             class:active={overlay.zone === activeOverlay.zone}
-            on:click={() => (selectedZone = overlay.zone)}
+            onclick={() => (selectedZone = overlay.zone)}
           >
             {overlay.label}
           </button>

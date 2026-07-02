@@ -7,22 +7,22 @@
     { id: "plt_lon", label: "Pluto longitude" },
   ];
 
-  export let data;
+  let { data } = $props();
 
-  let selectedSeries = "jup_lon";
-  const sample = data.sample;
+  let selectedSeries = $state("jup_lon");
+  let sample = $derived(data.sample);
 
-  $: values = sample.map((entry) => Number(entry[selectedSeries]));
-  $: minValue = Math.min(...values);
-  $: maxValue = Math.max(...values);
-  $: range = Math.max(1, maxValue - minValue);
-  $: chartPath = sample
+  let values = $derived(sample.map((entry) => Number(entry[selectedSeries])));
+  let minValue = $derived(Math.min(...values));
+  let maxValue = $derived(Math.max(...values));
+  let range = $derived(Math.max(1, maxValue - minValue));
+  let chartPath = $derived(sample
     .map((entry, index) => {
       const x = (index / (sample.length - 1)) * 100;
       const y = 100 - ((Number(entry[selectedSeries]) - minValue) / range) * 100;
       return `${index === 0 ? "M" : "L"} ${x.toFixed(2)} ${y.toFixed(2)}`;
     })
-    .join(" ");
+    .join(" "));
 </script>
 
 <svelte:head>
@@ -56,7 +56,7 @@
           <button
             type="button"
             class:active={selectedSeries === option.id}
-            on:click={() => (selectedSeries = option.id)}
+            onclick={() => (selectedSeries = option.id)}
           >
             {option.label}
           </button>

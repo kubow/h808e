@@ -71,9 +71,9 @@
     return Math.round(value * power) / power;
   }
 
-  $: moon = getMoonData(date);
+  const moon = getMoonData(date);
 
-  $: details = [
+  const details = [
     moon.name,
     `${moon.isWaxing ? "Waxing" : "Waning"} phase`,
     `Illumination ${roundTo(moon.illumination)}%`,

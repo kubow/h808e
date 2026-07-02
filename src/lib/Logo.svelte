@@ -1,5 +1,5 @@
 <script>
-  export let compact = false;
+  let { compact = false } = $props();
 </script>
 
 <svg class:compact>

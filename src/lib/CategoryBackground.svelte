@@ -1,11 +1,13 @@
 <script>
   import { getCategoryTheme } from "$lib/h808";
 
-  export let code = "400";
-  export let title = "";
-  export let subtitle = "";
-  export let compact = false;
-  export let showLegend = undefined;
+  let {
+    code = "400",
+    title = "",
+    subtitle = "",
+    compact = false,
+    showLegend = undefined,
+  } = $props();
 
   function polygonPoints(sides, radius, cx, cy, rotation = 0) {
     return Array.from({ length: sides }, (_, index) => {
@@ -16,10 +18,10 @@
     }).join(" ");
   }
 
-  $: theme = getCategoryTheme(code);
-  $: legendVisible = showLegend ?? !compact;
-  $: nodeCount = compact ? Math.max(4, theme.density - 1) : theme.density + 2;
-  $: nodes = Array.from({ length: nodeCount }, (_, index) => {
+  let theme = $derived(getCategoryTheme(code));
+  let legendVisible = $derived(showLegend ?? !compact);
+  let nodeCount = $derived(compact ? Math.max(4, theme.density - 1) : theme.density + 2);
+  let nodes = $derived(Array.from({ length: nodeCount }, (_, index) => {
     const angle = ((theme.seed * (index + 3)) % 360) * (Math.PI / 180);
     const radius = 38 + index * (compact ? 12 : 16);
     const size = 8 + ((theme.seed + index * 11) % (compact ? 12 : 18));
@@ -36,7 +38,7 @@
       duration: `${theme.animationSeconds + index * 0.8}s`,
       delay: `${index * 0.45}s`,
     };
-  });
+  }));
 </script>
 
 <div

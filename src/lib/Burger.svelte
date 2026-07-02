@@ -1,11 +1,11 @@
 <script>
-  export let open = false;
+  let { open = $bindable(false) } = $props();
 </script>
 
 <!-- defines a CSS class `.open` when `open == true` -->
 <button
   class:open
-  on:click={() => {
+  onclick={() => {
     open = !open;
   }}
 >

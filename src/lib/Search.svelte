@@ -6,7 +6,7 @@
 
   const MAX_RESULTS = 8;
   let root;
-  let isOpen = false;
+  let isOpen = $state(false);
 
   function normalize(value = "") {
     return value
@@ -33,9 +33,9 @@
     );
   }
 
-  $: query = $headerSearchQuery?.trim() ?? "";
-  $: normalizedQuery = normalize(query);
-  $: results = normalizedQuery
+  let query = $derived($headerSearchQuery?.trim() ?? "");
+  let normalizedQuery = $derived(normalize(query));
+  let results = $derived(normalizedQuery
     ? enc
         .filter((entry) => buildSearchText(entry).includes(normalizedQuery))
         .slice(0, MAX_RESULTS)
@@ -45,8 +45,8 @@
           summary: entry.header || entry.kw_cz || entry.area_en || "",
           href: buildCategoryHref(entry.code),
         }))
-    : [];
-  $: showResults = isOpen && normalizedQuery && results.length > 0;
+    : []);
+  let showResults = $derived(isOpen && normalizedQuery && results.length > 0);
 
   function handleFocus() {
     isOpen = true;
@@ -87,15 +87,15 @@
       autocomplete="off"
       spellcheck="false"
       aria-label="Search H808E taxonomy and current list"
-      on:focus={handleFocus}
-      on:input={handleFocus}
-      on:keydown={handleKeydown}
+      onfocus={handleFocus}
+      oninput={handleFocus}
+      onkeydown={handleKeydown}
     />
 
     {#if showResults}
       <div class="search-results">
         {#each results as result}
-          <a class="search-result" href={result.href} on:click={handleSelect}>
+          <a class="search-result" href={result.href} onclick={handleSelect}>
             <span class="result-code">{result.code}</span>
             <span class="result-copy">
               <strong>{result.title}</strong>

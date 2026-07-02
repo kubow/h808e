@@ -6,13 +6,15 @@
 	const TYPE_OPTIONS = 'option';
 
 	// PROPS
-	export let value = 0;
-	export let placeholder = '';
-	export let type = '';
-	export let decimals = 0;
-	export let step = '';
-	export let options = [];
-	export let min = 0;
+	let {
+		value = $bindable(0),
+		placeholder = '',
+		type = '',
+		decimals = 0,
+		step = '',
+		options = [],
+		min = 0,
+	} = $props();
 
 	function round (n) {
 		return Math.round( n * Math.pow(10,decimals) ) / Math.pow(10,decimals); 
@@ -77,7 +79,7 @@
   }
 </style>
 
-<div class="wrapper" on:keydown={e => onKeydown(e)}>
+<div class="wrapper" onkeydown={e => onKeydown(e)}>
   {#if type !== TYPE_OPTIONS}
     {#if type === TYPE_DOLLAR}
       <span>$</span>

@@ -1,7 +1,7 @@
 <script>
   import CategoryBackground from "$lib/CategoryBackground.svelte";
 
-  export let items = [];
+  let { items = [] } = $props();
 </script>
 
 <section class="catalog">

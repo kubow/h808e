@@ -2,21 +2,14 @@
   /**
    * @type {any}
    */
-  export let zIndex;
-  export let action;
-  export let overlayColor = "rgba(0,0,0,0.5)";
-  /**
-   * @type {any}
-   */
-  export let preventDefault;
-  /**
-   * @type {any}
-   */
-  export let stopPropagation;
-
-  import { createEventDispatcher } from "svelte";
-
-  const dispatch = createEventDispatcher();
+  let {
+    zIndex,
+    action,
+    overlayColor = "rgba(0,0,0,0.5)",
+    preventDefault,
+    stopPropagation,
+    onSetOpen,
+  } = $props();
 
   const eventClick = (
     /** @type {{ preventDefault: () => void; stopPropagation: () => void; }} */ e
@@ -24,23 +17,24 @@
     if (preventDefault) e.preventDefault();
     if (stopPropagation) e.stopPropagation();
 
-    dispatch("setOpen", {});
+    onSetOpen?.();
   };
 
-  const onClick = action === "click" ? eventClick : null;
-  const onTouchEnd = action === "click" ? eventClick : null;
+  let onClick = $derived(action === "click" ? eventClick : null);
+  let onTouchEnd = $derived(action === "click" ? eventClick : null);
 
-  const onMouseEnter = action === "hover" ? eventClick : null;
+  let onMouseEnter = $derived(action === "hover" ? eventClick : null);
 </script>
 
 <div
   id="overlay"
   class="overlay"
-  on:mouseenter={onMouseEnter}
-  on:click={onClick}
-  on:touchend={onTouchEnd}
+  role="presentation"
+  onmouseenter={onMouseEnter}
+  onclick={onClick}
+  ontouchend={onTouchEnd}
   style="z-index: {zIndex}; background-color: {overlayColor}"
-/>
+></div>
 
 <style>
   .overlay {

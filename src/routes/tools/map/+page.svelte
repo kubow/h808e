@@ -1,10 +1,9 @@
 <script>
-  import { afterUpdate } from "svelte";
   import modelTopology from "$lib/store/model.json";
 
   const topologyObjectCount = Object.keys(modelTopology.objects ?? {}).length;
 
-  afterUpdate(() => {
+  $effect(() => {
     var dataMap = new dataMap({
       element: document.getElementById("container"),
       scope: "cze",

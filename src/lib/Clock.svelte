@@ -2,22 +2,22 @@
   import { onDestroy, onMount } from "svelte";
   import calendar from "$lib/store/calendar.json";
 
-  let date = new Date();
-  $: day = date.getDate();
-  $: month = date.getMonth() + 1;
-  $: year = date.getFullYear();
-  $: hour = date.getHours();
-  $: min = date.getMinutes();
-  $: sec = date.getSeconds();
-  $: dayDesc = `Je ${weekDay(date)} / ${weekNumber(date)}.týden / ${dayNumber(
+  let date = $state(new Date());
+  let day = $derived(date.getDate());
+  let month = $derived(date.getMonth() + 1);
+  let year = $derived(date.getFullYear());
+  let hour = $derived(date.getHours());
+  let min = $derived(date.getMinutes());
+  let sec = $derived(date.getSeconds());
+  let dayDesc = $derived(`Je ${weekDay(date)} / ${weekNumber(date)}.týden / ${dayNumber(
     date
-  )}. den v roce`;
+  )}. den v roce`);
 
   /**
    * @type {string[]}
    */
-  let today = [];
-  let dayOrNight = "AM";
+  let today = $state([]);
+  let dayOrNight = $state("AM");
   let interval;
 
   function pad(value) {
