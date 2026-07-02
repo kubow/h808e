@@ -1,0 +1,77 @@
+src/lib/Burger.svelte
+  s_64f29e7435e11a::t_5ea5189a49e040 2,8
+src/routes/tools/astro/+page.svelte
+  s_64f29e7435e11a::t_57c2785466e9aa 13
+  s_64f29e7435e11a::t_d38acdda8b9e14 59
+  s_64f29e7435e11a::t_28ba696ab7b53e 10,12,15-19,25
+src/lib/Logo.svelte
+  s_64f29e7435e11a::t_0bfe8ea36e398f 2
+src/routes/+layout.svelte
+  s_64f29e7435e11a::t_c828bdde7825d6 3
+  s_64f29e7435e11a::t_a31024eb5d69db 5,15-16,27,30,34
+  s_64f29e7435e11a::t_39d6bd01eb0192 61
+  s_64f29e7435e11a::t_dfa78319ff97a9 148,154-156,161-162,170
+src/lib/Mode.svelte
+  s_64f29e7435e11a::t_f3f3d3882c5cc7 8
+src/lib/PopoverContent.svelte
+  s_64f29e7435e11a::t_bb3ef16752695a 283,292,308
+  s_64f29e7435e11a::t_94b98800eb2ad5 2-15,18,23,27-29
+src/lib/CategoryBackground.svelte
+  s_64f29e7435e11a::t_d5cab482c8d0c5 4-10,21-24,41
+src/routes/[code=h808]/+page.svelte
+  s_64f29e7435e11a::t_4069aaec7144a2 77
+  s_64f29e7435e11a::t_0add9d3b2752e9 7,9,19-22,30-37
+  s_64f29e7435e11a::t_e88b5d252b5237 70
+src/lib/PopoverOverlay.svelte
+  s_64f29e7435e11a::t_e9abe62e57c671 23-24,26
+  s_64f29e7435e11a::t_0edd7ba41e1352 5-12,20,32-35,37
+src/routes/tools/map/+page.svelte
+  s_64f29e7435e11a::t_5d752fb57ae257 6
+src/lib/Clock.svelte
+  s_64f29e7435e11a::t_25eda85ded4c54 5-12,14,19-20
+src/lib/Moon.svelte
+  s_64f29e7435e11a::t_afe83b3329475f 74,76
+src/lib/Input.svelte
+  s_64f29e7435e11a::t_3dc26e713ac8a4 9-17
+  s_64f29e7435e11a::t_22ba7bebd8f104 82
+src/lib/TimeZoneMap.svelte
+  s_64f29e7435e11a::t_964c1caa819bc6 79,84,86-87
+  s_64f29e7435e11a::t_5c754027aeceac 154-155
+  s_64f29e7435e11a::t_264194ed616d8c 23-30,32
+  s_64f29e7435e11a::t_5264f66867b477 197
+src/lib/Search.svelte
+  s_64f29e7435e11a::t_13ceadc2956b1a 36-38,48-49
+  s_64f29e7435e11a::t_8e179f4fc7a6fd 9
+  s_64f29e7435e11a::t_5afe879a375543 90-92
+  s_64f29e7435e11a::t_405b288cf73946 98
+src/lib/Popover.svelte
+  s_64f29e7435e11a::t_12023e8efee97f 7-21,23-24,30
+  s_64f29e7435e11a::t_037ba90c722402 46-47,51-52
+  s_64f29e7435e11a::t_20166fc9cea273 60-63,65,69-70,81
+  s_64f29e7435e11a::t_4991f65f594594 5
+src/lib/CategoryCardGrid.svelte
+  s_64f29e7435e11a::t_e0f6107d8c461c 4
+src/lib/ItemList.svelte
+  s_64f29e7435e11a::t_e42971c8fd47f4 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.3",
+  "base_commit_sha": "6cac8091eaa9d186b60640c6f8d6e1ec67e9b489",
+  "prompts": {},
+  "humans": {
+    "h_0907ec034f4a17": {
+      "author": "kubow <kube.kubow@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_64f29e7435e11a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "42f6f6bf-ee76-4b29-b1f9-fc1cb0c6aad9",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "kubow <kube.kubow@gmail.com>"
+    }
+  }
+}
