@@ -1,94 +1,60 @@
 <script>
-  const DEFAULT_ZINDEX = 1000;
-  import { onMount } from "svelte";
-  import Content from "./PopoverContent.svelte";
-  let targetRef = $state();
+  // Built on the native Popover API + CSS anchor positioning instead of
+  // hand-rolled getBoundingClientRect math: the browser handles top-layer
+  // rendering, light-dismiss on outside click, and focus management for free.
+  const uid = $props.id();
 
   let {
     target,
     content,
-    action = "click",
-    zIndex = DEFAULT_ZINDEX,
-    arrow = true,
-    placement = "auto",
-    arrowColor = "",
-    overlayColor,
-    preventDefault = false,
-    stopPropagation = false,
+    placement = "bottom",
     open = $bindable(false),
     onOpen,
     onClose,
   } = $props();
 
-  const onContentOpen = () => {
-    onOpen?.();
-  };
-
-  const setOpen = () => {
-    open = !open;
-    if (!open) {
+  function handleToggle(event) {
+    open = event.newState === "open";
+    if (open) {
+      onOpen?.();
+    } else {
       onClose?.();
     }
-  };
-  const eventClick = (
-    /** @type {{ preventDefault: () => void; stopPropagation: () => void; }} */ e
-  ) => {
-    if (preventDefault) e.preventDefault();
-    if (stopPropagation) e.stopPropagation();
-    setOpen();
-  };
-  const eventMouseOut = ({ relatedTarget }) => {
-    if (relatedTarget.id === "overlay" && !open) {
-      setOpen();
-    }
-  };
-
-  let onTouchEnd = $derived(action === "click" ? eventClick : null);
-  let onClick = $derived(action === "click" ? eventClick : null);
-
-  const setOpenTrue = () => (open = true);
-
-  let onMouseOver = $derived(action === "hover" ? setOpenTrue : null);
-  let onMouseOut = $derived(action === "hover" ? eventMouseOut : null);
+  }
 </script>
 
-<div class="popover">
-  <div
-    bind:this={targetRef}
-    class="target"
-    style={open ? `z-index: ${zIndex + 10}` : ""}
-    onclick={onClick}
-    ontouchend={onTouchEnd}
-    onmouseover={onMouseOver}
-    onmouseout={onMouseOut}
-  >
-    {@render target?.(open)}
-  </div>
-  {#if open}
-    <Content
-      onOpen={onContentOpen}
-      onSetOpen={setOpen}
-      {placement}
-      {targetRef}
-      {zIndex}
-      {arrow}
-      {action}
-      {overlayColor}
-      {arrowColor}
-      {preventDefault}
-      {stopPropagation}
-    >
-      {@render content?.(open)}
-    </Content>
-  {/if}
+<button
+  type="button"
+  class="popover-target"
+  style={`anchor-name: --popover-anchor-${uid};`}
+  popovertarget={`popover-content-${uid}`}
+>
+  {@render target?.(open)}
+</button>
+
+<div
+  id={`popover-content-${uid}`}
+  class="popover-content"
+  popover="auto"
+  style={`position-anchor: --popover-anchor-${uid}; position-area: ${placement};`}
+  ontoggle={handleToggle}
+>
+  {@render content?.(open)}
 </div>
 
 <style>
-  .target {
+  .popover-target {
+    all: unset;
     display: inline-block;
-    position: relative;
+    cursor: pointer;
   }
-  .popover {
-    position: relative;
+
+  .popover-content {
+    position-try-fallbacks: flip-block, flip-inline;
+    margin: 0.4rem;
+    padding: 0;
+    border: none;
+    background: none;
+    overflow: visible;
   }
 </style>
