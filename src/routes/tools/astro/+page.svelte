@@ -1,28 +1,87 @@
 <script>
+  import { untrack } from "svelte";
+  import { base } from "$app/paths";
+  import Ribbon from "$lib/Ribbon.svelte";
+  import "dygraphs/dist/dygraph.css";
+
   const series = [
-    { id: "jup_lon", label: "Jupiter longitude" },
-    { id: "sat_lon", label: "Saturn longitude" },
-    { id: "urn_lon", label: "Uranus longitude" },
-    { id: "npt_lon", label: "Neptune longitude" },
-    { id: "plt_lon", label: "Pluto longitude" },
+    { id: "jup_lon", label: "Jupiter", color: "#f7b267" },
+    { id: "sat_lon", label: "Saturn", color: "#f4845f" },
+    { id: "urn_lon", label: "Uranus", color: "#6fd6ff" },
+    { id: "npt_lon", label: "Neptune", color: "#5b6ee1" },
+    { id: "plt_lon", label: "Pluto", color: "#c86bfa" },
   ];
 
-  let { data } = $props();
+  const LONG_RANGE_DATASETS = [
+    { id: "BC2", label: "10000-5000 BC", file: "planets_BC2.csv" },
+    { id: "BC1", label: "5000-0 BC", file: "planets_BC1.csv" },
+    { id: "AD1", label: "1-5000 AD", file: "planets_AD1.csv" },
+    { id: "AD2", label: "5001-10000 AD", file: "planets_AD2.csv" },
+  ];
 
-  let selectedSeries = $state("jup_lon");
-  let sample = $derived(data.sample);
+  // Quick jumps into a dataset with the range selector pre-zoomed, rather
+  // than a separate file - 2000-2050 is just a window inside AD1.
+  const PRESET_RANGES = [
+    { id: "2000-2050", label: "2000-2050 AD", dataset: "AD1", window: [2000, 2050] },
+  ];
 
-  let values = $derived(sample.map((entry) => Number(entry[selectedSeries])));
-  let minValue = $derived(Math.min(...values));
-  let maxValue = $derived(Math.max(...values));
-  let range = $derived(Math.max(1, maxValue - minValue));
-  let chartPath = $derived(sample
-    .map((entry, index) => {
-      const x = (index / (sample.length - 1)) * 100;
-      const y = 100 - ((Number(entry[selectedSeries]) - minValue) / range) * 100;
-      return `${index === 0 ? "M" : "L"} ${x.toFixed(2)} ${y.toFixed(2)}`;
-    })
-    .join(" "));
+  let selectedDataset = $state(LONG_RANGE_DATASETS[2].id); // 1-5000 AD
+  let dateWindow = $state(null);
+  let dygraphVisible = $state(series.map(() => true));
+  let dygraphChart;
+  let dygraphInstance;
+
+  function selectDataset(id) {
+    dateWindow = null;
+    if (selectedDataset === id) {
+      dygraphInstance?.updateOptions({ dateWindow: null });
+    } else {
+      selectedDataset = id;
+    }
+  }
+
+  function selectPreset(preset) {
+    dateWindow = preset.window;
+    if (selectedDataset === preset.dataset) {
+      dygraphInstance?.updateOptions({ dateWindow: preset.window });
+    } else {
+      selectedDataset = preset.dataset;
+    }
+  }
+
+  $effect(() => {
+    const dataset = LONG_RANGE_DATASETS.find((option) => option.id === selectedDataset);
+    let cancelled = false;
+
+    (async () => {
+      const { default: Dygraph } = await import("dygraphs");
+      if (cancelled) return;
+
+      dygraphInstance?.destroy();
+      dygraphInstance = new Dygraph(dygraphChart, `${base}/data/planets/${dataset.file}`, {
+        showRangeSelector: true,
+        rangeSelectorHeight: 40,
+        colors: series.map((option) => option.color),
+        visibility: untrack(() => dygraphVisible),
+        dateWindow: untrack(() => dateWindow),
+        legend: "follow",
+        labelsSeparateLines: true,
+        xlabel: "Year",
+        ylabel: "Geocentric longitude (°)",
+      });
+    })();
+
+    return () => {
+      cancelled = true;
+      dygraphInstance?.destroy();
+      dygraphInstance = undefined;
+    };
+  });
+
+  function toggleDygraphSeries(index) {
+    dygraphVisible[index] = !dygraphVisible[index];
+    dygraphInstance?.setVisibility(index, dygraphVisible[index]);
+  }
 </script>
 
 <svelte:head>
@@ -30,72 +89,66 @@
 </svelte:head>
 
 <section class="page">
-  <header class="hero">
-    <div>
-      <p class="eyebrow">Astronomy tools</p>
-      <h1>Planet data and chart entry point</h1>
-      <p class="lede">
-        This page is the astronomy tool hub. It links the calculator and keeps the
-        planet dataset ready for a future Dygraphs-based chart view.
-      </p>
-    </div>
-    <div class="actions">
-      <a href="/tools/calc">Open calculator</a>
-      <a href="/tools/calc">Open calculator tool</a>
-    </div>
-  </header>
+  <Ribbon
+    kicker={["Tools"]}
+    title="Astronomy"
+    description="Historical planet longitude data from precomputed datasets. For live positions computed right now instead, see the planets tool."
+    back={{ href: "/tools", label: "Go to list of tools" }}
+  />
 
   <section class="panel">
     <div class="panel-head">
       <div>
-        <h2>Chart preview</h2>
-        <p>Current lightweight preview from `src/lib/store/planets_test.json`.</p>
+        <h2>Long-range explorer</h2>
+        <p>
+          20,000 years of monthly longitude data across four datasets, with a
+          Dygraphs range selector for scrubbing and zooming. Pick a range and
+          the planets to plot.
+        </p>
       </div>
       <div class="series-switcher">
-        {#each series as option}
+        {#each PRESET_RANGES as preset}
           <button
             type="button"
-            class:active={selectedSeries === option.id}
-            onclick={() => (selectedSeries = option.id)}
+            class:active={selectedDataset === preset.dataset && dateWindow === preset.window}
+            onclick={() => selectPreset(preset)}
           >
-            {option.label}
+            {preset.label}
+          </button>
+        {/each}
+        {#each LONG_RANGE_DATASETS as dataset}
+          <button
+            type="button"
+            class:active={selectedDataset === dataset.id && !dateWindow}
+            onclick={() => selectDataset(dataset.id)}
+          >
+            {dataset.label}
           </button>
         {/each}
       </div>
     </div>
 
-    <div class="chart-shell">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="astro-line" x1="0%" x2="0%" y1="0%" y2="100%">
-            <stop offset="0%" stop-color="#f7b267"></stop>
-            <stop offset="100%" stop-color="#4f46e5"></stop>
-          </linearGradient>
-        </defs>
-        <path class="grid-line" d="M 0 20 H 100"></path>
-        <path class="grid-line" d="M 0 50 H 100"></path>
-        <path class="grid-line" d="M 0 80 H 100"></path>
-        <path class="series" d={chartPath}></path>
-      </svg>
+    <div class="series-switcher">
+      {#each series as option, index}
+        <button
+          type="button"
+          class:active={dygraphVisible[index]}
+          style={`--swatch: ${option.color}`}
+          onclick={() => toggleDygraphSeries(index)}
+        >
+          <span class="swatch"></span>
+          {option.label}
+        </button>
+      {/each}
     </div>
 
-    <div class="chart-meta">
-      <span>{sample[0].date}</span>
-      <span>{sample[sample.length - 1].date}</span>
-    </div>
-  </section>
+    <div class="dygraph-shell" bind:this={dygraphChart}></div>
 
-  <section class="panel">
-    <h2>Dygraphs hookup</h2>
-    <p>
-      The astronomy route now has a stable tool URL. When you add Dygraphs, this
-      page is the place to load it against the local planet JSON series.
+    <p class="hint">
+      Source: `static/data/planets/{LONG_RANGE_DATASETS.find((d) => d.id === selectedDataset)?.file}`,
+      a ~2.5MB CSV derived from the matching 30MB JSON via `npm run data:planets:csv`
+      - fetched by Dygraphs directly, never bundled or imported.
     </p>
-    <ul>
-      <li>Dataset: `src/lib/store/planets_test.json` for preview work</li>
-      <li>Long-range datasets: `planets_BC1.json`, `planets_BC2.json`, `planets_AD1.json`, `planets_AD2.json`</li>
-      <li>Immediate next step: replace the SVG preview with a dynamic Dygraphs mount</li>
-    </ul>
   </section>
 </section>
 
@@ -106,7 +159,6 @@
     padding: 1.5rem;
   }
 
-  .hero,
   .panel {
     display: grid;
     gap: 1rem;
@@ -116,38 +168,9 @@
     box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
   }
 
-  .hero {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-  }
-
-  .eyebrow {
-    margin: 0 0 0.35rem;
-    font-size: 0.8rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    opacity: 0.68;
-  }
-
-  .lede,
-  h1,
   h2,
   p {
     margin: 0;
-  }
-
-  .actions {
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
-
-  .actions a {
-    padding: 0.7rem 1rem;
-    border-radius: 999px;
-    background: var(--main-color);
-    color: white;
-    text-decoration: none;
   }
 
   .panel-head {
@@ -162,64 +185,42 @@
   }
 
   .series-switcher button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     border: 0;
     border-radius: 999px;
     padding: 0.55rem 0.9rem;
     background: rgba(15, 23, 42, 0.08);
     cursor: pointer;
     font: inherit;
+    opacity: 0.5;
   }
 
   .series-switcher button.active {
-    background: var(--main-color);
-    color: white;
+    background: rgba(15, 23, 42, 0.14);
+    opacity: 1;
   }
 
-  .chart-shell {
-    overflow: hidden;
+  .swatch {
+    display: inline-block;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--swatch);
+  }
+
+  .dygraph-shell {
+    min-height: 22rem;
+    padding: 1rem;
     border-radius: 1rem;
-    background:
-      radial-gradient(circle at top, rgba(247, 178, 103, 0.24), transparent 38%),
-      linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
-    aspect-ratio: 16 / 6;
+    background: white;
   }
 
-  .chart-shell svg {
-    width: 100%;
-    height: 100%;
-  }
-
-  .grid-line {
-    fill: none;
-    stroke: rgba(255, 255, 255, 0.14);
-    stroke-width: 0.35;
-  }
-
-  .series {
-    fill: none;
-    stroke: url(#astro-line);
-    stroke-width: 1.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .chart-meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    font-size: 0.85rem;
-    opacity: 0.72;
-  }
-
-  ul {
+  .hint {
     margin: 0;
-    padding-left: 1.2rem;
+    font-size: 0.8rem;
+    opacity: 0.64;
   }
 
-  @media (max-width: 720px) {
-    .hero {
-      grid-template-columns: 1fr;
-      align-items: start;
-    }
-  }
 </style>

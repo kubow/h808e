@@ -99,6 +99,16 @@ export function getCategoryLevel(value) {
   return "topic";
 }
 
+// One level up in the taxonomy: topic -> section -> main -> null.
+export function getParentCode(value) {
+  const code = normalizeCategoryCode(value);
+  const level = getCategoryLevel(code);
+
+  if (level === "main") return null;
+  if (level === "section") return `${code[0]}00`;
+  return `${code.slice(0, 2)}0`;
+}
+
 export function buildCategorySummary(entry) {
   return entry.header || entry.kw_cz || entry.kw_en || entry.folder || "";
 }

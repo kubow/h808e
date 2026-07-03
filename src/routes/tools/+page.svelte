@@ -1,4 +1,6 @@
 <script>
+  import Ribbon from "$lib/Ribbon.svelte";
+
   const tools = [
     {
       href: "/tools/calc",
@@ -8,7 +10,12 @@
     {
       href: "/tools/astro",
       title: "Astronomy",
-      summary: "Astronomy entry point with local planet datasets and chart preview.",
+      summary: "Historical planet longitude charts from precomputed long-range datasets.",
+    },
+    {
+      href: "/tools/planets",
+      title: "Planets",
+      summary: "Live-computed planet and moon positions for right now.",
     },
     {
       href: "/tools/map",
@@ -27,21 +34,35 @@
   <title>Tools</title>
 </svelte:head>
 
-<section class="tools">
-  {#each tools as tool}
-    <a class="tool" href={tool.href}>
-      <h2>{tool.title}</h2>
-      <p>{tool.summary}</p>
-    </a>
-  {/each}
+<section class="page">
+  <Ribbon
+    kicker={["Tools"]}
+    title="Tools"
+    description="Utility pages outside the main H808 taxonomy."
+    back={{ href: "/", label: "Overview" }}
+  />
+
+  <section class="tools">
+    {#each tools as tool}
+      <a class="tool" href={tool.href}>
+        <h2>{tool.title}</h2>
+        <p>{tool.summary}</p>
+      </a>
+    {/each}
+  </section>
 </section>
 
 <style>
+  .page {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
   .tools {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 1.5rem;
-    padding: 1.5rem;
   }
 
   .tool {
