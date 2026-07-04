@@ -1,7 +1,9 @@
 <script>
   // atempt to pre-render not good
-  import { onMount, onDestroy } from "svelte";
+  import "../app.css";
+  import { onMount } from "svelte";
   import { fade, fly } from "svelte/transition";
+  import { onNavigate } from "$app/navigation";
   import { page } from "$app/state";
   import { findLocaleMatch } from "$lib/stores"; // localization will be once the layout done
   import language from "$lib/store/language.json";
@@ -45,6 +47,10 @@
     open = !open;
     console.log(event);
   }
+
+  function close_menu() {
+    open = false;
+  }
   /**
    * @param {{ preventDefault: () => void; }} event
    */
@@ -58,35 +64,27 @@
       return false;
     }
   }
-  let mainColor = $state("#1c62a8");
-  let color = "black";
-  let bgColor = "white";
+  let themeControls = $state([
+    { label: "Menu bg", property: "--menu-background", value: "#1d5f8a" },
+    { label: "Menu text", property: "--menu-foreground", value: "#f8fafc" },
+    { label: "Ribbon bg", property: "--ribbon-background", value: "#1d2738" },
+    { label: "Ribbon text", property: "--ribbon-foreground", value: "#f8fafc" },
+    { label: "Panel bg", property: "--component-background", value: "#ffffff" },
+    { label: "Panel text", property: "--component-foreground", value: "#111827" },
+  ]);
 
   function switch_mode() {
-    color = color === "black" ? "white" : "black";
-    bgColor = bgColor === "white" ? "black" : "white";
-    document.documentElement.style.setProperty("--color", color);
-    document.documentElement.style.setProperty("--bg-color", bgColor);
-    document.documentElement.style.setProperty(
-      "--surface-color",
-      bgColor === "black" ? "#111827" : "#ffffff"
-    );
-    document.documentElement.style.setProperty(
-      "--surface-strong",
-      bgColor === "black" ? "#020617" : "#0f172a"
-    );
-    document.documentElement.style.setProperty(
-      "--surface-text",
-      bgColor === "black" ? "#f8fafc" : "#f8fafc"
-    );
+    document.documentElement.classList.toggle("dark");
   }
 
   /**
    * @param {{ target: { value: string; }; }} event
+   * @param {{ property: string; value: string; }} control
    */
-  function select_color(event) {
-    mainColor = event.target.value;
-    document.documentElement.style.setProperty("--main-color", mainColor);
+  function select_theme_color(event, control) {
+    control.value = event.target.value;
+    document.documentElement.style.setProperty(control.property, control.value);
+    close_menu();
   }
   /**
    * @param {any} dataset
@@ -112,6 +110,17 @@
     }
     return result;
   }
+
+  onNavigate((navigation) => {
+    if (!document.startViewTransition) return;
+
+    return new Promise((resolve) => {
+      document.startViewTransition(async () => {
+        resolve();
+        await navigation.complete;
+      });
+    });
+  });
 
   onMount(async () => {
     lang = await translate(language, "cz");
@@ -145,7 +154,7 @@
       {:then lang}
         <!-- Main menu items aka routes list -->
         <nav>
-          <a class="menu-logo" href="/" onclick={tgl} aria-label="H808E home">
+          <a class="menu-logo" href="/" onclick={close_menu} aria-label="H808E home">
             <Logo />
           </a>
           {#each routes as route}
@@ -153,13 +162,34 @@
               href={route.href}
               class:text-blue-300={route.href !== page.route.id}
               class:active={route.href === page.route.id}
-              onclick={tgl}
+              onclick={close_menu}
             >
               {route.name}
             </a>
           {/each}
-          <button onclick={switch_mode}> Switch mode </button>
-          <input type="color" bind:value={mainColor} onchange={select_color} />
+          <div class="theme-panel" aria-label="Theme controls">
+            <button
+              type="button"
+              onclick={() => {
+                switch_mode();
+                close_menu();
+              }}
+            >
+              Mode
+            </button>
+            <div class="theme-controls">
+              {#each themeControls as control}
+                <label>
+                  <span>{control.label}</span>
+                  <input
+                    type="color"
+                    bind:value={control.value}
+                    onchange={(event) => select_theme_color(event, control)}
+                  />
+                </label>
+              {/each}
+            </div>
+          </div>
         </nav>
       {:catch error}
         <p>oooo</p>
@@ -171,30 +201,8 @@
 </div>
 
 <style>
-  :root {
-    --color: black;
-    --bg-color: white;
-    --main-color: #1c62a8;
-    --surface-color: #ffffff;
-    --surface-strong: #0f172a;
-    --surface-text: #f8fafc;
-    --border-subtle: rgba(15, 23, 42, 0.12);
-    --header-height: 3.5rem;
-    --font-sans: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --font-size-0: 0.75rem;
-    --font-size-1: 0.875rem;
-    --font-size-2: 1rem;
-    --font-size-3: 1.125rem;
-  }
-  :global(body) {
-    margin: 0;
-    padding: 0;
-    font-family: var(--font-sans);
-    color: var(--color);
-    background-color: var(--bg-color);
-  }
   .app-shell {
-    background-color: var(--bg-color);
+    background-color: hsl(var(--background));
     min-height: 100vh;
   }
   .f-search {
@@ -216,57 +224,48 @@
   }
   nav {
     display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-around;
-    align-items: stretch;
-
-    margin: 12px;
-    font-size: x-large;
-    /* background-color: var(--bg-color); */
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: min(22rem, calc(100vw - 2rem));
+    margin: 0;
+    padding: 1rem;
+    font-size: var(--font-size-2);
   }
   .menu-logo {
     display: flex;
     justify-content: center;
     width: 100%;
-    padding: 1.25rem 1.5rem;
-    background: color-mix(in srgb, var(--main-color) 10%, white);
+    padding: 1rem;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--menu-background) 9%, transparent);
   }
   aside {
     position: absolute;
-    background-color: var(--bg-color);
-    /* width: 100%;
-    height: 100%; think about the stretch */
-    border-bottom: 1rem ridge var(--main-color);
-    border-right: 1rem solid var(--main-color);
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1),
-      0 4px 6px -4px rgb(0 0 0 / 0.1);
+    top: var(--header-height);
+    background-color: var(--component-background);
+    color: var(--component-foreground);
+    border-right: 1px solid var(--border-subtle);
+    box-shadow: 0 18px 42px rgb(15 23 42 / 0.18);
     left: -100%;
-    /*transition: left 0.3s ease-in-out; svelte code handles */
     z-index: 11;
   }
 
   a {
-    color: var(--color);
+    color: inherit;
     background-color: transparent;
-    text-underline-offset: auto;
-    padding: 3rem 5rem; /* 8px */
-    padding-right: 5rem; /* 8px */
-    flex-grow: 4;
-    flex-shrink: 2;
-    align-content: space-around;
-    align-items: baseline;
-    align-self: center;
+    text-decoration: none;
+    padding: 0.8rem 0.9rem;
+    border-radius: var(--radius);
   }
 
   a:hover,
   a:focus {
-    background-color: yellowgreen;
+    background-color: hsl(var(--accent) / 0.16);
     cursor: pointer;
   }
   a.active {
-    color: crimson;
-    background-color: aquamarine;
+    color: var(--menu-foreground);
+    background-color: var(--menu-background);
   }
   #menu {
     gap: 0.75rem;
@@ -275,25 +274,58 @@
     left: 0;
   }
   button {
-    border: none;
-    border-radius: 4px;
-    padding: 0.5rem;
-    text-transform: uppercase;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 0.55rem 0.75rem;
+    color: var(--component-foreground);
+    background: var(--component-background);
+    cursor: pointer;
   }
   #menu {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    background: var(--main-color);
+    background: var(--menu-background);
     padding: 0 0.5rem;
     margin: 0;
     min-height: var(--header-height);
-    color: var(--surface-text);
+    color: var(--menu-foreground);
+  }
+
+  .theme-panel,
+  .theme-controls {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .theme-panel {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .theme-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .theme-controls label {
+    display: grid;
+    gap: 0.35rem;
+    font-size: var(--font-size-0);
+    color: color-mix(in srgb, var(--component-foreground) 72%, transparent);
+  }
+
+  .theme-controls input {
+    width: 100%;
+    height: 2.25rem;
+    padding: 0.2rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    background: transparent;
   }
 
   .f-none {
     flex: none;
-    background: none;
+    background: transparent;
   }
 
   @media (max-width: 720px) {
