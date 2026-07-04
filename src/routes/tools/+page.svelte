@@ -4,8 +4,23 @@
   const tools = [
     {
       href: "/tools/calc",
-      title: "Planet Position Calculator",
-      summary: "Standalone calculator tool from the static asset bundle.",
+      title: "Calculator",
+      summary: "Basic expression calculator for quick arithmetic.",
+    },
+    {
+      href: "/tools/color",
+      title: "Color Picker",
+      summary: "Hex code selector with a native color picker and reusable swatches.",
+    },
+    {
+      href: "/tools/qr-code",
+      title: "QR Code Generator",
+      summary: "Generate QR codes for text, URLs, email, phone, SMS, and WiFi.",
+    },
+    {
+      href: "/tools/whiteboard",
+      title: "Whiteboard",
+      summary: "Multi-board sketching canvas with drawing tools and local persistence.",
     },
     {
       href: "/tools/astro",
@@ -36,9 +51,8 @@
 
 <section class="page">
   <Ribbon
-    kicker={["Tools"]}
+    kicker={[{ label: "Tools" }]}
     title="Tools"
-    description="Utility pages outside the main H808 taxonomy."
     back={{ href: "/", label: "Overview" }}
   />
 
@@ -69,11 +83,11 @@
     display: grid;
     gap: 0.75rem;
     padding: 1.25rem;
-    border-radius: 1rem;
+    border-radius: var(--radius);
     text-decoration: none;
-    color: inherit;
-    background: rgba(255, 255, 255, 0.72);
-    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+    color: var(--component-foreground);
+    background: var(--component-background);
+    box-shadow: inset 0 0 0 1px var(--border-subtle);
   }
 
   .tool h2,

@@ -1,25 +1,25 @@
 <script>
   function toggle() {
-    window.document.body.classList.toggle("dark-mode");
-    console.log("switching mode");
+    document.documentElement.classList.toggle("dark");
   }
 </script>
 
-<button onclick={toggle}> Switch me & Click me </button>
+<button type="button" onclick={toggle}>Mode</button>
 
 <style>
   button {
-    background-color: var(--main-color);
-    color: var(--surface-text);
-    border: none;
-    border-radius: 4px;
-    padding: 0.5rem;
-    text-transform: uppercase;
+    background-color: var(--menu-background);
+    color: var(--menu-foreground);
+    border: 1px solid color-mix(in srgb, var(--menu-foreground) 18%, transparent);
+    border-radius: var(--radius);
+    padding: 0.55rem 0.75rem;
     font-family: var(--font-sans);
     font-size: var(--font-size-1);
+    cursor: pointer;
   }
-  :global(body.dark-mode) button {
-    background-color: color-mix(in srgb, var(--main-color) 70%, black);
-    color: var(--surface-text);
+
+  button:hover,
+  button:focus-visible {
+    background-color: color-mix(in srgb, var(--menu-background) 86%, black);
   }
 </style>

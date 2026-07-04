@@ -28,7 +28,7 @@
       class="moonDisplay"
       href="/tools/astro"
       aria-label="Open astronomy tool"
-      style={`background-image:url(${moon.image})`}
+      style={`--moon-mask: url("${moon.image}")`}
     >
       <span class="moonTip">
         {#each details as line}
@@ -46,8 +46,6 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background-repeat: no-repeat;
-    background-position: center;
   }
 
   section {
@@ -68,11 +66,19 @@
     display: block;
     width: 100%;
     min-height: 50px;
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
+    color: var(--menu-foreground);
     text-decoration: none;
     cursor: pointer;
+  }
+
+  .moonDisplay::before {
+    content: "";
+    display: block;
+    width: 2.35rem;
+    aspect-ratio: 1;
+    background: currentColor;
+    -webkit-mask: var(--moon-mask) center / contain no-repeat;
+    mask: var(--moon-mask) center / contain no-repeat;
   }
 
   .moonTip {
@@ -82,13 +88,13 @@
     top: calc(100% + 0.35rem);
     margin: 3px;
     padding: 10px;
-    border-radius: 0.75rem;
+    border-radius: var(--radius);
     min-width: max-content;
-    background: var(--surface-strong);
-    color: var(--surface-text);
+    background: var(--component-background);
+    color: var(--component-foreground);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
     pointer-events: none;
-    border: 1px solid color-mix(in srgb, var(--surface-text) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--component-foreground) 14%, transparent);
   }
 
   .moonDisplay:hover .moonTip {

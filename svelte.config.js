@@ -16,7 +16,7 @@ const config = {
 			strict: true
 		}),
 		prerender: {
-			entries: ['/', '/tools', '/tools/astro', '/tools/calc', '/tools/map', '/tools/time'],
+			entries: ['/', '/tools', '/tools/astro', '/tools/calc', '/tools/map', '/tools/planets', '/tools/time'],
 			handleHttpError: ({ path, status }) => {
 				if (status === 404 && /^\/assets\/\d{3}\.md$/i.test(path)) {
 					return;

@@ -54,6 +54,7 @@
 
   function handleSelect() {
     isOpen = false;
+    headerSearchQuery.set("");
   }
 
   function handleKeydown(event) {
@@ -128,13 +129,13 @@
   .search-input {
     display: block;
     width: 100%;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: var(--radius);
+    border: 1px solid color-mix(in srgb, var(--menu-foreground) 38%, transparent);
     padding: 0.7rem 1rem;
     font-size: var(--font-size-2);
     font-family: var(--font-sans);
-    color: white;
-    background: rgba(9, 17, 31, 0.72);
+    color: var(--menu-foreground);
+    background: color-mix(in srgb, var(--menu-background) 72%, black);
     box-shadow: 0 8px 18px rgba(3, 8, 18, 0.16);
     box-sizing: border-box;
     appearance: none;
@@ -144,13 +145,13 @@
 
   .search-input:focus,
   .search-input:focus-visible {
-    border-color: rgba(255, 255, 255, 0.58);
-    background: rgba(9, 17, 31, 0.82);
+    border-color: color-mix(in srgb, var(--menu-foreground) 58%, transparent);
+    background: color-mix(in srgb, var(--menu-background) 82%, black);
     box-shadow: 0 8px 18px rgba(3, 8, 18, 0.2);
   }
 
   .search-input::placeholder {
-    color: rgba(255, 255, 255, 0.68);
+    color: color-mix(in srgb, var(--menu-foreground) 68%, transparent);
   }
 
   .search-input::-webkit-search-decoration,
@@ -178,11 +179,12 @@
     display: grid;
     gap: 0.35rem;
     padding: 0.5rem;
-    border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--radius);
+    color: var(--component-foreground);
+    background: var(--component-background);
     box-shadow:
       0 18px 36px rgba(15, 23, 42, 0.2),
-      inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+      inset 0 0 0 1px var(--border-subtle);
   }
 
   .search-result {
@@ -191,14 +193,14 @@
     gap: 0.8rem;
     align-items: start;
     padding: 0.7rem 0.8rem;
-    border-radius: 0.85rem;
-    color: #0f172a;
+    border-radius: calc(var(--radius) - 0.125rem);
+    color: inherit;
     text-decoration: none;
   }
 
   .search-result:hover,
   .search-result:focus {
-    background: rgba(28, 98, 168, 0.1);
+    background: color-mix(in srgb, var(--menu-background) 10%, transparent);
   }
 
   .result-code {
@@ -207,10 +209,10 @@
     justify-content: center;
     min-width: 3rem;
     padding: 0.2rem 0.5rem;
-    border-radius: 999px;
-    background: rgba(28, 98, 168, 0.12);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--menu-background) 12%, transparent);
     font-size: var(--font-size-0);
-    letter-spacing: 0.08em;
+    letter-spacing: 0;
   }
 
   .result-copy {

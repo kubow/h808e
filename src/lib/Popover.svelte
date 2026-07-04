@@ -44,17 +44,29 @@
 
 <style>
   .popover-target {
-    all: unset;
-    display: inline-block;
+    display: inline-flex;
+    border: 0;
+    border-radius: var(--radius);
+    padding: 0;
+    color: inherit;
+    background: transparent;
     cursor: pointer;
+  }
+
+  .popover-target:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   .popover-content {
     position-try-fallbacks: flip-block, flip-inline;
     margin: 0.4rem;
     padding: 0;
-    border: none;
-    background: none;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    color: hsl(var(--popover-foreground));
+    background: hsl(var(--popover));
+    box-shadow: 0 18px 36px rgb(15 23 42 / 0.18);
     overflow: visible;
   }
 </style>

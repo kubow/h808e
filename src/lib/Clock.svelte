@@ -129,7 +129,7 @@
     display: inline-flex;
     margin: auto;
     width: 100%;
-    background: none;
+    background: transparent;
   }
   .clockDisplay {
     justify-content: center;
@@ -138,34 +138,34 @@
     font-size: 0.82rem;
     line-height: 1;
     font-family: ui-monospace, "SFMono-Regular", "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
-    background: color-mix(in srgb, var(--surface-strong) 92%, black);
-    border-radius: 999px;
-    color: var(--surface-text);
+    background: color-mix(in srgb, var(--menu-background) 88%, black);
+    border-radius: var(--radius);
+    color: var(--menu-foreground);
     text-align: center;
     white-space: nowrap;
     padding: 0.52rem 0.5rem;
     margin: 0;
     min-width: 5.6rem;
-    border: 1px solid color-mix(in srgb, var(--surface-text) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--menu-foreground) 14%, transparent);
     font-variant-numeric: tabular-nums;
     text-decoration: none;
     cursor: pointer;
   }
   .meridiem {
     font-size: 0.62rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0;
     opacity: 0.72;
   }
   .tooltip-wrapper {
     position: absolute;
     visibility: hidden;
-    background: var(--surface-strong);
-    color: var(--surface-text);
+    background: var(--component-background);
+    color: var(--component-foreground);
     right: 0;
     top: calc(100% + 0.35rem);
     margin: 3px;
     padding: 10px;
-    border-radius: 0.75rem;
+    border-radius: var(--radius);
     min-width: max-content;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
     pointer-events: none;
@@ -183,6 +183,6 @@
   .tooltip-date {
     margin-bottom: 0.45rem;
     padding-bottom: 0.45rem;
-    border-bottom: 1px solid color-mix(in srgb, var(--surface-text) 16%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--component-foreground) 16%, transparent);
   }
 </style>

@@ -1,45 +1,46 @@
 <script>
-  import modelTopology from "$lib/store/model.json";
+  import Ribbon from "$lib/Ribbon.svelte";
+  import Button from "$lib/ui/Button.svelte";
+  import Card from "$lib/ui/Card.svelte";
 
-  const topologyObjectCount = Object.keys(modelTopology.objects ?? {}).length;
+  const MAP_URL =
+    "https://umap.openstreetmap.fr/en/map/czech_places_435461?scaleControl=false&miniMap=false&scrollWheelZoom=false&zoomControl=true&allowEdit=false&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=undefined&captionBar=false";
 
-  $effect(() => {
-    var dataMap = new dataMap({
-      element: document.getElementById("container"),
-      scope: "cze",
-      projection: "mercator",
-      responsive: true,
-      fills: {
-        defaultFill: "rgba(23,22,56,0.5)",
-      },
-      geographyConfig: {
-        hideAntarctica: true,
-        highlightOnHover: true,
-        popupOnHover: true,
-      },
-      setProjection: function (element) {
-        projection = d3.geo
-          .mercator()
-          .center([14.5, 50.12])
-          .rotate([0, 0])
-          .scale(25000 / 4)
-          .translate([350, 225]);
-        path = d3.geo.path().projection(projection);
+  let embedLoaded = $state(false);
+  let topologySummary = $state(null);
+  let topologyLoading = $state(false);
+  let topologyError = $state("");
 
-        return { path: path, projection: projection };
-      },
-      fills: {
-        defaultFill: "#f0af0a",
-        lt50: "rgba(0,244,244,0.9)",
-        gt50: "red",
-      },
+  function loadEmbed() {
+    embedLoaded = true;
+  }
 
-      data: {
-        "071": { fillKey: "lt50" },
-        "001": { fillKey: "gt50" },
-      },
-    });
-  });
+  async function loadTopologySummary() {
+    if (topologyLoading || topologySummary) return;
+
+    topologyLoading = true;
+    topologyError = "";
+
+    try {
+      const module = await import("$lib/store/model.json");
+      const topology = module.default;
+      const collections = Object.entries(topology.objects ?? {});
+      const geometryCount = collections.reduce(
+        (total, [, collection]) => total + (collection.geometries?.length ?? 0),
+        0
+      );
+
+      topologySummary = {
+        collections: collections.length,
+        geometries: geometryCount,
+        arcs: topology.arcs?.length ?? 0,
+      };
+    } catch (error) {
+      topologyError = error.message || "Unable to load topology data.";
+    } finally {
+      topologyLoading = false;
+    }
+  }
 </script>
 
 <svelte:head>
@@ -47,34 +48,82 @@
 </svelte:head>
 
 <section class="page">
-  <header>
-    <h1>Maps</h1>
-    <p>Geographic tools and map experiments collected under the tools section.</p>
-  </header>
+  <Ribbon
+    kicker={[{ label: "Tools" }]}
+    title="Maps"
+    back={{ href: "/tools", label: "Tools" }}
+  />
 
-  <section class="panel">
-    <h2>Embedded map</h2>
-    <iframe
-      title="mapa"
-      width="100%"
-      height="300"
-      frameborder="0"
-      allowfullscreen="false"
-      src="//umap.openstreetmap.fr/en/map/czech_places_435461?scaleControl=false&miniMap=false&scrollWheelZoom=false&zoomControl=true&allowEdit=false&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=undefined&captionBar=false"
-    ></iframe>
-  </section>
+  <div class="layout">
+    <Card class="map-card" variant="panel" padding="none">
+      <div class="map-shell">
+        {#if embedLoaded}
+          <iframe
+            title="Czech places map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+            src={MAP_URL}
+          ></iframe>
+        {:else}
+          <div class="map-placeholder">
+            <div>
+              <p class="eyebrow">External Map</p>
+              <h2>Czech Places</h2>
+            </div>
+            <div class="map-actions">
+              <Button onclick={loadEmbed}>Load Map</Button>
+              <Button variant="outline" href={MAP_URL} target="_blank">Open Full Map</Button>
+            </div>
+          </div>
+        {/if}
+      </div>
+    </Card>
 
-  <section class="panel">
-    <h2>GeoJSON / TopoJSON experiments</h2>
-    <p>Leaflet and OpenLayers variants are still disabled, but the dataset is kept in the app.</p>
-    <p>Loaded topology objects: {topologyObjectCount} collections.</p>
-  </section>
+    <aside class="sidebar">
+      <Card class="info-card" variant="panel">
+        <div>
+          <p class="eyebrow">Local Data</p>
+          <h2>Topology Model</h2>
+        </div>
 
-  <section class="panel">
-    <h2>D3 map experiment</h2>
-    <p>A custom D3 map surface can live here when the renderer is re-enabled.</p>
-    <div id="container"></div>
-  </section>
+        {#if topologySummary}
+          <dl class="stats">
+            <div>
+              <dt>Collections</dt>
+              <dd>{topologySummary.collections}</dd>
+            </div>
+            <div>
+              <dt>Geometries</dt>
+              <dd>{topologySummary.geometries}</dd>
+            </div>
+            <div>
+              <dt>Arcs</dt>
+              <dd>{topologySummary.arcs}</dd>
+            </div>
+          </dl>
+        {:else}
+          <p class="muted">Deferred until requested.</p>
+        {/if}
+
+        {#if topologyError}
+          <p class="error">{topologyError}</p>
+        {/if}
+
+        <Button variant="outline" disabled={topologyLoading || topologySummary} onclick={loadTopologySummary}>
+          {topologyLoading ? "Loading..." : topologySummary ? "Loaded" : "Load Summary"}
+        </Button>
+      </Card>
+
+      <Card class="info-card" variant="panel">
+        <div>
+          <p class="eyebrow">Renderer</p>
+          <h2>D3 Experiment</h2>
+        </div>
+        <p class="muted">Disabled: missing renderer libraries.</p>
+      </Card>
+    </aside>
+  </div>
 </section>
 
 <style>
@@ -84,27 +133,141 @@
     padding: 1.5rem;
   }
 
-  .panel {
+  .layout {
     display: grid;
-    gap: 0.75rem;
-    padding: 1.25rem;
-    border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.78);
-    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+    gap: 1rem;
+    align-items: start;
   }
 
-  h1,
+  :global(.map-card),
+  :global(.info-card) {
+    min-width: 0;
+  }
+
+  .map-shell {
+    position: relative;
+    min-height: clamp(24rem, 64vh, 46rem);
+    overflow: hidden;
+    border-radius: var(--radius);
+    background:
+      linear-gradient(90deg, color-mix(in srgb, hsl(var(--primary)) 14%, transparent) 1px, transparent 1px),
+      linear-gradient(color-mix(in srgb, hsl(var(--primary)) 12%, transparent) 1px, transparent 1px),
+      color-mix(in srgb, var(--component-background) 88%, hsl(var(--primary)) 12%);
+    background-size: 42px 42px;
+  }
+
+  iframe {
+    width: 100%;
+    height: clamp(24rem, 64vh, 46rem);
+    border: 0;
+    display: block;
+  }
+
+  .map-placeholder {
+    min-height: inherit;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    color: var(--component-foreground);
+    background: linear-gradient(
+      135deg,
+      transparent 0 48%,
+      color-mix(in srgb, hsl(var(--accent)) 28%, transparent) 48% 52%,
+      transparent 52%
+    );
+  }
+
+  .map-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  .sidebar,
+  :global(.info-card) {
+    display: grid;
+    gap: 1rem;
+  }
+
   h2,
-  p {
+  p,
+  dl {
     margin: 0;
   }
 
-  #container {
-    padding-top: 2em;
-    display: flex;
-    justify-content: space-around;
-    align-items: stretch;
-    width: 100%;
-    height: 250px;
+  h2 {
+    font-size: clamp(1.35rem, 2vw, 2rem);
+    letter-spacing: 0;
+  }
+
+  .eyebrow {
+    color: hsl(var(--primary));
+    font-size: var(--font-size-1);
+    font-weight: 750;
+    text-transform: uppercase;
+  }
+
+  .muted {
+    color: color-mix(in srgb, var(--component-foreground) 68%, transparent);
+    line-height: 1.55;
+  }
+
+  .error {
+    color: hsl(var(--destructive));
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .stats div {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    border-radius: calc(var(--radius) - 0.2rem);
+    background: color-mix(in srgb, var(--component-foreground) 6%, transparent);
+  }
+
+  dt {
+    color: color-mix(in srgb, var(--component-foreground) 58%, transparent);
+    font-size: var(--font-size-0);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--font-size-4);
+    font-weight: 750;
+  }
+
+  @media (max-width: 920px) {
+    .page {
+      padding: 1rem;
+    }
+
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    .map-placeholder {
+      align-items: flex-start;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .map-actions {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .stats {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

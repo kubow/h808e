@@ -19,14 +19,26 @@
 
 <style>
   button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
     z-index: 20;
-    background: none;
-    border: none;
-    outline: none !important;
-    box-shadow: none !important;
+    color: inherit;
+    background: transparent;
+    border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+
+  button:hover,
+  button:focus-visible {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    outline: none;
   }
   svg {
-    margin: 0px;
+    margin: 0;
     min-height: 24px;
     transition: transform 0.3s ease-in-out;
   }

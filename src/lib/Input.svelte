@@ -55,36 +55,37 @@
     width: 100%;
     font-size: var(--font-size-2);
     font-family: var(--font-sans);
-    padding: 6px 8px 2px 2px;
-    border: none;
-    border-bottom: 3px solid color-mix(in srgb, var(--main-color) 22%, white);
-    background: none;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--border-subtle);
+    background: var(--component-background);
     outline: none;
-    border-radius: 2px 2px 0 0;
-    color: var(--color);
+    border-radius: var(--radius);
+    color: var(--component-foreground);
   }
   input:active,
   input:focus,
   select:active,
   select:focus {
-    background: color-mix(in srgb, var(--main-color) 10%, white);
+    border-color: color-mix(in srgb, var(--menu-background) 42%, var(--border-subtle));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--menu-background) 14%, transparent);
   }
   select option {
-    background: var(--surface-color);
+    background: var(--component-background);
+    color: var(--component-foreground);
   }
   select option:active,
   select option:hover,
   select option:focus {
-    background: color-mix(in srgb, var(--main-color) 16%, white);
+    background: color-mix(in srgb, var(--menu-background) 16%, var(--component-background));
   }
 </style>
 
-<div class="wrapper" onkeydown={e => onKeydown(e)}>
+<div class="wrapper">
   {#if type !== TYPE_OPTIONS}
     {#if type === TYPE_DOLLAR}
       <span>$</span>
     {/if}
-    <input {placeholder} bind:value />
+    <input {placeholder} bind:value onkeydown={e => onKeydown(e)} />
     {#if type === TYPE_PERCENT}
       <span>%</span>
     {/if}
@@ -92,7 +93,7 @@
       <span>Years</span>
     {/if}
   {:else}
-    <select bind:value>
+    <select bind:value onkeydown={e => onKeydown(e)}>
       {#each options as option}
         <option value={option.value}>{option.title}</option>
       {/each}

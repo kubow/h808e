@@ -90,11 +90,15 @@
 
 <section class="page">
   <Ribbon
-    kicker={["Tools"]}
+    kicker={[{ label: "Tools" }]}
     title="Astronomy"
-    description="Historical planet longitude data from precomputed datasets. For live positions computed right now instead, see the planets tool."
-    back={{ href: "/tools", label: "Go to list of tools" }}
+    back={{ href: "/tools", label: "Tools" }}
   />
+
+  <p class="note">
+    Historical planet longitude data from precomputed datasets. For live
+    positions computed right now instead, see the <a href="/tools/planets">planets tool</a>.
+  </p>
 
   <section class="panel">
     <div class="panel-head">
@@ -163,9 +167,10 @@
     display: grid;
     gap: 1rem;
     padding: 1.25rem;
-    border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.8);
-    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+    border-radius: var(--radius);
+    color: var(--component-foreground);
+    background: var(--component-background);
+    box-shadow: inset 0 0 0 1px var(--border-subtle);
   }
 
   h2,
@@ -189,16 +194,17 @@
     align-items: center;
     gap: 0.5rem;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--radius);
     padding: 0.55rem 0.9rem;
-    background: rgba(15, 23, 42, 0.08);
+    color: var(--component-foreground);
+    background: color-mix(in srgb, var(--component-foreground) 8%, transparent);
     cursor: pointer;
     font: inherit;
     opacity: 0.5;
   }
 
   .series-switcher button.active {
-    background: rgba(15, 23, 42, 0.14);
+    background: color-mix(in srgb, var(--menu-background) 18%, transparent);
     opacity: 1;
   }
 
@@ -213,14 +219,24 @@
   .dygraph-shell {
     min-height: 22rem;
     padding: 1rem;
-    border-radius: 1rem;
-    background: white;
+    border-radius: var(--radius);
+    background: hsl(var(--card));
   }
 
   .hint {
     margin: 0;
     font-size: 0.8rem;
     opacity: 0.64;
+  }
+
+  .note {
+    padding: 0 0.2rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  .note a {
+    color: inherit;
   }
 
 </style>

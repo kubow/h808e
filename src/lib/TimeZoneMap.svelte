@@ -20,13 +20,6 @@
     { zone: "Pacific/Auckland", label: "Auckland", region: "New Zealand", offsetHint: "UTC+12 / UTC+13", points: "620,178 654,188 646,230 616,220", badgeX: 636, badgeY: 206 },
   ];
 
-  let {
-    title = "Interactive time zone map",
-    eyebrow = "Time tool",
-    lede = "Click a zone overlay to inspect its current local time.",
-    showHero = true,
-  } = $props();
-
   let now = $state(new Date());
   let timer;
   let selectedZone = $state("Europe/Prague");
@@ -67,15 +60,6 @@
     }).format(date);
   }
 
-  function formatLocalTime(date) {
-    return new Intl.DateTimeFormat("en-GB", {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false,
-    }).format(date);
-  }
-
   let overlays = $derived(ZONE_OVERLAYS.map((overlay) => ({
     ...overlay,
     time: formatTime(overlay.zone, now),
@@ -98,35 +82,21 @@
 </script>
 
 <section class="page">
-  {#if showHero}
-    <header class="hero">
-      <div>
-        <p class="eyebrow">{eyebrow}</p>
-        <h1>{title}</h1>
-        <p class="lede">{lede}</p>
-      </div>
-      <div class="hero-meta">
-        <span>Local machine</span>
-        <strong>{formatLocalTime(now)}</strong>
-      </div>
-    </header>
-  {/if}
-
   <section class="workspace">
     <div class="map-panel">
       <svg class="zone-map" viewBox="0 0 680 260" aria-label="Interactive time zone map">
         <defs>
           <linearGradient id="ocean" x1="0%" x2="100%" y1="0%" y2="100%">
-            <stop offset="0%" stop-color="#0f172a"></stop>
-            <stop offset="100%" stop-color="#172554"></stop>
+            <stop class="ocean-start" offset="0%"></stop>
+            <stop class="ocean-end" offset="100%"></stop>
           </linearGradient>
           <linearGradient id="land" x1="0%" x2="0%" y1="0%" y2="100%">
-            <stop offset="0%" stop-color="#84cc16"></stop>
-            <stop offset="100%" stop-color="#365314"></stop>
+            <stop class="land-start" offset="0%"></stop>
+            <stop class="land-end" offset="100%"></stop>
           </linearGradient>
         </defs>
 
-        <rect x="0" y="0" width="680" height="260" rx="24" fill="url(#ocean)"></rect>
+        <rect x="0" y="0" width="680" height="260" rx="8" fill="url(#ocean)"></rect>
 
         <g class="graticule" aria-hidden="true">
           {#each [85, 170, 255, 340, 425, 510, 595] as x}
@@ -210,20 +180,15 @@
     gap: 1.5rem;
   }
 
-  .hero,
   .map-panel,
   .detail-panel {
     display: grid;
     gap: 1rem;
     padding: 1.25rem;
-    border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.82);
-    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
-  }
-
-  .hero {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
+    border-radius: var(--radius);
+    color: var(--component-foreground);
+    background: var(--component-background);
+    box-shadow: inset 0 0 0 1px var(--border-subtle);
   }
 
   .workspace {
@@ -233,8 +198,6 @@
   }
 
   .eyebrow,
-  .lede,
-  h1,
   h2,
   p {
     margin: 0;
@@ -243,23 +206,11 @@
   .eyebrow {
     margin-bottom: 0.35rem;
     font-size: 0.8rem;
-    letter-spacing: 0.16em;
+    letter-spacing: 0;
     text-transform: uppercase;
     opacity: 0.68;
   }
 
-  .hero-meta {
-    display: grid;
-    justify-items: end;
-    gap: 0.15rem;
-  }
-
-  .hero-meta span {
-    font-size: var(--font-size-1);
-    opacity: 0.68;
-  }
-
-  .hero-meta strong,
   .time {
     font-family: ui-monospace, "SFMono-Regular", "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
     font-variant-numeric: tabular-nums;
@@ -271,8 +222,24 @@
     display: block;
   }
 
+  .ocean-start {
+    stop-color: color-mix(in srgb, hsl(var(--background)) 72%, var(--menu-background));
+  }
+
+  .ocean-end {
+    stop-color: color-mix(in srgb, var(--menu-background) 72%, black);
+  }
+
+  .land-start {
+    stop-color: hsl(var(--secondary));
+  }
+
+  .land-end {
+    stop-color: color-mix(in srgb, hsl(var(--secondary)) 48%, hsl(var(--background)));
+  }
+
   .graticule line {
-    stroke: rgba(255, 255, 255, 0.1);
+    stroke: color-mix(in srgb, var(--menu-foreground) 12%, transparent);
     stroke-width: 1;
   }
 
@@ -282,8 +249,8 @@
   }
 
   .zone-overlay polygon {
-    fill: rgba(96, 165, 250, 0.22);
-    stroke: rgba(191, 219, 254, 0.48);
+    fill: color-mix(in srgb, var(--menu-background) 22%, transparent);
+    stroke: color-mix(in srgb, var(--menu-foreground) 48%, transparent);
     stroke-width: 1.5;
     cursor: pointer;
     transition:
@@ -295,17 +262,17 @@
   .zone-overlay polygon:hover,
   .zone-overlay polygon:focus-visible,
   .zone-overlay polygon.selected {
-    fill: rgba(251, 191, 36, 0.4);
-    stroke: rgba(254, 240, 138, 0.95);
+    fill: hsl(var(--accent) / 0.4);
+    stroke: hsl(var(--accent) / 0.95);
     outline: none;
   }
 
   .zone-overlay text {
-    fill: rgba(255, 255, 255, 0.9);
+    fill: color-mix(in srgb, var(--menu-foreground) 90%, transparent);
     font-size: 11px;
     text-anchor: middle;
     pointer-events: none;
-    letter-spacing: 0.04em;
+    letter-spacing: 0;
   }
 
   .zone-region {
@@ -316,8 +283,8 @@
     display: grid;
     gap: 0.35rem;
     padding: 1rem;
-    border-radius: 1rem;
-    background: rgba(15, 23, 42, 0.06);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--component-foreground) 6%, transparent);
   }
 
   .offset,
@@ -353,21 +320,21 @@
 
   .chip-row button {
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--radius);
     padding: 0.5rem 0.8rem;
     font: inherit;
-    background: rgba(15, 23, 42, 0.08);
+    color: var(--component-foreground);
+    background: color-mix(in srgb, var(--component-foreground) 8%, transparent);
     cursor: pointer;
   }
 
   .chip-row button.active {
-    background: var(--main-color);
-    color: white;
+    background: var(--menu-background);
+    color: var(--menu-foreground);
   }
 
   @media (max-width: 900px) {
-    .workspace,
-    .hero {
+    .workspace {
       grid-template-columns: 1fr;
     }
   }

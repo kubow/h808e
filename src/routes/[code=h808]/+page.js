@@ -5,9 +5,11 @@ import {
   buildCategoryHref,
   buildCategorySummary,
   findCategoryEntry,
+  getAncestorCodes,
   getCategoryLevel,
   getCategoryTheme,
   getChildCategories,
+  getParentCode,
   normalizeCategoryCode,
 } from "$lib/h808";
 import { getStructuredDatasetsForCode } from "$lib/categoryDatasets";
@@ -52,7 +54,7 @@ function rewriteMarkdownHref(href = "") {
   }
 
   if (/^640_planet_position_calculator\.htm$/i.test(normalized)) {
-    return "/tools/calc";
+    return "/tools/planets";
   }
 
   return href;
@@ -100,13 +102,24 @@ export async function load({ params, fetch }) {
     theme: getCategoryTheme(child.code),
   }));
 
+  const parentCode = getParentCode(code);
+  const parentEntry = parentCode ? findCategoryEntry(enc, parentCode) : null;
+  const parent = parentEntry
+    ? {
+        code: parentCode,
+        entry: parentEntry,
+        href: buildCategoryHref(parentCode),
+      }
+    : null;
+
   return {
     code,
     entry,
     html,
-    theme: getCategoryTheme(code),
     level: getCategoryLevel(code),
+    ancestorCodes: getAncestorCodes(code),
     children,
+    parent,
     datasets: getStructuredDatasetsForCode(code),
   };
 }

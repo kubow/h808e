@@ -1,38 +1,38 @@
 const AREA_THEMES = {
   4: {
     label: "Nature",
-    primary: "#1d8348",
-    secondary: "#8fd694",
+    primary: "#2f855a",
+    secondary: "#38b2ac",
     accent: "#d9f99d",
-    surface: "#041814",
-    glow: "rgba(123, 255, 177, 0.35)",
+    surface: "#10251f",
+    glow: "rgba(123, 255, 177, 0.28)",
     emblemSides: 5,
   },
   5: {
     label: "Human",
-    primary: "#c05621",
-    secondary: "#f6ad55",
-    accent: "#fed7aa",
-    surface: "#21110b",
-    glow: "rgba(255, 190, 92, 0.35)",
+    primary: "#b45309",
+    secondary: "#eab308",
+    accent: "#fde68a",
+    surface: "#24140a",
+    glow: "rgba(255, 190, 92, 0.3)",
     emblemSides: 6,
   },
   6: {
     label: "Science",
     primary: "#2563eb",
-    secondary: "#67e8f9",
-    accent: "#dbeafe",
-    surface: "#07111f",
-    glow: "rgba(84, 184, 255, 0.32)",
+    secondary: "#0891b2",
+    accent: "#bfdbfe",
+    surface: "#0b1a2e",
+    glow: "rgba(84, 184, 255, 0.28)",
     emblemSides: 3,
   },
   7: {
     label: "Technology",
-    primary: "#475569",
+    primary: "#334155",
     secondary: "#f97316",
-    accent: "#fdba74",
-    surface: "#0f172a",
-    glow: "rgba(249, 115, 22, 0.28)",
+    accent: "#fed7aa",
+    surface: "#111827",
+    glow: "rgba(249, 115, 22, 0.24)",
     emblemSides: 8,
   },
 };
@@ -79,7 +79,7 @@ export function getCategoryTheme(value) {
     orbitSpread: 18 + subcategory * 4,
     emblemSides: base.emblemSides + (category % 2),
     rotationOffset: category * 12 + subcategory * 7,
-    animationSeconds: 18 - Math.min(category + subcategory, 8),
+    animationSeconds: 42 + ((category + subcategory) % 9) * 2,
     pulseSeconds: 7 + (subcategory % 4),
     gridTilt: -16 + category * 3,
     stripeOffset: 8 + subcategory * 2,
@@ -107,6 +107,21 @@ export function getParentCode(value) {
   if (level === "main") return null;
   if (level === "section") return `${code[0]}00`;
   return `${code.slice(0, 2)}0`;
+}
+
+// Full chain from the main area down to the given code, inclusive.
+// e.g. "413" -> ["400", "410", "413"].
+export function getAncestorCodes(value) {
+  const code = normalizeCategoryCode(value);
+  const chain = [code];
+
+  let parent = getParentCode(code);
+  while (parent) {
+    chain.unshift(parent);
+    parent = getParentCode(parent);
+  }
+
+  return chain;
 }
 
 export function buildCategorySummary(entry) {
