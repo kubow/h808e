@@ -9,7 +9,8 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "content:map": "node scripts/content-map.mjs",
-    "content:sync:enc": "node scripts/sync-enc.mjs"
+    "content:sync:enc": "node scripts/sync-enc.mjs",
+    "data:planets:csv": "node scripts/build-planet-series.mjs"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.10",
@@ -22,5 +23,8 @@
     "typescript": "^6.0.3",
     "vite": "^8.1.3"
   },
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "dygraphs": "^2.2.1"
+  }
 }
