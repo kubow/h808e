@@ -1,0 +1,53 @@
+scripts/build-planet-series.mjs
+  s_64f29e7435e11a::t_b020776f93c11e 1-31,38-39,46-57
+  s_64f29e7435e11a::t_844221d59912f6 32-37,40-45
+src/routes/+layout.svelte
+  s_594f94c9067e49::t_b21ad6c252d769 3,67-74,77,82,84-86,170,180-192,227-232,238-240,244-248,254,256-258,263,267-268,277-282,288,292-323
+  s_64f29e7435e11a::t_a11fb8c485ef79 114-123
+  s_594f94c9067e49::t_b2d880c0107d24 205,328
+  s_64f29e7435e11a::t_e86a979779e842 6
+  s_594f94c9067e49::t_fee6cec014f13d 50-53,87
+  s_594f94c9067e49::t_dd2b67221d393e 4
+  s_594f94c9067e49::t_5e49ff4f5f79ec 157,165,171-179
+  s_64f29e7435e11a::t_e7840015db033b 124
+src/routes/tools/planets/+page.svelte
+  s_64f29e7435e11a::t_563f9c52b11672 39
+  s_64f29e7435e11a::t_cc869ff510efec 36,38,40,45
+  s_64f29e7435e11a::t_92f023848dd4a6 1-2,4-35,41-44,54-91,96-97,99-101,113-150,153-157,159-177
+  s_594f94c9067e49::t_db711d619de3d2 151-152,158
+  s_64f29e7435e11a::t_32df8adf881adb 3
+  s_64f29e7435e11a::t_1886c6039513c0 46-53
+  s_64f29e7435e11a::t_098398c0057448 98
+  s_64f29e7435e11a::t_081a63e5324415 102-112
+  s_594f94c9067e49::t_6d6571196172b4 92-95
+  s_64f29e7435e11a::t_aa04b58ef53908 37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "6d3ee6e2cbb241af4ab54929d596e224b2e287cf",
+  "prompts": {},
+  "humans": {
+    "h_0907ec034f4a17": {
+      "author": "kubow <kube.kubow@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_594f94c9067e49": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f2828-9e6b-79f2-adfd-1295e5ec2b72",
+        "model": "gpt-5.5"
+      },
+      "human_author": "kubow <kube.kubow@gmail.com>"
+    },
+    "s_64f29e7435e11a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "42f6f6bf-ee76-4b29-b1f9-fc1cb0c6aad9",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "kubow <kube.kubow@gmail.com>"
+    }
+  }
+}
