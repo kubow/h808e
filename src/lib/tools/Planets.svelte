@@ -1,6 +1,6 @@
 <script>
+  import { toolHref } from "$lib/tools";
   import { onDestroy, onMount } from "svelte";
-  import Ribbon from "$lib/Ribbon.svelte";
   import { getAllGeocentricLongitudes } from "$lib/planetPositions";
   import { getMoonData } from "$lib/moonPhase";
 
@@ -28,27 +28,20 @@
   });
 </script>
 
-<svelte:head>
-  <title>Tools | Planets</title>
-</svelte:head>
 
-<section class="page">
-  <Ribbon
-    kicker={[{ label: "Tools" }]}
-    title="Planets"
-    back={{ href: "/tools", label: "Tools" }}
-  >
+<section class="tool-root">
+  <div class="tool-meta">
     <div class="hero-meta">
       <span>Computed for</span>
       <strong>{now.toUTCString()}</strong>
     </div>
-  </Ribbon>
+  </div>
 
   <p class="note">
     Geocentric ecliptic longitude for each planet, computed right now from
     Keplerian orbital elements - no dataset file involved. Accurate to
     roughly 1 arcminute for 1800-2050 AD. For the deep-history view (BC/AD
-    ranges), see the <a href="/tools/astro">astro tool</a>, which reads
+    ranges), see the <a href={toolHref("astro")}>astro tool</a>, which reads
     precomputed data instead since no cheap formula holds up over millennia.
   </p>
 
@@ -79,10 +72,16 @@
 </section>
 
 <style>
-  .page {
+  .tool-root {
     display: grid;
-    gap: 1.5rem;
-    padding: 1.5rem;
+    gap: 1rem;
+  }
+
+  .tool-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
   }
 
   .panel {

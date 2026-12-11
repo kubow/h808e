@@ -1,5 +1,4 @@
 <script>
-  import Ribbon from "$lib/Ribbon.svelte";
 
   const swatches = [
     "#111827",
@@ -116,16 +115,8 @@
   }
 </script>
 
-<svelte:head>
-  <title>Tools | Color Picker</title>
-</svelte:head>
 
-<section class="page">
-  <Ribbon
-    kicker={[{ label: "Tools" }]}
-    title="Color Picker"
-    back={{ href: "/tools", label: "Tools" }}
-  />
+<section class="tool-root">
 
   <section class="panel" style={`--selected-color: ${selectedColor}`}>
     <div class="preview" aria-label={`Selected color ${selectedColor}`}></div>
@@ -176,10 +167,9 @@
 </section>
 
 <style>
-  .page {
+  .tool-root {
     display: grid;
-    gap: 1.5rem;
-    padding: 1.5rem;
+    gap: 1rem;
   }
 
   .panel {

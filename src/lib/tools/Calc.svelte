@@ -1,5 +1,4 @@
 <script>
-  import Ribbon from "$lib/Ribbon.svelte";
 
   const buttons = [
     [
@@ -292,18 +291,10 @@
   }
 </script>
 
-<svelte:head>
-  <title>Tools | Calculator</title>
-</svelte:head>
 
 <svelte:window onkeydown={handleKeydown} />
 
-<section class="page">
-  <Ribbon
-    kicker={[{ label: "Tools" }]}
-    title="Calculator"
-    back={{ href: "/tools", label: "Tools" }}
-  />
+<section class="tool-root">
 
   <section class="calculator" aria-label="Calculator">
     <div class="display" aria-live="polite">
@@ -333,10 +324,9 @@
 </section>
 
 <style>
-  .page {
+  .tool-root {
     display: grid;
-    gap: 1.5rem;
-    padding: 1.5rem;
+    gap: 1rem;
   }
 
   .calculator {

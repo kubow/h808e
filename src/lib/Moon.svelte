@@ -1,5 +1,6 @@
 <script>
   import { getMoonData } from "$lib/moonPhase.js";
+  import { toolHref } from "$lib/tools";
 
   let date = new Date();
 
@@ -26,7 +27,7 @@
   <div class="moonWrapper">
     <a
       class="moonDisplay"
-      href="/tools/astro"
+      href={toolHref("astro")}
       aria-label="Open astronomy tool"
       style={`--moon-mask: url("${moon.image}")`}
     >

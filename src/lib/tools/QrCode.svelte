@@ -1,5 +1,4 @@
 <script>
-  import Ribbon from "$lib/Ribbon.svelte";
   import Button from "$lib/ui/Button.svelte";
   import Card from "$lib/ui/Card.svelte";
 
@@ -422,16 +421,8 @@
   });
 </script>
 
-<svelte:head>
-  <title>Tools | QR Code Generator</title>
-</svelte:head>
 
-<section class="page">
-  <Ribbon
-    kicker={[{ label: "Tools" }]}
-    title="QR Code Generator"
-    back={{ href: "/tools", label: "Tools" }}
-  />
+<section class="tool-root">
 
   <div class="layout">
     <Card class="controls" variant="panel">
@@ -550,10 +541,9 @@
 </section>
 
 <style>
-  .page {
+  .tool-root {
     display: grid;
-    gap: 1.5rem;
-    padding: 1.5rem;
+    gap: 1rem;
   }
 
   .layout {
@@ -657,7 +647,7 @@
   }
 
   @media (max-width: 820px) {
-    .page {
+    .tool-root {
       padding: 1rem;
     }
 

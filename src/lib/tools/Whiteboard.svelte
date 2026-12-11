@@ -1,6 +1,5 @@
 <script>
   import { onMount } from "svelte";
-  import Ribbon from "$lib/Ribbon.svelte";
   import Badge from "$lib/ui/Badge.svelte";
   import Button from "$lib/ui/Button.svelte";
   import Card from "$lib/ui/Card.svelte";
@@ -551,22 +550,15 @@
   });
 </script>
 
-<svelte:head>
-  <title>Tools | Whiteboard</title>
-</svelte:head>
 
 <svelte:window onkeydown={handleKeydown} />
 
-<section class="page">
-  <Ribbon
-    kicker={[{ label: "Tools" }]}
-    title="Whiteboard"
-    back={{ href: "/tools", label: "Tools" }}
-  >
+<section class="tool-root">
+  <div class="tool-meta">
     <div class="board-status">
       <Badge variant="outline">{boardPosition}</Badge>
     </div>
-  </Ribbon>
+  </div>
 
   <Card class="whiteboard-app" variant="panel" padding="none">
     <div class="toolbar" aria-label="Whiteboard controls">
@@ -665,10 +657,16 @@
 </section>
 
 <style>
-  .page {
+  .tool-root {
     display: grid;
-    gap: 1.5rem;
-    padding: 1.5rem;
+    gap: 1rem;
+  }
+
+  .tool-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
   }
 
   .board-status {
@@ -842,7 +840,7 @@
   }
 
   @media (max-width: 720px) {
-    .page {
+    .tool-root {
       padding: 1rem;
     }
 

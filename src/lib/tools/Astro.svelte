@@ -1,7 +1,7 @@
 <script>
+  import { toolHref } from "$lib/tools";
   import { untrack } from "svelte";
   import { base } from "$app/paths";
-  import Ribbon from "$lib/Ribbon.svelte";
   import "dygraphs/dist/dygraph.css";
 
   const series = [
@@ -84,20 +84,12 @@
   }
 </script>
 
-<svelte:head>
-  <title>Tools | Astronomy</title>
-</svelte:head>
 
-<section class="page">
-  <Ribbon
-    kicker={[{ label: "Tools" }]}
-    title="Astronomy"
-    back={{ href: "/tools", label: "Tools" }}
-  />
+<section class="tool-root">
 
   <p class="note">
     Historical planet longitude data from precomputed datasets. For live
-    positions computed right now instead, see the <a href="/tools/planets">planets tool</a>.
+    positions computed right now instead, see the <a href={toolHref("planets")}>planets tool</a>.
   </p>
 
   <section class="panel">
@@ -146,7 +138,7 @@
       {/each}
     </div>
 
-    <div class="dygraph-shell" bind:this={dygraphChart}></div>
+    <div class="dygraph-frame"><div class="dygraph-shell" bind:this={dygraphChart}></div></div>
 
     <p class="hint">
       Source: `static/data/planets/{LONG_RANGE_DATASETS.find((d) => d.id === selectedDataset)?.file}`,
@@ -157,10 +149,9 @@
 </section>
 
 <style>
-  .page {
+  .tool-root {
     display: grid;
-    gap: 1.5rem;
-    padding: 1.5rem;
+    gap: 1rem;
   }
 
   .panel {
@@ -216,11 +207,15 @@
     background: var(--swatch);
   }
 
-  .dygraph-shell {
-    min-height: 22rem;
+  /* Dygraphs wants a padding-free chart div, so the frame carries it */
+  .dygraph-frame {
     padding: 1rem;
     border-radius: var(--radius);
     background: hsl(var(--card));
+  }
+
+  .dygraph-shell {
+    min-height: 22rem;
   }
 
   .hint {

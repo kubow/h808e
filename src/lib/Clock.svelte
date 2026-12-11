@@ -1,6 +1,8 @@
 <script>
   import { onDestroy, onMount } from "svelte";
-  import calendar from "$lib/store/calendar.json";
+  import calendar from "$lib/store/calendarEntries.json";
+  import { calendarMessages } from "$lib/calendar";
+  import { toolHref } from "$lib/tools";
 
   let date = $state(new Date());
   let day = $derived(date.getDate());
@@ -13,10 +15,7 @@
     date
   )}. den v roce`);
 
-  /**
-   * @type {string[]}
-   */
-  let today = $state([]);
+  let today = $derived([...calendarMessages(calendar, year, month, day), dayDesc]);
   let dayOrNight = $state("AM");
   let interval;
 
@@ -64,26 +63,9 @@
     dayOrNight = date.getHours() >= 12 ? "PM" : "AM";
   }
 
-  onMount(async () => {
+  onMount(() => {
     syncClock();
     interval = setInterval(syncClock, 1000);
-    for (let entry of calendar) {
-      if (entry["`n_month`"] == month && entry["`n_day`"] == day) {
-        if (entry["`calendar`"] == "cz_jmena") {
-          today = today.concat("Dnes má svátek " + entry["`day_name`"]);
-        } else if (entry["`calendar`"] == "cz_important") {
-          today = today.concat(entry["`day_name`"]);
-        } else if (entry["`calendar`"] == "cz_holiday") {
-          today = today.concat(entry["`day_name`"]);
-        } else if (entry["`calendar`"] == "cz_other") {
-          today = today.concat(
-            entry["`day_name`"] + "(" + entry["`day_memo`"] + ")"
-          );
-        }
-      }
-    }
-    today = today.concat(dayDesc);
-    console.log(today);
   });
 
   onDestroy(() => {
@@ -93,7 +75,7 @@
 
 <section>
   <div class="clockWrapper">
-    <a class="clockDisplay" href="/tools/time" aria-label="Open time tool">
+    <a class="clockDisplay" href={toolHref("time")} aria-label="Open time tool">
       <span>
         {pad(hour)}:{pad(min)}:{pad(sec)}
       </span>
