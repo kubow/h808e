@@ -100,25 +100,27 @@ export function getCategoryLevel(value) {
 }
 
 // One level up in the taxonomy: topic -> section -> main -> null.
-export function getParentCode(value) {
+export function getParentCode(value, entries) {
   const code = normalizeCategoryCode(value);
-  const level = getCategoryLevel(code);
+  const parent = findCategoryEntry(entries, code)?.parent_code;
+  if (parent) return normalizeCategoryCode(parent);
 
+  const level = getCategoryLevel(code);
   if (level === "main") return null;
   if (level === "section") return `${code[0]}00`;
   return `${code.slice(0, 2)}0`;
 }
 
 // Full chain from the main area down to the given code, inclusive.
-// e.g. "413" -> ["400", "410", "413"].
-export function getAncestorCodes(value) {
+// e.g. "432" -> ["400", "440", "432"].
+export function getAncestorCodes(value, entries) {
   const code = normalizeCategoryCode(value);
   const chain = [code];
 
-  let parent = getParentCode(code);
+  let parent = getParentCode(code, entries);
   while (parent) {
     chain.unshift(parent);
-    parent = getParentCode(parent);
+    parent = getParentCode(parent, entries);
   }
 
   return chain;
@@ -132,7 +134,7 @@ export function sortCategories(entries) {
   return [...entries].sort((a, b) => Number(a.code) - Number(b.code));
 }
 
-export function findCategoryEntry(entries, code) {
+export function findCategoryEntry(entries = [], code) {
   const normalized = normalizeCategoryCode(code);
   return entries.find((entry) => normalizeCategoryCode(entry.code) === normalized);
 }
@@ -143,25 +145,9 @@ export function getMainCategories(entries) {
   );
 }
 
-export function getChildCategories(entries, code) {
-  const normalized = normalizeCategoryCode(code);
-  const level = getCategoryLevel(normalized);
-
-  if (level === "main") {
-    const prefix = normalized[0];
-    return sortCategories(entries).filter(
-      (entry) =>
-        entry.code[0] === prefix && getCategoryLevel(entry.code) === "section"
-    );
-  }
-
-  if (level === "section") {
-    const prefix = normalized.slice(0, 2);
-    return sortCategories(entries).filter(
-      (entry) =>
-        entry.code.slice(0, 2) === prefix && getCategoryLevel(entry.code) === "topic"
-    );
-  }
-
-  return [];
+export function getChildCategories(entries, value) {
+  const code = normalizeCategoryCode(value);
+  return sortCategories(entries)
+    .filter((entry) => getParentCode(entry.code, entries) === code)
+    .sort((a, b) => Number(Boolean(a.parent_code)) - Number(Boolean(b.parent_code)));
 }

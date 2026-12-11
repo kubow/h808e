@@ -1,8 +1,5 @@
 [
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 1,
     "node_id": "1",
     "code": "720",
     "area_cz": "Nástroje",
@@ -11,26 +8,22 @@
     "folder": "TOOLS",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 2,
     "node_id": "2",
     "code": "740",
     "area_cz": "Data",
     "area_en": "Data",
-    "query": "",
+    "query": "n740_metric",
     "folder": "SODAW",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 3,
     "node_id": "3",
     "code": "710",
     "area_cz": "Materiály",
@@ -39,12 +32,10 @@
     "folder": "MATRL",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 4,
     "node_id": "4",
     "code": "730",
     "area_cz": "Energie",
@@ -53,68 +44,58 @@
     "folder": "ENERG",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 5,
     "node_id": "5",
     "code": "741",
-    "area_cz": "OS",
-    "area_en": "Operating System",
-    "query": "os",
-    "folder": "OSC",
+    "area_cz": "Data a úložiště",
+    "area_en": "Data & Storage",
+    "query": "n741_data",
+    "folder": "DST",
     "header": "",
-    "kw_en": "",
-    "kw_cz": ""
+    "kw_en": "data,storage,database,recovery",
+    "kw_cz": "data,úložiště,databáze,obnova",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 6,
     "node_id": "6",
     "code": "743",
     "area_cz": "Software",
     "area_en": "Software",
-    "query": "sw",
+    "query": "n743_sw",
     "folder": "SFW",
     "header": "",
-    "kw_en": "software,program,utilit",
-    "kw_cz": "software,program,utilit"
+    "kw_en": "software,program,utility,database,sqlite",
+    "kw_cz": "software,program,nástroj,databáze,sqlite",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 7,
     "node_id": "7",
     "code": "744",
     "area_cz": "Programming",
     "area_en": "Programming",
-    "query": "prg",
+    "query": "n744_prg",
     "folder": "PRG",
     "header": "",
     "kw_en": "programming",
-    "kw_cz": "programovací"
+    "kw_cz": "programovací",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 8,
     "node_id": "8",
     "code": "745",
     "area_cz": "Networking",
     "area_en": "Networking",
-    "query": "ntw",
+    "query": "n745_ntw",
     "folder": "NET",
     "header": "",
     "kw_en": "network,lan,wifi,security",
-    "kw_cz": "síť,lan,wifi,bezpečnost"
+    "kw_cz": "síť,lan,wifi,bezpečnost",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 9,
     "node_id": "9",
     "code": "751",
     "area_cz": "Domy",
@@ -123,12 +104,10 @@
     "folder": "LIV",
     "header": "",
     "kw_en": "house,build,renovat",
-    "kw_cz": "dům,stav,renova"
+    "kw_cz": "dům,stav,renova",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 10,
     "node_id": "10",
     "code": "753",
     "area_cz": "Infrastruktura",
@@ -137,82 +116,70 @@
     "folder": "INF",
     "header": "",
     "kw_en": "road,railway,corridor",
-    "kw_cz": "cesta,železnice,koridor"
+    "kw_cz": "cesta,železnice,koridor",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 11,
     "node_id": "11",
     "code": "554",
     "area_cz": "Astrologie",
-    "area_en": "Atrology",
-    "query": "",
+    "area_en": "Astrology",
+    "query": "n554_zodiac",
     "folder": "ASG",
     "header": "",
     "kw_en": "astrolog",
-    "kw_cz": "astrolog"
+    "kw_cz": "astrolog",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 12,
     "node_id": "12",
-    "code": "423",
-    "area_cz": "Protista - Jednobuněční",
-    "area_en": "",
+    "code": "413",
+    "area_cz": "Protisté",
+    "area_en": "Protists",
     "query": "",
     "folder": "PRO",
     "header": "",
     "kw_en": "",
-    "kw_cz": "prvok, prvoci"
+    "kw_cz": "prvok, prvoci",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 13,
     "node_id": "13",
-    "code": "424",
-    "area_cz": "Fungi - Houby",
-    "area_en": "Mushrooms",
-    "query": "funga",
+    "code": "414",
+    "area_cz": "Houby",
+    "area_en": "Fungi",
+    "query": "n414_funga",
     "folder": "FUN",
     "header": "",
     "kw_en": "fung",
-    "kw_cz": "houb"
+    "kw_cz": "houb",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 14,
     "node_id": "14",
-    "code": "425",
-    "area_cz": "Plantae - Rostliny",
+    "code": "415",
+    "area_cz": "Rostliny",
     "area_en": "Plants",
-    "query": "flora",
+    "query": "n415_flora",
     "folder": "ROS",
     "header": "",
     "kw_en": "root,leaf,bloom",
-    "kw_cz": "kořen,list,květ"
+    "kw_cz": "kořen,list,květ",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 15,
     "node_id": "15",
-    "code": "426",
-    "area_cz": "Animalia -Živočichové",
+    "code": "416",
+    "area_cz": "Živočichové",
     "area_en": "Animals",
-    "query": "anima",
+    "query": "n416_anima",
     "folder": "ANI",
     "header": "",
     "kw_en": "animal,bird,fish,snake,reptile",
-    "kw_cz": "zvíře,pták,ptač,ryb,had,plaz"
+    "kw_cz": "zvíře,pták,ptač,ryb,had,plaz",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 16,
     "node_id": "24",
     "code": "711",
     "area_cz": "Přírodní",
@@ -221,40 +188,34 @@
     "folder": "MNA",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 17,
     "node_id": "29",
     "code": "712",
-    "area_cz": "Umělé",
-    "area_en": "Artificial",
+    "area_cz": "Umělé materiály",
+    "area_en": "Manufactured Materials",
     "query": "",
     "folder": "MAR",
     "header": "",
-    "kw_en": "",
-    "kw_cz": ""
+    "kw_en": "manufactured materials,alloys,ceramics,plastics,composites,magnets,medicines,devices",
+    "kw_cz": "materiály,slitiny,keramika,plasty,kompozity,magnety,léky,pomůcky",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 18,
     "node_id": "30",
     "code": "625",
-    "area_cz": "Kvatová teorie",
+    "area_cz": "Kvantová teorie",
     "area_en": "Quantum Theory",
     "query": "",
     "folder": "KVA",
     "header": "",
     "kw_en": "quant",
-    "kw_cz": "kvant"
+    "kw_cz": "kvant",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 19,
     "node_id": "31",
     "code": "555",
     "area_cz": "Filozofie",
@@ -263,12 +224,10 @@
     "folder": "FIL",
     "header": "",
     "kw_en": "philosoph",
-    "kw_cz": "filozof"
+    "kw_cz": "filozof",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 20,
     "node_id": "32",
     "code": "435",
     "area_cz": "Sluneční soustava",
@@ -277,40 +236,34 @@
     "folder": "SUN",
     "header": "",
     "kw_en": "sun,star",
-    "kw_cz": "slun,hvězd"
+    "kw_cz": "slun,hvězd",
+    "parent_code": "640"
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 21,
     "node_id": "33",
-    "code": "420",
-    "area_cz": "Život a Biologie",
-    "area_en": "Living",
+    "code": "410",
+    "area_cz": "Život a biologie",
+    "area_en": "Life and Biology",
     "query": "",
     "folder": "BIOLG",
     "header": "",
-    "kw_en": "",
-    "kw_cz": ""
+    "kw_en": "biology,life,organism",
+    "kw_cz": "biologie,život,organismus",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 22,
     "node_id": "34",
     "code": "523",
-    "area_cz": "Chov a Pěstování",
+    "area_cz": "Chov a pěstování",
     "area_en": "Farming",
     "query": "",
     "folder": "FAR",
     "header": "",
     "kw_en": "soil,ground,farm,plant,breed",
-    "kw_cz": "půda,zemi,farma,rost,šlecht"
+    "kw_cz": "půda,zemi,farma,rost,šlecht",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 23,
     "node_id": "37",
     "code": "433",
     "area_cz": "Ekologie",
@@ -319,12 +272,10 @@
     "folder": "EKO",
     "header": "",
     "kw_en": "eco,environment",
-    "kw_cz": "eko,prostředí"
+    "kw_cz": "eko,prostředí",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 24,
     "node_id": "38",
     "code": "713",
     "area_cz": "Toxikologie",
@@ -333,40 +284,34 @@
     "folder": "TOX",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 25,
     "node_id": "39",
     "code": "432",
-    "area_cz": "Geologie",
-    "area_en": "Geology",
+    "area_cz": "Geologie a krajina",
+    "area_en": "Geology and Landforms",
     "query": "",
     "folder": "GEL",
     "header": "",
-    "kw_en": "geo",
-    "kw_cz": "geo"
+    "kw_en": "geology,landforms,geochemistry,rocks,soil",
+    "kw_cz": "geologie,krajina,geochemie,horniny,půda",
+    "parent_code": "440"
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 26,
     "node_id": "40",
     "code": "511",
-    "area_cz": "Zdravotni",
+    "area_cz": "Zdraví",
     "area_en": "Health",
-    "query": "health",
+    "query": "n511_health",
     "folder": "HTH",
     "header": "",
     "kw_en": "infect,disease",
-    "kw_cz": "nákaz,nemoc"
+    "kw_cz": "nákaz,nemoc",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 27,
     "node_id": "41",
     "code": "510",
     "area_cz": "Základní potřeby",
@@ -375,54 +320,46 @@
     "folder": "MHEAL",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 28,
     "node_id": "42",
     "code": "522",
     "area_cz": "Venku",
-    "area_en": "Outdoor",
+    "area_en": "Outdoors",
     "query": "",
     "folder": "OUT",
     "header": "",
-    "kw_en": "trip,outdoor",
-    "kw_cz": "výlet,venku"
+    "kw_en": "trip,outdoors,hiking",
+    "kw_cz": "výlet,venku,turistika,pobyt v přírodě",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 29,
     "node_id": "43",
     "code": "520",
-    "area_cz": "Pohyb",
-    "area_en": "Movement",
+    "area_cz": "Pohyb a volný čas",
+    "area_en": "Movement and Leisure",
     "query": "",
     "folder": "MOVEM",
     "header": "",
-    "kw_en": "",
-    "kw_cz": ""
+    "kw_en": "movement,leisure,exercise",
+    "kw_cz": "pohyb,volný čas,cvičení",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 30,
     "node_id": "44",
     "code": "513",
     "area_cz": "Recepty Přípravy",
     "area_en": "Recipes",
-    "query": "recipe",
+    "query": "n513_recipe",
     "folder": "REC",
     "header": "",
     "kw_en": "bak,cook,make,maki",
-    "kw_cz": "peč,vař,tvoř"
+    "kw_cz": "peč,vař,tvoř",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 31,
     "node_id": "45",
     "code": "530",
     "area_cz": "Kultura",
@@ -431,26 +368,22 @@
     "folder": "CULTR",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 32,
     "node_id": "46",
     "code": "540",
-    "area_cz": "Zákony",
-    "area_en": "Laws",
+    "area_cz": "Společnost a veřejná správa",
+    "area_en": "Society and Public Administration",
     "query": "",
     "folder": "FUNDS",
     "header": "",
-    "kw_en": "",
-    "kw_cz": ""
+    "kw_en": "society,public administration,law,government,demographics",
+    "kw_cz": "společnost,veřejná správa,zákony,samospráva,demografie",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 33,
     "node_id": "47",
     "code": "550",
     "area_cz": "Magie",
@@ -459,12 +392,10 @@
     "folder": "MAGIE",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 34,
     "node_id": "48",
     "code": "610",
     "area_cz": "Matematika",
@@ -473,40 +404,34 @@
     "folder": "MATEM",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 35,
     "node_id": "49",
     "code": "620",
     "area_cz": "Fyzika",
     "area_en": "Physics",
-    "query": "",
+    "query": "n620_constants",
     "folder": "PHYSX",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 36,
     "node_id": "50",
     "code": "630",
     "area_cz": "Chemie",
     "area_en": "Chemistry",
-    "query": "",
+    "query": "n630_methods",
     "folder": "CHEMY",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 37,
     "node_id": "51",
     "code": "633",
     "area_cz": "Organická chemie",
@@ -515,12 +440,10 @@
     "folder": "OCH",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 38,
     "node_id": "52",
     "code": "634",
     "area_cz": "Biochemie",
@@ -529,54 +452,46 @@
     "folder": "BCH",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 39,
     "node_id": "53",
-    "code": "422",
-    "area_cz": "Procaryotae - Bacterium",
+    "code": "412",
+    "area_cz": "Bakterie",
     "area_en": "Bacteria",
-    "query": "bacteria",
+    "query": "n412_bacteria",
     "folder": "BCT",
     "header": "",
     "kw_en": "bacter, bacil",
-    "kw_cz": "bakter, bacil"
+    "kw_cz": "bakter, bacil",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 40,
     "node_id": "115",
     "code": "521",
     "area_cz": "Hry",
     "area_en": "Games",
-    "query": "game",
+    "query": "n521_game",
     "folder": "GAM",
     "header": "",
-    "kw_en": "game,sport",
-    "kw_cz": "hra,sport"
+    "kw_en": "game,toys,board games,logic",
+    "kw_cz": "hra,hračky,deskové hry,logika",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 41,
     "node_id": "120",
     "code": "724",
     "area_cz": "Optika",
     "area_en": "Optics",
-    "query": "topt",
+    "query": "n724_topt",
     "folder": "OPT",
     "header": "",
     "kw_en": "diod,opt,lens",
-    "kw_cz": "diod,opti,čoč"
+    "kw_cz": "diod,opti,čoč",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 42,
     "node_id": "136",
     "code": "400",
     "area_cz": "Příroda",
@@ -585,12 +500,10 @@
     "folder": "-----",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 43,
     "node_id": "137",
     "code": "500",
     "area_cz": "Člověk",
@@ -599,12 +512,10 @@
     "folder": "-----",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 44,
     "node_id": "138",
     "code": "600",
     "area_cz": "Vědy",
@@ -613,12 +524,10 @@
     "folder": "-----",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 45,
     "node_id": "139",
     "code": "700",
     "area_cz": "Technologie",
@@ -627,68 +536,58 @@
     "folder": "-----",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 46,
     "node_id": "141",
     "code": "729",
     "area_cz": "Umělecké",
     "area_en": "Arts",
-    "query": "tart",
+    "query": "n729_tart",
     "folder": "ART",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 47,
     "node_id": "160",
     "code": "430",
-    "area_cz": "Složení",
-    "area_en": "Clima",
+    "area_cz": "Zemské prostředí",
+    "area_en": "Earth Systems",
     "query": "",
     "folder": "CLIMA",
     "header": "",
-    "kw_en": "",
-    "kw_cz": ""
+    "kw_en": "earth systems,environment,climate,ecology",
+    "kw_cz": "prostředí,zemské sféry,klima,ekologie",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 48,
     "node_id": "161",
     "code": "535",
     "area_cz": "Filmy",
     "area_en": "Movies",
-    "query": "movie",
+    "query": "n535_movie",
     "folder": "MOV",
     "header": "",
     "kw_en": "film,show,movie,serial,tv",
-    "kw_cz": "film,show,seriál,televiz"
+    "kw_cz": "film,show,seriál,televiz",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 49,
     "node_id": "165",
     "code": "534",
-    "area_cz": "Hudba",
-    "area_en": "Music",
-    "query": "music",
+    "area_cz": "Hudba a zvuk",
+    "area_en": "Music and Sound",
+    "query": "n534_music",
     "folder": "HDB",
     "header": "",
-    "kw_en": "music,sound,song,podcast",
-    "kw_cz": "muzika,hudba,zvuk,podcast"
+    "kw_en": "music,sound,radio,podcast,audiobook",
+    "kw_cz": "hudba,zvuk,rozhlas,podcast,audiokniha",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 50,
     "node_id": "166",
     "code": "542",
     "area_cz": "Práce",
@@ -697,82 +596,70 @@
     "folder": "WRK",
     "header": "",
     "kw_en": "work,employ",
-    "kw_cz": "práce,prac,zaměst"
+    "kw_cz": "práce,prac,zaměst",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 51,
     "node_id": "168",
     "code": "532",
     "area_cz": "Knihy",
     "area_en": "Books",
-    "query": "book",
+    "query": "n532_book",
     "folder": "BOK",
     "header": "",
     "kw_en": "book,magazine,comics,newspaper",
-    "kw_cz": "kniha,magazín,komiks,noviny"
+    "kw_cz": "kniha,magazín,komiks,noviny",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 52,
     "node_id": "169",
     "code": "533",
     "area_cz": "Instalace",
     "area_en": "Statics",
-    "query": "stat",
+    "query": "n533_stat",
     "folder": "INS",
     "header": "",
     "kw_en": "picture,icon,painting",
-    "kw_cz": "obraz,ikona"
+    "kw_cz": "obraz,ikona",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 53,
     "node_id": "171",
     "code": "742",
-    "area_cz": "Database",
-    "area_en": "Database",
-    "query": "db",
-    "folder": "DBS",
+    "area_cz": "Operační systémy",
+    "area_en": "Operating Systems",
+    "query": "n742_os",
+    "folder": "OSC",
     "header": "",
-    "kw_en": "database,storage,warehouse",
-    "kw_cz": "databáze,úložiště,sklad"
+    "kw_en": "operating system,windows,linux,unix",
+    "kw_cz": "operační systém,windows,linux,unix",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 54,
     "node_id": "173",
-    "code": "411",
+    "code": "441",
     "area_cz": "Prvky",
     "area_en": "Elements",
-    "query": "periodic",
+    "query": "n441_periodic",
     "folder": "PRV",
     "header": "",
     "kw_en": "perio,element",
-    "kw_cz": "perio,prvek,prvk"
+    "kw_cz": "perio,prvek,prvk",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 55,
     "node_id": "174",
-    "code": "412",
+    "code": "442",
     "area_cz": "Sloučeniny",
-    "area_en": "Substances",
-    "query": "sol",
+    "area_en": "Compounds",
+    "query": "n442_sol",
     "folder": "LAT",
     "header": "",
     "kw_en": "solut",
-    "kw_cz": "slouč,látk"
+    "kw_cz": "slouč,látk",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 56,
     "node_id": "175",
     "code": "750",
     "area_cz": "Stavby",
@@ -781,54 +668,46 @@
     "folder": "BUILD",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 57,
     "node_id": "178",
     "code": "436",
     "area_cz": "Planety",
     "area_en": "Planets",
-    "query": "planet",
+    "query": "n436_planet",
     "folder": "PLA",
     "header": "",
     "kw_en": "planet,mercur,venus,earth,mars,jupyter,uran,neptun,pluto",
-    "kw_cz": "planet,merkur,venuš,země,mars,jupyter,uran,neptun,pluto"
+    "kw_cz": "planet,merkur,venuš,země,mars,jupyter,uran,neptun,pluto",
+    "parent_code": "640"
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 58,
     "node_id": "179",
     "code": "626",
     "area_cz": "Elementární částice",
     "area_en": "Elementar particles",
-    "query": "element",
+    "query": "n626_element",
     "folder": "ELM",
     "header": "",
     "kw_en": "element, patricl",
-    "kw_cz": "element, částico"
+    "kw_cz": "element, částico",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 59,
     "node_id": "180",
     "code": "611",
     "area_cz": "Čísla",
     "area_en": "Numbers",
-    "query": "number",
+    "query": "n611_number",
     "folder": "NUM",
     "header": "",
     "kw_en": "number",
-    "kw_cz": "čísl"
+    "kw_cz": "čísl",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 60,
     "node_id": "181",
     "code": "612",
     "area_cz": "Číslicové soustavy",
@@ -837,40 +716,34 @@
     "folder": "ALN",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 61,
     "node_id": "182",
     "code": "531",
     "area_cz": "Jazyk",
     "area_en": "Speak",
-    "query": "lang",
+    "query": "n531_lang",
     "folder": "JAZ",
     "header": "",
     "kw_en": "lang,translat",
-    "kw_cz": "jazyk,překlad"
+    "kw_cz": "jazyk,překlad",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 62,
     "node_id": "184",
     "code": "536",
     "area_cz": "Historie",
     "area_en": "History",
-    "query": "histo",
+    "query": "n536_histo",
     "folder": "HIS",
     "header": "",
     "kw_en": "historic",
-    "kw_cz": "histori"
+    "kw_cz": "histori",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 63,
     "node_id": "186",
     "code": "525",
     "area_cz": "Doprava",
@@ -879,26 +752,22 @@
     "folder": "TRF",
     "header": "",
     "kw_en": "transport,flight,trip",
-    "kw_cz": "doprava,let,výlet"
+    "kw_cz": "doprava,let,výlet",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 64,
     "node_id": "187",
     "code": "733",
     "area_cz": "Akumulace",
-    "area_en": "Acumulation",
+    "area_en": "Energy Storage",
     "query": "",
     "folder": "ACU",
     "header": "",
-    "kw_en": "battery,power",
-    "kw_cz": "solár"
+    "kw_en": "energy storage,battery,capacity,BESS",
+    "kw_cz": "akumulace,baterie,úložiště,kapacita",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 65,
     "node_id": "188",
     "code": "732",
     "area_cz": "Paliva",
@@ -907,12 +776,10 @@
     "folder": "FUL",
     "header": "",
     "kw_en": "fuel,coal",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 66,
     "node_id": "189",
     "code": "731",
     "area_cz": "Obnovitelné",
@@ -921,12 +788,10 @@
     "folder": "OZE",
     "header": "",
     "kw_en": "solar,wind,fotovolt",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 67,
     "node_id": "190",
     "code": "614",
     "area_cz": "Goniometrie",
@@ -935,12 +800,10 @@
     "folder": "GON",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 68,
     "node_id": "191",
     "code": "631",
     "area_cz": "Obecná chemie",
@@ -949,12 +812,10 @@
     "folder": "CHE",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 69,
     "node_id": "192",
     "code": "632",
     "area_cz": "Anorganická chemie",
@@ -963,26 +824,22 @@
     "folder": "ICH",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 70,
     "node_id": "193",
     "code": "734",
-    "area_cz": "Jaderná",
-    "area_en": "Nuclear",
+    "area_cz": "Jaderná energie",
+    "area_en": "Nuclear Energy",
     "query": "",
     "folder": "NUC",
     "header": "",
-    "kw_en": "nuclear",
-    "kw_cz": "jader"
+    "kw_en": "nuclear energy,fission,power plant",
+    "kw_cz": "jaderná energie,štěpení,elektrárna",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 71,
     "node_id": "195",
     "code": "622",
     "area_cz": "Vlnění",
@@ -991,12 +848,10 @@
     "folder": "SIN",
     "header": "",
     "kw_en": "osc",
-    "kw_cz": "osc"
+    "kw_cz": "osc",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 72,
     "node_id": "198",
     "code": "623",
     "area_cz": "Elektřina",
@@ -1005,12 +860,10 @@
     "folder": "ELK",
     "header": "",
     "kw_en": "electric",
-    "kw_cz": "elektri"
+    "kw_cz": "elektri",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 73,
     "node_id": "199",
     "code": "624",
     "area_cz": "Magnetismus",
@@ -1019,26 +872,22 @@
     "folder": "MAG",
     "header": "",
     "kw_en": "magnet",
-    "kw_cz": "magnet"
+    "kw_cz": "magnet",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 74,
     "node_id": "201",
     "code": "512",
     "area_cz": "Suroviny",
     "area_en": "Goods",
-    "query": "ingredient",
+    "query": "n512_ingredient",
     "folder": "MEA",
     "header": "",
     "kw_en": "meal,food,drink,eat",
-    "kw_cz": "jíd,pokrm,nápoj,jíst"
+    "kw_cz": "jíd,pokrm,nápoj,jíst",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 75,
     "node_id": "202",
     "code": "613",
     "area_cz": "Algebra",
@@ -1047,12 +896,10 @@
     "folder": "ALR",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 76,
     "node_id": "203",
     "code": "615",
     "area_cz": "Geometrie",
@@ -1061,26 +908,22 @@
     "folder": "GEM",
     "header": "",
     "kw_en": "geometr",
-    "kw_cz": "geometri"
+    "kw_cz": "geometri",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 77,
     "node_id": "204",
     "code": "621",
     "area_cz": "Mechanika těles",
     "area_en": "Mechanics",
-    "query": "mech",
+    "query": "n621_mech",
     "folder": "MCH",
     "header": "",
     "kw_en": "mechanic",
-    "kw_cz": "mechani"
+    "kw_cz": "mechani",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 78,
     "node_id": "217",
     "code": "543",
     "area_cz": "Socioekonomie",
@@ -1089,40 +932,34 @@
     "folder": "SCE",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 79,
     "node_id": "220",
     "code": "544",
     "area_cz": "Zpravodajství",
-    "area_en": "Intelligence",
-    "query": "",
+    "area_en": "News and Current Affairs",
+    "query": "n544_rss",
     "folder": "INT",
     "header": "",
-    "kw_en": "",
-    "kw_cz": ""
+    "kw_en": "news,current affairs,media,rss",
+    "kw_cz": "zpravodajství,zprávy,média,rss",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 80,
     "node_id": "236",
     "code": "723",
-    "area_cz": "Laboratorní",
-    "area_en": "Laboratory",
-    "query": "tlab",
+    "area_cz": "Laboratorní zařízení",
+    "area_en": "Laboratory Equipment",
+    "query": "n723_tlab",
     "folder": "LAB",
     "header": "",
-    "kw_en": "",
-    "kw_cz": ""
+    "kw_en": "laboratory,equipment,measurement,calibration",
+    "kw_cz": "laboratoř,zařízení,měření,kalibrace",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 81,
     "node_id": "246",
     "code": "752",
     "area_cz": "Celky",
@@ -1131,54 +968,46 @@
     "folder": "AGL",
     "header": "",
     "kw_en": "city, town",
-    "kw_cz": "měst, obec"
+    "kw_cz": "měst, obec",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 82,
     "node_id": "250",
     "code": "726",
     "area_cz": "Elektro",
     "area_en": "Electronics",
-    "query": "tele",
+    "query": "n726_tele",
     "folder": "ELE",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 83,
     "node_id": "253",
     "code": "722",
     "area_cz": "Zahrada",
     "area_en": "Garden",
-    "query": "tgard",
+    "query": "n722_tgard",
     "folder": "GRD",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 84,
     "node_id": "255",
     "code": "725",
     "area_cz": "Transport",
     "area_en": "Transport",
-    "query": "ttran",
+    "query": "n725_ttran",
     "folder": "TRN",
     "header": "",
     "kw_en": "car,motor,bike,cycle,ship,plane",
-    "kw_cz": "auto,motor,motorka,kolo,loď,letadlo"
+    "kw_cz": "auto,motor,motorka,kolo,loď,letadlo",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 85,
     "node_id": "256",
     "code": "545",
     "area_cz": "Státní zřízení",
@@ -1187,12 +1016,10 @@
     "folder": "POL",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 86,
     "node_id": "257",
     "code": "635",
     "area_cz": "Fyzikální chemie",
@@ -1201,12 +1028,10 @@
     "folder": "FCH",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 87,
     "node_id": "258",
     "code": "553",
     "area_cz": "Alchymie",
@@ -1215,96 +1040,82 @@
     "folder": "ALC",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 88,
     "node_id": "265",
     "code": "721",
     "area_cz": "Domácí",
     "area_en": "Home tools",
-    "query": "thome",
+    "query": "n721_thome",
     "folder": "HOM",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 89,
     "node_id": "267",
     "code": "552",
     "area_cz": "Symbolika",
     "area_en": "Symbolics",
-    "query": "symbol",
+    "query": "n552_symbol",
     "folder": "SMB",
     "header": "",
     "kw_en": "symbol",
-    "kw_cz": "symbol"
+    "kw_cz": "symbol",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 90,
     "node_id": "268",
-    "code": "421",
-    "area_cz": "Archaea - Archbacterium",
-    "area_en": "",
+    "code": "411",
+    "area_cz": "Archea",
+    "area_en": "Archaea",
     "query": "",
     "folder": "ABC",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 91,
     "node_id": "272",
     "code": "524",
     "area_cz": "Domácí cvičení",
-    "area_en": "Home",
+    "area_en": "Home Exercise",
     "query": "",
-    "folder": "ERO",
+    "folder": "EXR",
     "header": "",
-    "kw_en": "relation,sex,ero",
-    "kw_cz": "vztah,sex,ero"
+    "kw_en": "home exercise,workout,yoga",
+    "kw_cz": "domácí cvičení,trénink,jóga",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 92,
     "node_id": "276",
-    "code": "410",
-    "area_cz": "Mineraly",
-    "area_en": "Non-living",
+    "code": "440",
+    "area_cz": "Stavební kameny přírody",
+    "area_en": "Building Blocks of Nature",
     "query": "",
     "folder": "MINRL",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 93,
     "node_id": "301",
     "code": "546",
-    "area_cz": "Finančnitví",
+    "area_cz": "Finance",
     "area_en": "Finance",
     "query": "",
     "folder": "FIN",
     "header": "",
     "kw_en": "finance,stock,funding",
-    "kw_cz": "finan,burz"
+    "kw_cz": "finan,burz",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 94,
     "node_id": "309",
     "code": "549",
     "area_cz": "Psychologie",
@@ -1313,26 +1124,22 @@
     "folder": "PSY",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 95,
     "node_id": "316",
     "code": "636",
     "area_cz": "Analytická chemie",
-    "area_en": "Analytical Chenistry",
+    "area_en": "Analytical Chemistry",
     "query": "",
     "folder": "ACH",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 96,
     "node_id": "317",
     "code": "637",
     "area_cz": "Syntéza",
@@ -1341,40 +1148,34 @@
     "folder": "SNT",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 97,
     "node_id": "327",
-    "code": "413",
+    "code": "443",
     "area_cz": "Nerosty",
     "area_en": "Minerals",
-    "query": "mineral",
+    "query": "n443_mineral",
     "folder": "MIN",
     "header": "",
     "kw_en": "mineral",
-    "kw_cz": "minerál, hornin"
+    "kw_cz": "minerál, hornin",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 98,
     "node_id": "328",
     "code": "431",
-    "area_cz": "Fyzicko-geografická sféra",
-    "area_en": "Sphere",
+    "area_cz": "Zemské sféry",
+    "area_en": "Earth Spheres",
     "query": "",
     "folder": "FGS",
     "header": "",
     "kw_en": "atmos,litos,hydros",
-    "kw_cz": "atmos,litos,hydros"
+    "kw_cz": "atmos,litos,hydros",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 99,
     "node_id": "330",
     "code": "541",
     "area_cz": "Identita",
@@ -1383,48 +1184,151 @@
     "folder": "IDE",
     "header": "",
     "kw_en": "",
-    "kw_cz": ""
+    "kw_cz": "",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 100,
     "node_id": "331",
     "code": "551",
-    "area_cz": "Místa",
-    "area_en": "Places",
-    "query": "place",
+    "area_cz": "Posvátná a symbolická místa",
+    "area_en": "Sacred and Symbolic Places",
+    "query": "n551_place",
     "folder": "PLC",
     "header": "",
-    "kw_en": "place",
-    "kw_cz": "míst"
+    "kw_en": "sacred places,symbolism,pilgrimage",
+    "kw_cz": "posvátná místa,symbolika,poutě",
+    "parent_code": ""
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 101,
     "node_id": "333",
     "code": "434",
-    "area_cz": "Astronomie",
-    "area_en": "Astronomy",
+    "area_cz": "Základy astronomie",
+    "area_en": "Foundations of Astronomy",
     "query": "",
     "folder": "AST",
     "header": "",
     "kw_en": "astro",
-    "kw_cz": "astro"
+    "kw_cz": "astro",
+    "parent_code": "640"
   },
   {
-    "_sdc_source_file": "./backup/enc.csv",
-    "_sdc_source_file_mtime": "2026-03-23T14:45:52.910Z",
-    "_sdc_source_lineno": 102,
-    "node_id": "334",
+    "node_id": "335",
+    "code": "420",
+    "area_cz": "Voda",
+    "area_en": "Water",
+    "query": "",
+    "folder": "WATER",
+    "header": "",
+    "kw_en": "water,hydrology",
+    "kw_cz": "voda,hydrologie,hydrosféra",
+    "parent_code": ""
+  },
+  {
+    "node_id": "336",
+    "code": "421",
+    "area_cz": "Hydrologie a koloběh vody",
+    "area_en": "Hydrology and Water Cycle",
+    "query": "",
+    "folder": "HYD",
+    "header": "",
+    "kw_en": "hydrology,water cycle,precipitation,watershed",
+    "kw_cz": "hydrologie,koloběh vody,srážky,povodí",
+    "parent_code": ""
+  },
+  {
+    "node_id": "337",
+    "code": "422",
+    "area_cz": "Vodní útvary a podzemní voda",
+    "area_en": "Water Bodies and Groundwater",
+    "query": "",
+    "folder": "AQU",
+    "header": "",
+    "kw_en": "river,lake,sea,groundwater,wetland",
+    "kw_cz": "řeka,jezero,moře,podzemní voda,mokřad",
+    "parent_code": ""
+  },
+  {
+    "node_id": "338",
+    "code": "437",
+    "area_cz": "Atmosféra, počasí a klima",
+    "area_en": "Atmosphere, Weather and Climate",
+    "query": "",
+    "folder": "MET",
+    "header": "",
+    "kw_en": "meteorology,weather,climate,atmosphere",
+    "kw_cz": "meteorologie,počasí,klima,atmosféra",
+    "parent_code": ""
+  },
+  {
+    "node_id": "339",
+    "code": "640",
+    "area_cz": "Astronomie",
+    "area_en": "Astronomy",
+    "query": "",
+    "folder": "ASTRO",
+    "header": "",
+    "kw_en": "astronomy,universe,planets",
+    "kw_cz": "astronomie,vesmír,planety",
+    "parent_code": ""
+  },
+  {
+    "node_id": "340",
+    "code": "537",
+    "area_cz": "Citáty a humor",
+    "area_en": "Quotes and Humor",
+    "query": "n537_citat",
+    "folder": "QUO",
+    "header": "",
+    "kw_en": "quote,quotation,humor",
+    "kw_cz": "citát,výrok,humor",
+    "parent_code": ""
+  },
+  {
+    "node_id": "341",
+    "code": "539",
+    "area_cz": "Kalendář, svátky a výročí",
+    "area_en": "Calendar, Holidays and Anniversaries",
+    "query": "n539_calendar_day",
+    "folder": "CAL",
+    "header": "",
+    "kw_en": "calendar,holiday,anniversary,name day",
+    "kw_cz": "kalendář,svátek,výročí,jmeniny",
+    "parent_code": ""
+  },
+  {
+    "node_id": "342",
+    "code": "547",
+    "area_cz": "Místa, státy a mapy",
+    "area_en": "Places, Countries and Maps",
+    "query": "n547_country",
+    "folder": "GEO",
+    "header": "",
+    "kw_en": "place,country,map,locality,postal code,district",
+    "kw_cz": "místo,stát,obec,mapa,PSČ,okres",
+    "parent_code": ""
+  },
+  {
+    "node_id": "343",
+    "code": "515",
+    "area_cz": "Vztahy a rodina",
+    "area_en": "Relationships and Family",
+    "query": "",
+    "folder": "REL",
+    "header": "",
+    "kw_en": "relationships,family,partnership,parenthood,pregnancy",
+    "kw_cz": "vztahy,rodina,partnerství,rodičovství,soužití,těhotenství",
+    "parent_code": ""
+  },
+  {
+    "node_id": "344",
     "code": "526",
     "area_cz": "Konzum",
     "area_en": "Consum",
-    "query": "rest",
+    "query": "n526_rest",
     "folder": "CNS",
     "header": "",
     "kw_en": "resta,eat",
-    "kw_cz": "resta,jíd,jíst"
+    "kw_cz": "resta,jíd,jíst",
+    "parent_code": ""
   }
 ]

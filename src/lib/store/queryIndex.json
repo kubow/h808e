@@ -1,0 +1,178 @@
+{
+  "tables": {
+    "n415_flora": 139,
+    "n441_periodic": 118,
+    "n443_mineral": 717,
+    "n512_ingredient": 172,
+    "n521_game": 62,
+    "n526_rest": 36,
+    "n532_book": 502,
+    "n534_music": 76,
+    "n534_music_radio": 22,
+    "n537_citat": 23,
+    "n539_calendar_day": 668,
+    "n544_rss": 11,
+    "n547_country": 194,
+    "n547_cz_location": 16644,
+    "n552_symbol": 22,
+    "n554_zodiac": 12,
+    "n620_constants": 47,
+    "n630_methods": 19,
+    "n721_thome": 1,
+    "n722_tgard": 0,
+    "n723_tlab": 1,
+    "n724_topt": 2,
+    "n725_ttran": 1,
+    "n726_tele": 1,
+    "n729_tart": 2,
+    "n740_metric": 12,
+    "n741_data": 66,
+    "n742_os": 5,
+    "n743_sw": 382,
+    "n744_prg": 0
+  },
+  "codes": {
+    "740": [
+      "n740_metric"
+    ],
+    "741": [
+      "n741_data"
+    ],
+    "743": [
+      "n743_sw"
+    ],
+    "744": [
+      "n744_prg"
+    ],
+    "554": [
+      "n554_zodiac"
+    ],
+    "415": [
+      "n415_flora"
+    ],
+    "620": [
+      "n620_constants"
+    ],
+    "630": [
+      "n630_methods",
+      "n620_constants"
+    ],
+    "521": [
+      "n521_game"
+    ],
+    "724": [
+      "n724_topt"
+    ],
+    "729": [
+      "n729_tart"
+    ],
+    "534": [
+      "n534_music",
+      "n534_music_radio"
+    ],
+    "532": [
+      "n532_book"
+    ],
+    "742": [
+      "n742_os"
+    ],
+    "441": [
+      "n441_periodic"
+    ],
+    "512": [
+      "n512_ingredient"
+    ],
+    "544": [
+      "n544_rss"
+    ],
+    "723": [
+      "n723_tlab"
+    ],
+    "726": [
+      "n726_tele"
+    ],
+    "722": [
+      "n722_tgard"
+    ],
+    "725": [
+      "n725_ttran"
+    ],
+    "721": [
+      "n721_thome"
+    ],
+    "552": [
+      "n552_symbol"
+    ],
+    "443": [
+      "n443_mineral"
+    ],
+    "640": [
+      "n620_constants"
+    ],
+    "537": [
+      "n537_citat"
+    ],
+    "539": [
+      "n539_calendar_day"
+    ],
+    "547": [
+      "n547_country",
+      "n547_cz_location"
+    ],
+    "526": [
+      "n526_rest"
+    ]
+  },
+  "missing": [
+    "n412_bacteria",
+    "n414_funga",
+    "n416_anima",
+    "n436_planet",
+    "n442_sol",
+    "n511_health",
+    "n513_recipe",
+    "n531_lang",
+    "n533_stat",
+    "n535_movie",
+    "n536_histo",
+    "n551_place",
+    "n611_number",
+    "n621_mech",
+    "n626_element",
+    "n745_ntw"
+  ],
+  "tools": {
+    "time": {
+      "code": "721",
+      "name": "Časová pásma"
+    },
+    "calc": {
+      "code": "723",
+      "name": "Kalkulačka"
+    },
+    "planets": {
+      "code": "724",
+      "name": "Pozice planet"
+    },
+    "astro": {
+      "code": "724",
+      "name": "Astronomické grafy"
+    },
+    "map": {
+      "code": "725",
+      "name": "Mapy"
+    },
+    "qr-code": {
+      "code": "726",
+      "name": "Generátor QR kódů"
+    },
+    "color": {
+      "code": "729",
+      "name": "Výběr barev"
+    },
+    "whiteboard": {
+      "code": "729",
+      "name": "Tabule"
+    }
+  }
+}
