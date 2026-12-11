@@ -7,9 +7,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "node --test scripts/*.test.mjs",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "content:map": "node scripts/content-map.mjs",
-    "content:sync:enc": "node scripts/sync-enc.mjs",
     "data:planets:csv": "node scripts/build-planet-series.mjs"
   },
   "devDependencies": {
