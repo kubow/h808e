@@ -1,4 +1,5 @@
 <script>
+  import { t } from "$lib/i18n";
 
   const buttons = [
     [
@@ -87,7 +88,7 @@
       message = "";
       justEvaluated = true;
     } catch (error) {
-      message = error.message;
+      message = error.message; // a `language` key, shown through $t
       justEvaluated = false;
     }
   }
@@ -111,6 +112,12 @@
       return;
     }
 
+    // typing in the header search (or any other field) is not for the calculator
+    const target = event.target;
+    if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) {
+      return;
+    }
+
     if (/^[0-9+\-*/().%]$/.test(event.key)) {
       event.preventDefault();
       appendValue(event.key);
@@ -129,7 +136,8 @@
       return;
     }
 
-    if (event.key === "Escape") {
+    // Escape clears; on an empty display it is left to the popup, which closes
+    if (event.key === "Escape" && (expression !== "0" || message)) {
       event.preventDefault();
       clearExpression();
     }
@@ -145,7 +153,7 @@
 
     function consume(expected) {
       if (current()?.value !== expected) {
-        throw new Error("Check the expression");
+        throw new Error("calc_err_expression");
       }
 
       index += 1;
@@ -173,7 +181,7 @@
         const right = parseUnary();
 
         if (operator === "/" && right === 0) {
-          throw new Error("Cannot divide by zero");
+          throw new Error("calc_err_divide_zero");
         }
 
         value = operator === "*" ? value * right : value / right;
@@ -211,7 +219,7 @@
       const token = current();
 
       if (!token) {
-        throw new Error("Check the expression");
+        throw new Error("calc_err_expression");
       }
 
       if (token.type === "number") {
@@ -226,13 +234,13 @@
         return value;
       }
 
-      throw new Error("Check the expression");
+      throw new Error("calc_err_expression");
     }
 
     const value = parseExpression();
 
     if (index !== tokens.length || !Number.isFinite(value)) {
-      throw new Error("Check the expression");
+      throw new Error("calc_err_expression");
     }
 
     return value;
@@ -259,7 +267,7 @@
         }
 
         if ((numberText.match(/\./g) ?? []).length > 1 || numberText === ".") {
-          throw new Error("Check the number");
+          throw new Error("calc_err_number");
         }
 
         tokens.push({ type: "number", value: Number(numberText) });
@@ -272,7 +280,7 @@
         continue;
       }
 
-      throw new Error("Unsupported input");
+      throw new Error("calc_err_input");
     }
 
     return tokens;
@@ -280,7 +288,7 @@
 
   function formatNumber(value) {
     if (!Number.isFinite(value)) {
-      throw new Error("Result is not finite");
+      throw new Error("calc_err_finite");
     }
 
     if (Object.is(value, -0)) {
@@ -292,47 +300,44 @@
 </script>
 
 
-<svelte:window onkeydown={handleKeydown} />
+<!-- document runs before the popup's window listener, which skips handled keys -->
+<svelte:document onkeydown={handleKeydown} />
 
-<section class="tool-root">
-
-  <section class="calculator" aria-label="Calculator">
-    <div class="display" aria-live="polite">
-      <div class="expression">{expression}</div>
-      <div class:error={message} class="preview">
-        {message || (preview ? `= ${preview}` : "\u00a0")}
-      </div>
+<section class="calculator" aria-label={$t("tool_calc")}>
+  <div class="display" aria-live="polite">
+    <div class="expression">{expression}</div>
+    <div class:error={message} class="preview">
+      {message ? $t(message) : preview ? `= ${preview}` : "\u00a0"}
     </div>
+  </div>
 
-    <div class="keypad">
-      {#each buttons as row}
-        {#each row as button}
-          <button
-            type="button"
-            class:utility={button.tone === "utility"}
-            class:operator={button.tone === "operator"}
-            class:equals={button.tone === "equals"}
-            onclick={() => handleButton(button)}
-          >
-            {button.label}
-          </button>
-        {/each}
+  <div class="keypad">
+    {#each buttons as row}
+      {#each row as button}
+        <button
+          type="button"
+          class:utility={button.tone === "utility"}
+          class:operator={button.tone === "operator"}
+          class:equals={button.tone === "equals"}
+          aria-label={button.action ? $t(`calc_${button.action}`) : undefined}
+          onclick={() => handleButton(button)}
+        >
+          {button.label}
+        </button>
       {/each}
-      <button type="button" class="utility wide" onclick={backspace}>Backspace</button>
-    </div>
-  </section>
+    {/each}
+    <button type="button" class="utility wide" aria-label={$t("calc_backspace")} onclick={backspace}>⌫ {$t("calc_backspace")}</button>
+  </div>
+  <p class="ui-muted hint">{$t("calc_keyboard_hint")}</p>
 </section>
 
 <style>
-  .tool-root {
-    display: grid;
-    gap: 1rem;
-  }
-
+  /* the keypad is the calculator's own control; its colours are the shared roles */
   .calculator {
-    width: min(100%, 28rem);
+    width: min(100%, 30rem);
     display: grid;
     gap: 1rem;
+    align-self: start;
     justify-self: center;
     padding: 1rem;
     border-radius: var(--radius);
@@ -340,7 +345,7 @@
     background: var(--component-background);
     box-shadow:
       inset 0 0 0 1px var(--border-subtle),
-      0 1.2rem 2.5rem rgb(15 23 42 / 0.12);
+      var(--ui-shadow);
   }
 
   .display {
@@ -350,7 +355,8 @@
     gap: 0.45rem;
     padding: 1rem;
     border-radius: calc(var(--radius) - 0.15rem);
-    background: color-mix(in srgb, var(--component-foreground) 7%, transparent);
+    background: var(--ui-field);
+    box-shadow: inset 0 0 0 1px var(--border-subtle);
   }
 
   .expression {
@@ -371,7 +377,7 @@
   }
 
   .preview.error {
-    color: hsl(var(--destructive));
+    color: var(--ui-danger);
   }
 
   .keypad {
@@ -382,13 +388,15 @@
 
   button {
     min-height: 3.25rem;
-    border: 0;
+    border: 1px solid transparent;
     border-radius: calc(var(--radius) - 0.15rem);
     color: var(--component-foreground);
     background: color-mix(in srgb, var(--component-foreground) 8%, transparent);
     cursor: pointer;
+    font: inherit;
     font-size: 1.15rem;
     font-weight: 650;
+    transition: background-color 160ms ease;
   }
 
   button:hover {
@@ -396,28 +404,46 @@
   }
 
   button:focus-visible {
-    outline: 3px solid hsl(var(--ring) / 0.45);
+    outline: 3px solid var(--ui-ring);
     outline-offset: 2px;
   }
 
-  button.utility {
-    color: hsl(var(--accent-foreground));
-    background: hsl(var(--accent) / 0.82);
+  button.operator {
+    border-color: var(--border-subtle);
+    background: color-mix(in srgb, var(--ui-action) 45%, transparent);
   }
 
-  button.operator {
-    color: var(--menu-foreground);
-    background: color-mix(in srgb, var(--menu-background) 82%, black);
+  button.operator:hover {
+    background: color-mix(in srgb, var(--ui-action) 65%, transparent);
+  }
+
+  button.utility {
+    color: var(--ui-highlight-foreground);
+    background: var(--ui-highlight);
+  }
+
+  button.utility:hover {
+    background: color-mix(in srgb, var(--ui-highlight) 86%, black);
   }
 
   button.equals {
-    color: hsl(var(--primary-foreground));
-    background: hsl(var(--primary));
+    color: var(--ui-action-foreground);
+    background: var(--ui-action);
+    border-color: var(--ui-highlight);
+  }
+
+  button.equals:hover {
+    background: color-mix(in srgb, var(--ui-action) 86%, black);
   }
 
   button.wide {
     grid-column: 1 / -1;
     min-height: 2.9rem;
     font-size: var(--font-size-2);
+  }
+
+  .hint {
+    font-size: var(--font-size-0);
+    text-align: center;
   }
 </style>

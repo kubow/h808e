@@ -37,8 +37,8 @@
   }
 
   .ui-badge.primary {
-    color: hsl(var(--primary-foreground));
-    background: hsl(var(--primary));
+    color: var(--ui-action-foreground);
+    background: var(--ui-action);
   }
 
   .ui-badge.outline {

@@ -3,15 +3,17 @@
   import Badge from "$lib/ui/Badge.svelte";
   import Button from "$lib/ui/Button.svelte";
   import Card from "$lib/ui/Card.svelte";
+  import Field from "$lib/ui/Field.svelte";
+  import { t } from "$lib/i18n";
 
   const STORAGE_KEY = "h808e-whiteboard-v1";
   const BOARD_WIDTH = 1920;
   const BOARD_HEIGHT = 1080;
   const tools = [
-    { id: "edit", label: "Edit" },
-    { id: "pen", label: "Pen" },
-    { id: "highlighter", label: "Highlighter" },
-    { id: "eraser", label: "Eraser" },
+    { id: "edit", key: "wb_tool_edit" },
+    { id: "pen", key: "wb_tool_pen" },
+    { id: "highlighter", key: "wb_tool_highlighter" },
+    { id: "eraser", key: "wb_tool_eraser" },
   ];
 
   let canvas;
@@ -20,7 +22,7 @@
   let activeStroke = null;
   let movingStroke = null;
 
-  let boards = $state([createBoard("Whiteboard 1")]);
+  let boards = $state([createBoard(boardName(1))]);
   let currentIndex = $state(0);
   let currentTool = $state("pen");
   let color = $state("#1D5F8A");
@@ -35,7 +37,12 @@
     currentBoard?.strokes?.find((stroke) => stroke.id === selectedStrokeId)
   );
 
-  function createBoard(title = "Whiteboard", source = null) {
+  /** default title of the n-th board, in the reader's language */
+  function boardName(n) {
+    return $t("wb_board_n", { n });
+  }
+
+  function createBoard(title = $t("wb_board_default"), source = null) {
     return {
       id: makeId(),
       title,
@@ -364,7 +371,7 @@
   }
 
   function addBoard() {
-    boards.push(createBoard(`Whiteboard ${boards.length + 1}`));
+    boards.push(createBoard(boardName(boards.length + 1)));
     currentIndex = boards.length - 1;
     selectedStrokeId = "";
     movingStroke = null;
@@ -373,7 +380,7 @@
   }
 
   function duplicateBoard() {
-    const title = `${currentBoard.title || "Whiteboard"} Copy`;
+    const title = $t("wb_board_copy", { title: currentBoard.title || $t("wb_board_default") });
     boards.splice(currentIndex + 1, 0, createBoard(title, currentBoard));
     currentIndex += 1;
     selectedStrokeId = "";
@@ -385,7 +392,7 @@
   function removeBoard() {
     if (boards.length === 1) {
       clearBoard();
-      currentBoard.title = "Whiteboard 1";
+      currentBoard.title = boardName(1);
       persist();
       return;
     }
@@ -409,7 +416,7 @@
   }
 
   function renameBoard(event) {
-    currentBoard.title = event.currentTarget.value || "Whiteboard";
+    currentBoard.title = event.currentTarget.value || $t("wb_board_default");
     persist();
   }
 
@@ -505,12 +512,12 @@
 
       boards = saved.boards.map((board, index) => ({
         id: board.id || makeId(),
-        title: board.title || `Whiteboard ${index + 1}`,
+        title: board.title || boardName(index + 1),
         strokes: Array.isArray(board.strokes) ? board.strokes : [],
       }));
       currentIndex = clamp(saved.currentIndex ?? 0, 0, boards.length - 1);
     } catch {
-      boards = [createBoard("Whiteboard 1")];
+      boards = [createBoard(boardName(1))];
       currentIndex = 0;
     }
   }
@@ -553,27 +560,21 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<section class="tool-root">
-  <div class="tool-meta">
-    <div class="board-status">
-      <Badge variant="outline">{boardPosition}</Badge>
-    </div>
-  </div>
-
-  <Card class="whiteboard-app" variant="panel" padding="none">
-    <div class="toolbar" aria-label="Whiteboard controls">
-      <div class="toolbar-group board-title-group">
-        <label>
-          <span>Board</span>
-          <input value={currentBoard?.title || ""} oninput={renameBoard} />
-        </label>
+<div class="wb-tool">
+  <Card class="wb-app" variant="panel" padding="none">
+    <div class="toolbar" role="toolbar" aria-label={$t("wb_controls")}>
+      <div class="group board-title">
+        <Field label={$t("wb_board")}>
+          <input type="text" value={currentBoard?.title || ""} oninput={renameBoard} />
+        </Field>
       </div>
 
-      <div class="toolbar-group">
-        {#each tools as tool}
+      <div class="group" role="group" aria-label={$t("wb_tools")}>
+        {#each tools as tool (tool.id)}
           <Button
-            variant={currentTool === tool.id ? "default" : "outline"}
+            variant="outline"
             size="sm"
+            pressed={currentTool === tool.id}
             onclick={() => {
               currentTool = tool.id;
               if (tool.id !== "edit") {
@@ -583,99 +584,96 @@
               }
             }}
           >
-            {tool.label}
+            {$t(tool.key)}
           </Button>
         {/each}
       </div>
 
-      <div class="toolbar-group color-group">
-        <label>
-          <span>Color</span>
+      <div class="group">
+        <Field label={$t("wb_color")}>
           <input type="color" value={color} oninput={handleColorInput} />
-        </label>
-        <label>
-          <span>Size</span>
+        </Field>
+        <Field class="size-field" label={$t("wb_size")}>
           <input type="range" min="2" max="48" step="1" value={brushSize} oninput={handleBrushSizeInput} />
-        </label>
+        </Field>
         <output>{brushSize}px</output>
       </div>
 
-      <div class="toolbar-group object-group">
+      <div class="group object-group">
         <Badge variant={selectedStroke ? "primary" : "muted"}>
-          {selectedStroke ? `${selectedStroke.tool} object` : "No object"}
+          {selectedStroke
+            ? $t("wb_object_selected", { tool: $t(tools.find((tool) => tool.id === selectedStroke.tool)?.key ?? "wb_tool_pen") })
+            : $t("wb_no_object")}
         </Badge>
         <Button variant="outline" size="sm" disabled={!selectedStroke} onclick={duplicateSelectedStroke}>
-          Duplicate object
+          {$t("wb_object_duplicate")}
         </Button>
         <Button variant="outline" size="sm" disabled={!selectedStroke} onclick={deleteSelectedStroke}>
-          Delete object
+          {$t("wb_object_delete")}
         </Button>
       </div>
 
-      <div class="toolbar-group action-group">
-        <Button variant="outline" size="sm" disabled={!canUndo} onclick={undoStroke}>Undo</Button>
-        <Button variant="outline" size="sm" disabled={!canUndo} onclick={clearBoard}>Clear</Button>
-        <Button variant="outline" size="sm" onclick={exportPng}>PNG</Button>
+      <div class="group actions">
+        <Button variant="outline" size="sm" disabled={!canUndo} onclick={undoStroke}>{$t("wb_undo")}</Button>
+        <Button variant="outline" size="sm" disabled={!canUndo} onclick={clearBoard}>{$t("wb_clear")}</Button>
+        <Button variant="outline" size="sm" onclick={exportPng} title={$t("wb_export_title")}>{$t("wb_export")}</Button>
       </div>
     </div>
 
     <div class="canvas-frame">
-      <canvas
-        bind:this={canvas}
-        width={BOARD_WIDTH}
-        height={BOARD_HEIGHT}
-        onpointerdown={startStroke}
-        onpointermove={moveStroke}
-        onpointerup={finishStroke}
-        onpointercancel={finishStroke}
-        onpointerleave={finishStroke}
-        class:edit-mode={currentTool === "edit"}
-      ></canvas>
+      <!-- the box the board is fitted into; the canvas keeps 16:9, so pointer mapping stays exact -->
+      <div class="canvas-fit">
+        <canvas
+          bind:this={canvas}
+          width={BOARD_WIDTH}
+          height={BOARD_HEIGHT}
+          aria-label={$t("wb_canvas")}
+          onpointerdown={startStroke}
+          onpointermove={moveStroke}
+          onpointerup={finishStroke}
+          onpointercancel={finishStroke}
+          onpointerleave={finishStroke}
+          class:edit-mode={currentTool === "edit"}
+        ></canvas>
+      </div>
     </div>
 
-    <div class="board-strip" aria-label="Whiteboards">
-      <div class="board-actions">
-        <Button size="sm" onclick={addBoard}>New</Button>
-        <Button variant="outline" size="sm" onclick={duplicateBoard}>Duplicate</Button>
-        <Button variant="outline" size="sm" onclick={removeBoard}>Remove</Button>
+    <div class="board-strip" role="group" aria-label={$t("wb_boards")}>
+      <div class="group">
+        <Button size="sm" onclick={addBoard}>{$t("wb_board_new")}</Button>
+        <Button variant="outline" size="sm" onclick={duplicateBoard}>{$t("wb_board_duplicate")}</Button>
+        <Button variant="outline" size="sm" onclick={removeBoard}>{$t("wb_board_remove")}</Button>
+        <Badge variant="outline">{boardPosition}</Badge>
       </div>
 
       <div class="board-tabs">
-        {#each boards as board, index}
-          <button
-            type="button"
-            class:active={index === currentIndex}
+        {#each boards as board, index (board.id)}
+          <Button
+            class="board-tab"
+            variant="outline"
+            size="sm"
+            pressed={index === currentIndex}
             onclick={() => selectBoard(index)}
           >
-            <span>{board.title || `Whiteboard ${index + 1}`}</span>
-            <small>{board.strokes.length} strokes</small>
-          </button>
+            <span>{board.title || boardName(index + 1)}</span>
+            <small>{$t("wb_strokes", { n: board.strokes.length })}</small>
+          </Button>
         {/each}
       </div>
     </div>
   </Card>
-</section>
+</div>
 
 <style>
-  .tool-root {
+  .wb-tool {
     display: grid;
-    gap: 1rem;
+    min-height: 100%;
   }
 
-  .tool-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: center;
-  }
-
-  .board-status {
-    display: flex;
-    justify-content: flex-end;
-  }
-
-  :global(.whiteboard-app) {
+  /* toolbar on top, the board takes the remaining height, board tabs below */
+  .wb-tool :global(.wb-app) {
     display: grid;
+    grid-template-rows: auto minmax(18rem, 1fr) auto;
     overflow: hidden;
   }
 
@@ -686,67 +684,38 @@
     align-items: end;
     gap: 0.75rem;
     padding: 0.85rem;
-    background: color-mix(in srgb, var(--component-background) 84%, hsl(var(--background)));
   }
 
   .toolbar {
     border-bottom: 1px solid var(--border-subtle);
   }
 
-  .toolbar-group,
-  .board-actions {
+  .group {
     display: flex;
+    flex-wrap: wrap;
     align-items: end;
     gap: 0.5rem;
   }
 
-  .board-title-group {
-    min-width: min(18rem, 100%);
+  .board-title {
+    min-width: min(16rem, 100%);
   }
 
-  label {
-    display: grid;
-    gap: 0.3rem;
-    min-width: 0;
-    font-size: var(--font-size-0);
-    color: color-mix(in srgb, var(--component-foreground) 68%, transparent);
-  }
-
-  label input {
-    min-height: 2.35rem;
-  }
-
-  input[type="text"],
-  input:not([type]) {
+  .board-title :global(.ui-field) {
     width: 100%;
-    border: 1px solid var(--border-subtle);
-    border-radius: calc(var(--radius) - 0.15rem);
-    padding: 0 0.75rem;
-    color: var(--component-foreground);
-    background: hsl(var(--card));
   }
 
-  input[type="color"] {
-    width: 3rem;
+  .group :global(.size-field input[type="range"]) {
+    width: min(11rem, 32vw);
     min-height: 2.35rem;
-    border: 1px solid var(--border-subtle);
-    border-radius: calc(var(--radius) - 0.15rem);
-    padding: 0.2rem;
-    background: hsl(var(--card));
-    cursor: pointer;
-  }
-
-  input[type="range"] {
-    width: min(12rem, 32vw);
-    accent-color: hsl(var(--primary));
   }
 
   output {
-    min-width: 3.4rem;
-    min-height: 2.35rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-width: 3.4rem;
+    min-height: 2.35rem;
     border-radius: calc(var(--radius) - 0.15rem);
     color: var(--component-foreground);
     background: color-mix(in srgb, var(--component-foreground) 7%, transparent);
@@ -754,36 +723,43 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .action-group {
-    margin-left: auto;
-  }
-
   .object-group {
-    padding-left: 0.5rem;
+    align-items: center;
+    align-self: end;
+    padding-left: 0.75rem;
     border-left: 1px solid var(--border-subtle);
   }
 
+  .actions {
+    margin-left: auto;
+  }
+
+  /* grid paper around the (light) board */
   .canvas-frame {
     display: grid;
-    place-items: center;
-    min-height: 28rem;
+    min-height: 0;
     padding: 1rem;
     background:
-      linear-gradient(90deg, color-mix(in srgb, hsl(var(--background)) 90%, transparent) 1px, transparent 1px),
-      linear-gradient(color-mix(in srgb, hsl(var(--background)) 90%, transparent) 1px, transparent 1px),
-      color-mix(in srgb, hsl(var(--background)) 82%, var(--component-background));
+      linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px),
+      linear-gradient(var(--border-subtle) 1px, transparent 1px);
     background-size: 24px 24px;
   }
 
+  .canvas-fit {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    container-type: size;
+  }
+
   canvas {
-    width: min(100%, calc((100vh - 18rem) * 16 / 9));
-    min-width: min(100%, 22rem);
-    max-height: calc(100vh - 18rem);
+    display: block;
+    width: min(100cqw, 100cqh * 16 / 9);
     aspect-ratio: 16 / 9;
     border-radius: calc(var(--radius) - 0.15rem);
     background: white;
     box-shadow:
-      0 20px 50px rgb(15 23 42 / 0.22),
+      0 20px 50px rgb(15 23 42 / 0.28),
       0 0 0 1px var(--border-subtle);
     touch-action: none;
     cursor: crosshair;
@@ -798,66 +774,42 @@
     border-top: 1px solid var(--border-subtle);
   }
 
-  .board-actions {
-    flex-shrink: 0;
-  }
-
   .board-tabs {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
     gap: 0.5rem;
     flex: 1;
     min-width: min(100%, 20rem);
   }
 
-  .board-tabs button {
+  .board-tabs :global(.board-tab) {
     display: grid;
-    gap: 0.2rem;
-    min-width: 0;
-    border: 1px solid var(--border-subtle);
-    border-radius: calc(var(--radius) - 0.15rem);
-    padding: 0.65rem 0.75rem;
-    color: var(--component-foreground);
-    background: color-mix(in srgb, var(--component-foreground) 6%, transparent);
+    justify-content: stretch;
+    justify-items: start;
+    gap: 0.1rem;
+    padding: 0.5rem 0.75rem;
     text-align: left;
-    cursor: pointer;
-  }
-
-  .board-tabs button.active {
-    border-color: color-mix(in srgb, hsl(var(--primary)) 54%, var(--border-subtle));
-    background: color-mix(in srgb, hsl(var(--primary)) 14%, transparent);
   }
 
   .board-tabs span,
   .board-tabs small {
+    max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .board-tabs small {
-    opacity: 0.64;
+    font-weight: 400;
+    opacity: 0.72;
   }
 
   @media (max-width: 720px) {
-    .tool-root {
-      padding: 1rem;
-    }
-
-    .toolbar,
-    .board-strip,
-    .toolbar-group,
-    .board-actions {
-      align-items: stretch;
-    }
-
-    .toolbar-group,
-    .board-actions {
+    .group {
       width: 100%;
-      flex-wrap: wrap;
     }
 
-    .action-group {
+    .actions {
       margin-left: 0;
     }
 
@@ -867,14 +819,11 @@
     }
 
     .canvas-frame {
-      min-height: 18rem;
       padding: 0.6rem;
     }
 
-    canvas {
-      width: 100%;
-      min-width: 0;
-      max-height: none;
+    .wb-tool :global(.wb-app) {
+      grid-template-rows: auto minmax(14rem, 1fr) auto;
     }
   }
 </style>

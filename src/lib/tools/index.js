@@ -14,11 +14,12 @@ const COMPONENTS = {
   whiteboard: () => import("./Whiteboard.svelte"),
 };
 
-/** app -> { app, code, name, load } for every tool placed in the database */
+/** app -> { app, code, name, key, load } for every tool placed in the database */
 export const TOOLS = Object.fromEntries(
   Object.entries(queryIndex.tools ?? {})
     .filter(([app]) => COMPONENTS[app])
-    .map(([app, place]) => [app, { app, ...place, load: COMPONENTS[app] }])
+    // `key`: the tool's row in the `language` table (its translated name)
+    .map(([app, place]) => [app, { app, ...place, key: `tool_${app.replace(/-/g, "_")}`, load: COMPONENTS[app] }])
 );
 
 /** Address of a tool, e.g. toolHref("planets") -> "/724/planets/" */

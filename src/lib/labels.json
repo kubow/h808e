@@ -1,0 +1,866 @@
+{
+  "close": {
+    "cz": "Zavřít",
+    "en": "Close"
+  },
+  "view_switch": {
+    "cz": "Zobrazení",
+    "en": "View"
+  },
+  "view_text": {
+    "cz": "Text",
+    "en": "Text"
+  },
+  "view_list": {
+    "cz": "Seznam",
+    "en": "List"
+  },
+  "tool_loading": {
+    "cz": "Načítám nástroj…",
+    "en": "Loading the tool…"
+  },
+  "tool_working": {
+    "cz": "Načítám…",
+    "en": "Loading…"
+  },
+  "tool_loaded": {
+    "cz": "Načteno",
+    "en": "Loaded"
+  },
+  "tool_time": {
+    "cz": "Časová pásma",
+    "en": "Time zones"
+  },
+  "tool_calc": {
+    "cz": "Kalkulačka",
+    "en": "Calculator"
+  },
+  "tool_planets": {
+    "cz": "Pozice planet",
+    "en": "Planet positions"
+  },
+  "tool_astro": {
+    "cz": "Astronomické grafy",
+    "en": "Astronomical charts"
+  },
+  "tool_map": {
+    "cz": "Mapy",
+    "en": "Maps"
+  },
+  "tool_qr_code": {
+    "cz": "Generátor QR kódů",
+    "en": "QR code generator"
+  },
+  "tool_color": {
+    "cz": "Výběr barev",
+    "en": "Colour picker"
+  },
+  "tool_whiteboard": {
+    "cz": "Tabule",
+    "en": "Whiteboard"
+  },
+  "map_source": {
+    "cz": "Externí mapa",
+    "en": "External map"
+  },
+  "map_title": {
+    "cz": "Místa v Česku",
+    "en": "Places in Czechia"
+  },
+  "map_privacy": {
+    "cz": "Mapa se načte z umap.openstreetmap.fr, až když o ni požádáte.",
+    "en": "The map loads from umap.openstreetmap.fr only after you ask for it."
+  },
+  "map_load": {
+    "cz": "Načíst mapu",
+    "en": "Load map"
+  },
+  "map_open_full": {
+    "cz": "Otevřít celou mapu",
+    "en": "Open full map"
+  },
+  "map_local_data": {
+    "cz": "Místní data",
+    "en": "Local data"
+  },
+  "map_topology": {
+    "cz": "Topologický model",
+    "en": "Topology model"
+  },
+  "map_collections": {
+    "cz": "Kolekce",
+    "en": "Collections"
+  },
+  "map_geometries": {
+    "cz": "Geometrie",
+    "en": "Geometries"
+  },
+  "map_arcs": {
+    "cz": "Oblouky",
+    "en": "Arcs"
+  },
+  "map_deferred": {
+    "cz": "Načte se až na vyžádání.",
+    "en": "Loaded only on request."
+  },
+  "map_load_summary": {
+    "cz": "Načíst přehled",
+    "en": "Load summary"
+  },
+  "map_load_error": {
+    "cz": "Topologická data se nepodařilo načíst.",
+    "en": "Unable to load the topology data."
+  },
+  "calc_clear": {
+    "cz": "Vymazat",
+    "en": "Clear"
+  },
+  "calc_equals": {
+    "cz": "Rovná se",
+    "en": "Equals"
+  },
+  "calc_backspace": {
+    "cz": "Smazat poslední",
+    "en": "Delete last"
+  },
+  "calc_keyboard_hint": {
+    "cz": "Lze psát i z klávesnice: číslice, + − * / ( ) %, Enter spočítá, Esc vymaže.",
+    "en": "You can also type: digits, + − * / ( ) %, Enter computes, Esc clears."
+  },
+  "calc_err_expression": {
+    "cz": "Zkontrolujte výraz",
+    "en": "Check the expression"
+  },
+  "calc_err_divide_zero": {
+    "cz": "Nulou dělit nelze",
+    "en": "Cannot divide by zero"
+  },
+  "calc_err_number": {
+    "cz": "Zkontrolujte číslo",
+    "en": "Check the number"
+  },
+  "calc_err_input": {
+    "cz": "Nepodporovaný vstup",
+    "en": "Unsupported input"
+  },
+  "calc_err_finite": {
+    "cz": "Výsledek není konečné číslo",
+    "en": "The result is not a finite number"
+  },
+  "color_selected": {
+    "cz": "Vybraná barva {hex}",
+    "en": "Selected colour {hex}"
+  },
+  "color_picker": {
+    "cz": "Kapátko",
+    "en": "Picker"
+  },
+  "color_copy": {
+    "cz": "Kopírovat",
+    "en": "Copy"
+  },
+  "color_copied": {
+    "cz": "Zkopírováno do schránky",
+    "en": "Copied to the clipboard"
+  },
+  "color_copy_unavailable": {
+    "cz": "Kopírování není k dispozici",
+    "en": "Copying is not available"
+  },
+  "color_hex_hint": {
+    "cz": "Zadejte #RGB nebo #RRGGBB",
+    "en": "Use #RGB or #RRGGBB"
+  },
+  "color_values": {
+    "cz": "Hodnoty barvy",
+    "en": "Colour values"
+  },
+  "color_swatches": {
+    "cz": "Připravené barvy",
+    "en": "Preset colours"
+  },
+  "color_select": {
+    "cz": "Vybrat {hex}",
+    "en": "Select {hex}"
+  },
+  "planets_moon": {
+    "cz": "Měsíc",
+    "en": "Moon"
+  },
+  "planets_illumination": {
+    "cz": "Osvětlení",
+    "en": "Illuminated"
+  },
+  "planets_waxing": {
+    "cz": "Dorůstá",
+    "en": "Waxing"
+  },
+  "planets_waning": {
+    "cz": "Ubývá",
+    "en": "Waning"
+  },
+  "planets_lunar_age": {
+    "cz": "Stáří Měsíce",
+    "en": "Lunar age"
+  },
+  "planets_days": {
+    "cz": "{n} dní",
+    "en": "{n} days"
+  },
+  "planets_computed_for": {
+    "cz": "Spočítáno pro",
+    "en": "Computed for"
+  },
+  "planets_note": {
+    "cz": "Geocentrické ekliptikální délky spočítané právě teď z Keplerových drah, bez datového souboru; přesnost zhruba 1 obloukovou minutu pro roky 1800–2050.",
+    "en": "Geocentric ecliptic longitudes computed right now from Keplerian orbital elements, no dataset involved; accurate to about 1 arcminute for 1800–2050 AD."
+  },
+  "planets_see_astro": {
+    "cz": "Tisíce let do minulosti i budoucnosti: astronomické grafy.",
+    "en": "Thousands of years back and ahead: astronomical charts."
+  },
+  "planets_longitude": {
+    "cz": "Ekliptikální délka",
+    "en": "Ecliptic longitude"
+  },
+  "planet_mercury": {
+    "cz": "Merkur",
+    "en": "Mercury"
+  },
+  "planet_venus": {
+    "cz": "Venuše",
+    "en": "Venus"
+  },
+  "planet_mars": {
+    "cz": "Mars",
+    "en": "Mars"
+  },
+  "planet_jupiter": {
+    "cz": "Jupiter",
+    "en": "Jupiter"
+  },
+  "planet_saturn": {
+    "cz": "Saturn",
+    "en": "Saturn"
+  },
+  "planet_uranus": {
+    "cz": "Uran",
+    "en": "Uranus"
+  },
+  "planet_neptune": {
+    "cz": "Neptun",
+    "en": "Neptune"
+  },
+  "planet_pluto": {
+    "cz": "Pluto",
+    "en": "Pluto"
+  },
+  "zodiac_aries": {
+    "cz": "Beran",
+    "en": "Aries"
+  },
+  "zodiac_taurus": {
+    "cz": "Býk",
+    "en": "Taurus"
+  },
+  "zodiac_gemini": {
+    "cz": "Blíženci",
+    "en": "Gemini"
+  },
+  "zodiac_cancer": {
+    "cz": "Rak",
+    "en": "Cancer"
+  },
+  "zodiac_leo": {
+    "cz": "Lev",
+    "en": "Leo"
+  },
+  "zodiac_virgo": {
+    "cz": "Panna",
+    "en": "Virgo"
+  },
+  "zodiac_libra": {
+    "cz": "Váhy",
+    "en": "Libra"
+  },
+  "zodiac_scorpio": {
+    "cz": "Štír",
+    "en": "Scorpio"
+  },
+  "zodiac_sagittarius": {
+    "cz": "Střelec",
+    "en": "Sagittarius"
+  },
+  "zodiac_capricorn": {
+    "cz": "Kozoroh",
+    "en": "Capricorn"
+  },
+  "zodiac_aquarius": {
+    "cz": "Vodnář",
+    "en": "Aquarius"
+  },
+  "zodiac_pisces": {
+    "cz": "Ryby",
+    "en": "Pisces"
+  },
+  "moon_phase_0": {
+    "cz": "Nov",
+    "en": "New Moon"
+  },
+  "moon_phase_1": {
+    "cz": "Dorůstající srpek",
+    "en": "Waxing Crescent"
+  },
+  "moon_phase_2": {
+    "cz": "První čtvrť",
+    "en": "First Quarter"
+  },
+  "moon_phase_3": {
+    "cz": "Dorůstající Měsíc",
+    "en": "Waxing Gibbous"
+  },
+  "moon_phase_4": {
+    "cz": "Úplněk",
+    "en": "Full Moon"
+  },
+  "moon_phase_5": {
+    "cz": "Couvající Měsíc",
+    "en": "Waning Gibbous"
+  },
+  "moon_phase_6": {
+    "cz": "Poslední čtvrť",
+    "en": "Last Quarter"
+  },
+  "moon_phase_7": {
+    "cz": "Ubývající srpek",
+    "en": "Waning Crescent"
+  },
+  "astro_range": {
+    "cz": "Časový rozsah",
+    "en": "Time range"
+  },
+  "astro_series": {
+    "cz": "Planety v grafu",
+    "en": "Planets in the chart"
+  },
+  "astro_axis_year": {
+    "cz": "Rok",
+    "en": "Year"
+  },
+  "astro_axis_longitude": {
+    "cz": "Geocentrická délka (°)",
+    "en": "Geocentric longitude (°)"
+  },
+  "astro_note": {
+    "cz": "20 000 let měsíčních délek ve čtyřech předpočítaných souborech; graf přiblížíte posuvníkem rozsahu pod ním.",
+    "en": "20,000 years of monthly longitudes in four precomputed datasets; drag the range selector under the chart to zoom."
+  },
+  "astro_see_planets": {
+    "cz": "Poloha právě teď: pozice planet.",
+    "en": "Positions right now: planet positions."
+  },
+  "qr_content": {
+    "cz": "Obsah",
+    "en": "Content"
+  },
+  "qr_appearance": {
+    "cz": "Vzhled",
+    "en": "Appearance"
+  },
+  "qr_preview": {
+    "cz": "Náhled",
+    "en": "Preview"
+  },
+  "qr_type": {
+    "cz": "Typ QR kódu",
+    "en": "QR code type"
+  },
+  "qr_type_text": {
+    "cz": "Text",
+    "en": "Text"
+  },
+  "qr_type_url": {
+    "cz": "URL adresa",
+    "en": "URL"
+  },
+  "qr_type_email": {
+    "cz": "E-mail",
+    "en": "Email"
+  },
+  "qr_type_tel": {
+    "cz": "Telefonní číslo",
+    "en": "Phone number"
+  },
+  "qr_type_sms": {
+    "cz": "SMS",
+    "en": "SMS"
+  },
+  "qr_type_wifi": {
+    "cz": "Síť Wi-Fi",
+    "en": "Wi-Fi network"
+  },
+  "qr_field_text": {
+    "cz": "Text",
+    "en": "Text"
+  },
+  "qr_field_url": {
+    "cz": "URL adresa",
+    "en": "URL"
+  },
+  "qr_field_email": {
+    "cz": "E-mail",
+    "en": "Email"
+  },
+  "qr_field_subject": {
+    "cz": "Předmět",
+    "en": "Subject"
+  },
+  "qr_field_phone": {
+    "cz": "Telefonní číslo",
+    "en": "Phone number"
+  },
+  "qr_field_message": {
+    "cz": "Zpráva",
+    "en": "Message"
+  },
+  "qr_field_ssid": {
+    "cz": "Název sítě",
+    "en": "Network name"
+  },
+  "qr_field_password": {
+    "cz": "Heslo",
+    "en": "Password"
+  },
+  "qr_field_encryption": {
+    "cz": "Šifrování",
+    "en": "Encryption"
+  },
+  "qr_encryption_none": {
+    "cz": "Bez hesla",
+    "en": "No password"
+  },
+  "qr_size": {
+    "cz": "Velikost",
+    "en": "Size"
+  },
+  "qr_size_small": {
+    "cz": "Malá",
+    "en": "Small"
+  },
+  "qr_size_medium": {
+    "cz": "Střední",
+    "en": "Medium"
+  },
+  "qr_size_large": {
+    "cz": "Velká",
+    "en": "Large"
+  },
+  "qr_foreground": {
+    "cz": "Popředí",
+    "en": "Foreground"
+  },
+  "qr_background": {
+    "cz": "Pozadí",
+    "en": "Background"
+  },
+  "qr_generate": {
+    "cz": "Vygenerovat",
+    "en": "Generate"
+  },
+  "qr_download_png": {
+    "cz": "Stáhnout PNG",
+    "en": "Download PNG"
+  },
+  "qr_generated_alt": {
+    "cz": "Vygenerovaný QR kód",
+    "en": "Generated QR code"
+  },
+  "qr_empty": {
+    "cz": "Žádný QR kód",
+    "en": "No QR code"
+  },
+  "qr_stat_bytes": {
+    "cz": "Bajty",
+    "en": "Bytes"
+  },
+  "qr_stat_version": {
+    "cz": "Verze",
+    "en": "Version"
+  },
+  "qr_stat_modules": {
+    "cz": "Moduly",
+    "en": "Modules"
+  },
+  "qr_error_required": {
+    "cz": "Vyplňte povinná pole.",
+    "en": "Fill in the required fields."
+  },
+  "qr_error_too_long": {
+    "cz": "Obsah je pro tento jednoduchý generátor příliš dlouhý. Vejděte se zhruba do 100 bajtů.",
+    "en": "The content is too long for this compact generator. Keep it under about 100 bytes."
+  },
+  "qr_error_failed": {
+    "cz": "QR kód se nepodařilo vygenerovat.",
+    "en": "QR code generation failed."
+  },
+  "time_map_label": {
+    "cz": "Interaktivní mapa časových pásem",
+    "en": "Interactive time zone map"
+  },
+  "time_show_zone": {
+    "cz": "Zobrazit aktuální čas: {zone}",
+    "en": "Show current time in {zone}"
+  },
+  "time_selected_zone": {
+    "cz": "Vybrané pásmo",
+    "en": "Selected zone"
+  },
+  "time_offset": {
+    "cz": "Posun",
+    "en": "Offset"
+  },
+  "time_typical_range": {
+    "cz": "Obvyklý rozsah",
+    "en": "Typical range"
+  },
+  "time_iana_zone": {
+    "cz": "Pásmo IANA",
+    "en": "IANA zone"
+  },
+  "time_local_time": {
+    "cz": "Váš čas",
+    "en": "Your time"
+  },
+  "time_zones": {
+    "cz": "Časová pásma",
+    "en": "Time zones"
+  },
+  "time_zone_pacific": {
+    "cz": "Pacifický",
+    "en": "Pacific"
+  },
+  "time_zone_mountain": {
+    "cz": "Horský",
+    "en": "Mountain"
+  },
+  "time_zone_central": {
+    "cz": "Centrální",
+    "en": "Central"
+  },
+  "time_zone_eastern": {
+    "cz": "Východní",
+    "en": "Eastern"
+  },
+  "time_zone_brazil": {
+    "cz": "Brazílie",
+    "en": "Brazil"
+  },
+  "time_zone_utc": {
+    "cz": "UTC",
+    "en": "UTC"
+  },
+  "time_zone_london": {
+    "cz": "Londýn",
+    "en": "London"
+  },
+  "time_zone_berlin": {
+    "cz": "Berlín",
+    "en": "Berlin"
+  },
+  "time_zone_prague": {
+    "cz": "Praha",
+    "en": "Prague"
+  },
+  "time_zone_johannesburg": {
+    "cz": "Johannesburg",
+    "en": "Johannesburg"
+  },
+  "time_zone_dubai": {
+    "cz": "Dubaj",
+    "en": "Dubai"
+  },
+  "time_zone_india": {
+    "cz": "Indie",
+    "en": "India"
+  },
+  "time_zone_bangkok": {
+    "cz": "Bangkok",
+    "en": "Bangkok"
+  },
+  "time_zone_tokyo": {
+    "cz": "Tokio",
+    "en": "Tokyo"
+  },
+  "time_zone_sydney": {
+    "cz": "Sydney",
+    "en": "Sydney"
+  },
+  "time_zone_auckland": {
+    "cz": "Auckland",
+    "en": "Auckland"
+  },
+  "time_region_na_west": {
+    "cz": "Západ Severní Ameriky",
+    "en": "North America West"
+  },
+  "time_region_na_interior": {
+    "cz": "Vnitrozemí Severní Ameriky",
+    "en": "North America Interior"
+  },
+  "time_region_na_central": {
+    "cz": "Střed Severní Ameriky",
+    "en": "North America Central"
+  },
+  "time_region_na_east": {
+    "cz": "Východ Severní Ameriky",
+    "en": "North America East"
+  },
+  "time_region_south_america": {
+    "cz": "Jižní Amerika",
+    "en": "South America"
+  },
+  "time_region_atlantic": {
+    "cz": "Atlantik",
+    "en": "Atlantic"
+  },
+  "time_region_western_europe": {
+    "cz": "Západní Evropa",
+    "en": "Western Europe"
+  },
+  "time_region_central_europe": {
+    "cz": "Střední Evropa",
+    "en": "Central Europe"
+  },
+  "time_region_czech_republic": {
+    "cz": "Česko",
+    "en": "Czech Republic"
+  },
+  "time_region_southern_africa": {
+    "cz": "Jižní Afrika",
+    "en": "Southern Africa"
+  },
+  "time_region_arabian_peninsula": {
+    "cz": "Arabský poloostrov",
+    "en": "Arabian Peninsula"
+  },
+  "time_region_indian_subcontinent": {
+    "cz": "Indický subkontinent",
+    "en": "Indian Subcontinent"
+  },
+  "time_region_southeast_asia": {
+    "cz": "Jihovýchodní Asie",
+    "en": "Southeast Asia"
+  },
+  "time_region_japan": {
+    "cz": "Japonsko",
+    "en": "Japan"
+  },
+  "time_region_australia_east": {
+    "cz": "Východní Austrálie",
+    "en": "Australia East"
+  },
+  "time_region_new_zealand": {
+    "cz": "Nový Zéland",
+    "en": "New Zealand"
+  },
+  "wb_tool_edit": {
+    "cz": "Výběr",
+    "en": "Select"
+  },
+  "wb_tool_pen": {
+    "cz": "Pero",
+    "en": "Pen"
+  },
+  "wb_tool_highlighter": {
+    "cz": "Zvýrazňovač",
+    "en": "Highlighter"
+  },
+  "wb_tool_eraser": {
+    "cz": "Guma",
+    "en": "Eraser"
+  },
+  "wb_board_n": {
+    "cz": "Tabule {n}",
+    "en": "Whiteboard {n}"
+  },
+  "wb_board_default": {
+    "cz": "Tabule",
+    "en": "Whiteboard"
+  },
+  "wb_board_copy": {
+    "cz": "{title} (kopie)",
+    "en": "{title} (copy)"
+  },
+  "wb_controls": {
+    "cz": "Ovládání tabule",
+    "en": "Whiteboard controls"
+  },
+  "wb_board": {
+    "cz": "Tabule",
+    "en": "Board"
+  },
+  "wb_tools": {
+    "cz": "Kreslicí nástroje",
+    "en": "Drawing tools"
+  },
+  "wb_color": {
+    "cz": "Barva",
+    "en": "Colour"
+  },
+  "wb_size": {
+    "cz": "Velikost",
+    "en": "Size"
+  },
+  "wb_object_selected": {
+    "cz": "Vybráno: {tool}",
+    "en": "Selected: {tool}"
+  },
+  "wb_no_object": {
+    "cz": "Nic nevybráno",
+    "en": "Nothing selected"
+  },
+  "wb_object_duplicate": {
+    "cz": "Duplikovat objekt",
+    "en": "Duplicate object"
+  },
+  "wb_object_delete": {
+    "cz": "Smazat objekt",
+    "en": "Delete object"
+  },
+  "wb_undo": {
+    "cz": "Zpět",
+    "en": "Undo"
+  },
+  "wb_clear": {
+    "cz": "Vymazat",
+    "en": "Clear"
+  },
+  "wb_export": {
+    "cz": "PNG",
+    "en": "PNG"
+  },
+  "wb_export_title": {
+    "cz": "Stáhnout tabuli jako obrázek PNG",
+    "en": "Download the board as a PNG image"
+  },
+  "wb_canvas": {
+    "cz": "Kreslicí plocha",
+    "en": "Drawing board"
+  },
+  "wb_boards": {
+    "cz": "Tabule",
+    "en": "Whiteboards"
+  },
+  "wb_board_new": {
+    "cz": "Nová tabule",
+    "en": "New board"
+  },
+  "wb_board_duplicate": {
+    "cz": "Duplikovat",
+    "en": "Duplicate"
+  },
+  "wb_board_remove": {
+    "cz": "Odstranit",
+    "en": "Remove"
+  },
+  "wb_strokes": {
+    "cz": "Tahy: {n}",
+    "en": "Strokes: {n}"
+  },
+  "tool_list": {
+    "cz": "Nástroje",
+    "en": "Tools"
+  },
+  "language_switch": {
+    "cz": "Jazyk",
+    "en": "Language"
+  },
+  "free_slot": {
+    "cz": "volné",
+    "en": "free"
+  },
+  "free_slot_title": {
+    "cz": "Volné místo ve struktuře",
+    "en": "Free slot in the structure"
+  },
+  "main_areas": {
+    "cz": "Hlavní oblasti",
+    "en": "Main areas"
+  },
+  "topics": {
+    "cz": "Témata",
+    "en": "Topics"
+  },
+  "places_overviews": {
+    "cz": "Přehledy míst",
+    "en": "Place overviews"
+  },
+  "places_countries": {
+    "cz": "Státy",
+    "en": "Countries"
+  },
+  "places_cz_municipalities": {
+    "cz": "České obce",
+    "en": "Czech municipalities"
+  },
+  "records_count": {
+    "cz": "{n} záznamů",
+    "en": "{n} records"
+  },
+  "filter_by": {
+    "cz": "filtr „{q}“",
+    "en": "filter “{q}”"
+  },
+  "no_match": {
+    "cz": "Nic neodpovídá hledání, zkuste obecnější výraz.",
+    "en": "Nothing matches the search, try a broader term."
+  },
+  "no_content": {
+    "cz": "Pro tuto kategorii zatím není obsah.",
+    "en": "There is no content for this category yet."
+  },
+  "article_czech_only": {
+    "cz": "Článek je zatím jen v češtině.",
+    "en": "This article is available in Czech only for now."
+  },
+  "clock_day": {
+    "cz": "Je {weekday} / {week}. týden / {day}. den v roce",
+    "en": "{weekday} / week {week} / day {day} of the year"
+  },
+  "clock_name_day": {
+    "cz": "Dnes má svátek {name}",
+    "en": "Name day: {name}"
+  },
+  "clock_open": {
+    "cz": "Otevřít časová pásma",
+    "en": "Open time zones"
+  },
+  "moon_waxing_phase": {
+    "cz": "Dorůstající fáze",
+    "en": "Waxing phase"
+  },
+  "moon_waning_phase": {
+    "cz": "Ubývající fáze",
+    "en": "Waning phase"
+  },
+  "moon_illumination": {
+    "cz": "Osvětlení {n} %",
+    "en": "Illumination {n}%"
+  },
+  "moon_age": {
+    "cz": "Stáří Měsíce {n} dní",
+    "en": "Lunar age {n} days"
+  },
+  "moon_cycle": {
+    "cz": "Pozice v cyklu {n}/8",
+    "en": "Cycle position {n}/8"
+  },
+  "moon_next": {
+    "cz": "Další fáze zhruba za {n} dní",
+    "en": "Next phase in about {n} days"
+  },
+  "moon_open": {
+    "cz": "Otevřít astronomické grafy",
+    "en": "Open astronomical charts"
+  }
+}

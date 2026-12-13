@@ -86,9 +86,20 @@ function extractIntro(markdown = "") {
   return marked.parseInline(paragraph.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1"));
 }
 
-async function fetchMarkdown(fetch, code) {
-  const response = await fetch(`/assets/${code}.md`);
-  return response.ok ? response.text() : "";
+// Codes with an English article (enc.md_en, exported by Script to static/assets/en/).
+// Only the file names are read here; the markdown itself is fetched like the Czech one.
+const ENGLISH = new Set(
+  Object.keys(import.meta.glob("/static/assets/en/*.md")).map((path) => path.match(/(\d{3})\.md$/)[1])
+);
+
+/**
+ * Markdown of a category in the reader language: English from /assets/en/ when it exists,
+ * else the Czech article. `lang` says which one came back.
+ */
+async function fetchMarkdown(fetch, code, lang = "cz") {
+  const english = lang === "en" && ENGLISH.has(code);
+  const response = await fetch(english ? `/assets/en/${code}.md` : `/assets/${code}.md`);
+  return { text: response.ok ? await response.text() : "", lang: english ? "en" : "cz" };
 }
 
 function toLink(entry) {
@@ -100,30 +111,34 @@ function toLink(entry) {
   };
 }
 
-/** The main areas with their sections and topics (the shapes of the tour). */
-export async function loadAreas(fetch) {
+/** The main areas with their sections and topics (the shapes of the tour), intros in `lang`. */
+export async function loadAreas(fetch, lang = "cz") {
   return Promise.all(
-    getMainCategories(enc).map(async (entry) => ({
-      ...toLink(entry),
-      intro: extractIntro(await fetchMarkdown(fetch, entry.code)),
-      theme: getCategoryTheme(entry.code),
-      sections: getChildCategories(enc, entry.code).map((section) => ({
-        ...toLink(section),
-        element: NATURE_ELEMENTS[section.code] || "",
-        topics: getChildCategories(enc, section.code).map(toLink),
-      })),
-    }))
+    getMainCategories(enc).map(async (entry) => {
+      const article = await fetchMarkdown(fetch, entry.code, lang);
+      return {
+        ...toLink(entry),
+        intro: extractIntro(article.text),
+        introLang: article.lang,
+        theme: getCategoryTheme(entry.code),
+        sections: getChildCategories(enc, entry.code).map((section) => ({
+          ...toLink(section),
+          element: NATURE_ELEMENTS[section.code] || "",
+          topics: getChildCategories(enc, section.code).map(toLink),
+        })),
+      };
+    })
   );
 }
 
 /** Popup content of one category: rendered markdown, child categories, datasets. */
-export async function loadCategory(fetch, value) {
+export async function loadCategory(fetch, value, lang = "cz") {
   const code = normalizeCategoryCode(value);
   const entry = findCategoryEntry(enc, code);
   if (!entry) return null;
 
   const [markdown, datasets] = await Promise.all([
-    fetchMarkdown(fetch, code),
+    fetchMarkdown(fetch, code, lang),
     // cards of the tables named by enc.query (static/query/<name>.json, exported by Script)
     Promise.all(
       getQueryTablesForCode(code).map(async (name) => {
@@ -136,7 +151,9 @@ export async function loadCategory(fetch, value) {
   return {
     code,
     entry,
-    html: markdown ? renderMarkdown(markdown) : "",
+    html: markdown.text ? renderMarkdown(markdown.text) : "",
+    /** language of `html`: "cz" when no English article exists yet */
+    htmlLang: markdown.lang,
     children: getChildCategories(enc, code).map((child) => ({
       ...child,
       href: buildCategoryHref(child.code),

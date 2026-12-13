@@ -3,6 +3,7 @@
   import calendar from "$lib/store/calendarEntries.json";
   import { calendarMessages } from "$lib/calendar";
   import { toolHref } from "$lib/tools";
+  import { intlLocale, link, t } from "$lib/i18n";
 
   let date = $state(new Date());
   let day = $derived(date.getDate());
@@ -11,11 +12,15 @@
   let hour = $derived(date.getHours());
   let min = $derived(date.getMinutes());
   let sec = $derived(date.getSeconds());
-  let dayDesc = $derived(`Je ${weekDay(date)} / ${weekNumber(date)}.týden / ${dayNumber(
-    date
-  )}. den v roce`);
+  let dayDesc = $derived(
+    $t("clock_day", { weekday: weekDay(date), week: weekNumber(date), day: dayNumber(date) })
+  );
+  let fullDate = $derived(new Intl.DateTimeFormat($intlLocale, { dateStyle: "medium" }).format(date));
 
-  let today = $derived([...calendarMessages(calendar, year, month, day), dayDesc]);
+  let today = $derived([
+    ...calendarMessages(calendar, year, month, day, { nameDay: (name) => $t("clock_name_day", { name }) }),
+    dayDesc,
+  ]);
   let dayOrNight = $state("AM");
   let interval;
 
@@ -37,15 +42,7 @@
    * @param {Date} d
    */
   function weekDay(d) {
-    let weekday = new Array(7);
-    weekday[0] = "neděle"; //"Sunday";
-    weekday[1] = "pondělí"; //"Monday";
-    weekday[2] = "úterý"; //"Tuesday";
-    weekday[3] = "středa"; //"Wednesday";
-    weekday[4] = "čtvrtek"; //"Thursday";
-    weekday[5] = "pátek"; //"Friday";
-    weekday[6] = "sobota"; //"Saturday";
-    return weekday[d.getDay()];
+    return new Intl.DateTimeFormat($intlLocale, { weekday: "long" }).format(d);
   }
 
   /**
@@ -75,7 +72,7 @@
 
 <section>
   <div class="clockWrapper">
-    <a class="clockDisplay" href={toolHref("time")} aria-label="Open time tool">
+    <a class="clockDisplay" href={$link(toolHref("time"))} aria-label={$t("clock_open")}>
       <span>
         {pad(hour)}:{pad(min)}:{pad(sec)}
       </span>
@@ -83,7 +80,7 @@
       <span class="tooltip-wrapper">
         <span class="tooltip">
           <span class="tooltip-line tooltip-date">
-            {pad(day)}. {pad(month)}. {year}
+            {fullDate}
           </span>
           {#each today as line}
             <span class="tooltip-line">{line}</span>
@@ -125,7 +122,9 @@
     color: var(--menu-foreground);
     text-align: center;
     white-space: nowrap;
-    padding: 0.52rem 0.5rem;
+    height: var(--header-chip-height);
+    box-sizing: border-box;
+    padding: 0 0.5rem;
     margin: 0;
     min-width: 5.6rem;
     border: 1px solid color-mix(in srgb, var(--menu-foreground) 14%, transparent);

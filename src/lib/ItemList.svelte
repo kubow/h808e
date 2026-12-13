@@ -1,4 +1,5 @@
 <script>
+  import { link } from "$lib/i18n";
   import Badge from "$lib/ui/Badge.svelte";
   import Button from "$lib/ui/Button.svelte";
   import Card from "$lib/ui/Card.svelte";
@@ -12,8 +13,9 @@
       .find((entry) => entry.key === activeKey)
   );
 
+  /** internal links (/724/planets/) get the reader language, external ones stay */
   function getHref(item) {
-    return item.href || item.ref || "";
+    return $link(item.href || item.ref || "");
   }
 
   function isExternal(href) {

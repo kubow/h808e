@@ -1,4 +1,8 @@
 <script>
+  import Button from "$lib/ui/Button.svelte";
+  import Field from "$lib/ui/Field.svelte";
+  import Stat from "$lib/ui/Stat.svelte";
+  import { t } from "$lib/i18n";
 
   const swatches = [
     "#111827",
@@ -15,6 +19,7 @@
 
   let selectedColor = $state(initialColor);
   let hexInput = $state(initialColor);
+  /** `language` key of the status line, "" for none */
   let message = $state("");
 
   let rgb = $derived(hexToRgb(selectedColor));
@@ -60,15 +65,15 @@
       return;
     }
 
-    message = "Use #RGB or #RRGGBB";
+    message = "color_hex_hint";
   }
 
   async function copyHex() {
     try {
       await navigator.clipboard.writeText(selectedColor);
-      message = "Copied";
+      message = "color_copied";
     } catch {
-      message = "Copy unavailable";
+      message = "color_copy_unavailable";
     }
   }
 
@@ -116,83 +121,76 @@
 </script>
 
 
-<section class="tool-root">
+<section class="color-tool" style={`--selected-color: ${selectedColor}`}>
+  <div class="preview" role="img" aria-label={$t("color_selected", { hex: selectedColor })}></div>
 
-  <section class="panel" style={`--selected-color: ${selectedColor}`}>
-    <div class="preview" aria-label={`Selected color ${selectedColor}`}></div>
-
+  <div class="side">
     <div class="controls">
-      <label class="picker">
-        <span>Picker</span>
+      <Field label={$t("color_picker")}>
         <input type="color" value={selectedColor} oninput={handlePickerInput} />
-      </label>
+      </Field>
 
-      <label class="hex-field">
-        <span>Hex</span>
+      <Field label="Hex">
         <input
+          class="hex"
           type="text"
           spellcheck="false"
           autocomplete="off"
-          inputmode="text"
           value={hexInput}
           oninput={handleHexInput}
         />
-      </label>
+      </Field>
 
-      <button type="button" onclick={copyHex}>Copy</button>
+      <Button variant="outline" onclick={copyHex}>{$t("color_copy")}</Button>
     </div>
 
-    <div class="values" aria-label="Color values">
-      <span>{selectedColor}</span>
-      <span>RGB {rgb.r}, {rgb.g}, {rgb.b}</span>
-      <span>HSL {hsl.h}, {hsl.s}%, {hsl.l}%</span>
+    {#if message}
+      <p class={message === "color_copied" ? "ui-muted" : "ui-error"} aria-live="polite">{$t(message)}</p>
+    {/if}
+
+    <div class="values" aria-label={$t("color_values")}>
+      <Stat label="Hex" value={selectedColor} />
+      <Stat label="RGB" value={`${rgb.r}, ${rgb.g}, ${rgb.b}`} />
+      <Stat label="HSL" value={`${hsl.h}, ${hsl.s}%, ${hsl.l}%`} />
     </div>
 
-    <div class="swatches" aria-label="Preset swatches">
+    <div class="swatches" role="group" aria-label={$t("color_swatches")}>
       {#each swatches as swatch}
         <button
           type="button"
           class:active={swatch === selectedColor}
           style={`--swatch: ${swatch}`}
-          aria-label={`Select ${swatch}`}
+          aria-label={$t("color_select", { hex: swatch })}
+          aria-pressed={swatch === selectedColor}
           onclick={() => selectColor(swatch)}
         ></button>
       {/each}
     </div>
-
-    {#if message}
-      <p class:warn={message !== "Copied"}>{message}</p>
-    {/if}
-  </section>
+  </div>
 </section>
 
 <style>
-  .tool-root {
+  /* large sample of the colour on the left, readings and presets on the right */
+  .color-tool {
     display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 1fr);
     gap: 1rem;
-  }
-
-  .panel {
-    width: min(100%, 42rem);
-    display: grid;
-    gap: 1rem;
-    justify-self: center;
-    padding: 1rem;
-    border-radius: var(--radius);
-    color: var(--component-foreground);
-    background: var(--component-background);
-    box-shadow:
-      inset 0 0 0 1px var(--border-subtle),
-      0 1.2rem 2.5rem rgb(15 23 42 / 0.12);
+    align-content: start;
   }
 
   .preview {
-    min-height: 14rem;
-    border-radius: calc(var(--radius) - 0.15rem);
+    min-height: clamp(14rem, 50vh, 30rem);
+    border-radius: var(--radius);
     background:
-      linear-gradient(135deg, rgb(255 255 255 / 0.32), rgb(0 0 0 / 0.18)),
+      linear-gradient(135deg, rgb(255 255 255 / 0.22), rgb(0 0 0 / 0.18)),
       var(--selected-color);
-    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.16);
+    box-shadow: inset 0 0 0 1px var(--border-subtle);
+  }
+
+  .side {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
   }
 
   .controls {
@@ -202,64 +200,15 @@
     align-items: end;
   }
 
-  label {
-    display: grid;
-    gap: 0.35rem;
-    min-width: 0;
-    font-size: var(--font-size-1);
-  }
-
-  label span {
-    color: color-mix(in srgb, var(--component-foreground) 68%, transparent);
-  }
-
-  input,
-  button {
-    min-height: 2.85rem;
-    border: 1px solid var(--border-subtle);
-    border-radius: calc(var(--radius) - 0.15rem);
-    color: var(--component-foreground);
-    background: hsl(var(--card));
-  }
-
-  input[type="color"] {
-    width: 4.2rem;
-    padding: 0.25rem;
-    cursor: pointer;
-  }
-
-  input[type="text"] {
-    width: 100%;
-    padding: 0 0.85rem;
+  .hex {
     font-variant-numeric: tabular-nums;
     text-transform: uppercase;
-  }
-
-  button {
-    padding: 0 1rem;
-    cursor: pointer;
-    font-weight: 650;
-  }
-
-  button:focus-visible,
-  input:focus-visible {
-    outline: 3px solid hsl(var(--ring) / 0.45);
-    outline-offset: 2px;
   }
 
   .values {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.6rem;
-  }
-
-  .values span {
-    min-width: 0;
-    overflow-wrap: anywhere;
-    padding: 0.75rem;
-    border-radius: calc(var(--radius) - 0.15rem);
-    background: color-mix(in srgb, var(--component-foreground) 7%, transparent);
-    font-variant-numeric: tabular-nums;
+    gap: 0.5rem;
   }
 
   .swatches {
@@ -268,28 +217,38 @@
     gap: 0.5rem;
   }
 
+  /* a swatch is the colour itself, so it stays its own small control */
   .swatches button {
     min-height: 3rem;
     padding: 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: calc(var(--radius) - 0.15rem);
     background: var(--swatch);
+    cursor: pointer;
+  }
+
+  .swatches button:focus-visible {
+    outline: 3px solid var(--ui-ring);
+    outline-offset: 2px;
   }
 
   .swatches button.active {
     box-shadow:
-      inset 0 0 0 3px hsl(var(--background)),
-      0 0 0 2px hsl(var(--ring));
+      inset 0 0 0 3px rgb(0 0 0 / 0.35),
+      0 0 0 2px var(--ui-highlight);
   }
 
-  p {
-    margin: 0;
-    font-size: var(--font-size-1);
+  @media (max-width: 920px) {
+    .color-tool {
+      grid-template-columns: 1fr;
+    }
+
+    .preview {
+      min-height: 10rem;
+    }
   }
 
-  p.warn {
-    color: hsl(var(--destructive));
-  }
-
-  @media (max-width: 640px) {
+  @media (max-width: 520px) {
     .controls,
     .values {
       grid-template-columns: 1fr;
@@ -297,10 +256,6 @@
 
     .swatches {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    input[type="color"] {
-      width: 100%;
     }
   }
 </style>

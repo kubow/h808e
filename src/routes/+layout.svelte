@@ -1,12 +1,13 @@
 <script>
   // atempt to pre-render not good
   import "../app.css";
-  import { onMount } from "svelte";
   import { fade, fly } from "svelte/transition";
   import { onNavigate } from "$app/navigation";
   import { page } from "$app/state";
-  import { findLocaleMatch } from "$lib/stores"; // localization will be once the layout done
-  import language from "$lib/store/language.json";
+  import { untrack } from "svelte";
+  import { LOCALES, STORAGE_KEY, link, locale, switchLanguagePath, t } from "$lib/i18n";
+  import { TOOLS, toolHref } from "$lib/tools";
+  import Icon from "$lib/tools/Icon.svelte";
   // Menu items components
   import Clock from "$lib/Clock.svelte"; //TODO: Clock na small zobrazit jako ikonu hodin
   import Burger from "$lib/Burger.svelte"; //Burger zustane porad stejny
@@ -14,7 +15,23 @@
   import Logo from "$lib/Logo.svelte";
   import Moon from "$lib/Moon.svelte";
 
-  let { children } = $props();
+  let { children, data } = $props();
+
+  // The language is part of the address (/cz/…, /en/…). Set it before anything renders
+  // (prerender and first paint), then follow client-side navigation.
+  locale.set(untrack(() => data.lang));
+  $effect.pre(() => {
+    locale.set(data.lang);
+  });
+  // remember it for the root chooser (/) of the next visit
+  $effect(() => {
+    if (!page.params.lang) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, page.params.lang);
+    } catch {
+      // blocked storage: the chooser falls back to the browser language
+    }
+  });
 
   //export const prerender = true;
   // experiment
@@ -29,11 +46,14 @@
   let open = $state(false); // side menu
   let pwd = ""; // password protected - not active for now
   let searchQuery = ""; // active searched value (will be dict with latest searched values)
-  let lang = $state({});
-  /**
-   * @type {{ href: string; name: any; }[]}
-   */
-  let routes = $state();
+  // every interactive tool, in the order of its 72x topic
+  const toolList = Object.values(TOOLS).sort((a, b) => a.code.localeCompare(b.code));
+  const FLAG_LABELS = { cz: "Čeština", en: "English" };
+
+  // prerendered files get <html lang> from src/hooks.server.js; this follows client navigation
+  $effect(() => {
+    document.documentElement.lang = $locale === "cz" ? "cs" : $locale;
+  });
   // https://nicobachner.com/sveltekit-theme-switch
 
   function handleSubmit() {
@@ -86,30 +106,6 @@
     document.documentElement.style.setProperty(control.property, control.value);
     close_menu();
   }
-  /**
-   * @param {any} dataset
-   */
-  function translate(dataset, change = "") {
-    let result = {};
-    let lang = "";
-    if (change) {
-      lang = change;
-    } else {
-      lang = findLocaleMatch();
-    }
-    if (lang == "cz") {
-      for (let entry of dataset) {
-        result[entry["field_name"]] = entry["val_cz"];
-      }
-    } else if (lang == "en") {
-      for (let entry of dataset) {
-        result[entry["field_name"]] = entry["val_en"];
-      }
-    } else {
-      console.log("no other language: " + lang);
-    }
-    return result;
-  }
 
   onNavigate((navigation) => {
     if (!document.startViewTransition) return;
@@ -122,19 +118,6 @@
     });
   });
 
-  onMount(async () => {
-    lang = await translate(language, "cz");
-    // this will be transferred from enc.json
-    // console.log(lang);
-    routes = [
-      { href: "/", name: lang.home },
-      { href: "/400", name: "400 Příroda" },
-      { href: "/500", name: "500 Člověk" },
-      { href: "/600", name: "600 Vědy" },
-      { href: "/700", name: "700 Technologie" },
-      { href: "/720", name: "720 Nástroje" },
-    ];
-  });
 </script>
 
 <div class="app-shell">
@@ -149,51 +132,74 @@
   </header>
   {#if open}
     <aside class:open in:fly={{ x: -200, duration: 1000 }} out:fade>
-      {#await lang}
-        <p>waiting for content...</p>
-      {:then lang}
-        <!-- Main menu items aka routes list -->
-        <nav>
-          <a class="menu-logo" href="/" onclick={close_menu} aria-label="H808E home">
-            <Logo />
-          </a>
-          {#each routes as route}
-            <a
-              href={route.href}
-              class:text-blue-300={route.href !== page.route.id}
-              class:active={route.href === page.route.id}
-              onclick={close_menu}
-            >
-              {route.name}
-            </a>
+      <nav>
+        <a class="menu-logo" href={$link("/")} onclick={close_menu} aria-label="H808E home">
+          <Logo />
+        </a>
+        <p class="menu-heading">{$t("tool_list")}</p>
+        <ul class="tool-list">
+          {#each toolList as tool (tool.app)}
+            {@const href = $link(toolHref(tool.app))}
+            <li>
+              <a {href} class:active={page.url.pathname === href} onclick={close_menu}>
+                <Icon name={tool.app} size={18} />
+                <span>{$t(tool.key, null, tool.name)}</span>
+              </a>
+            </li>
           {/each}
-          <div class="theme-panel" aria-label="Theme controls">
-            <button
-              type="button"
-              onclick={() => {
-                switch_mode();
-                close_menu();
-              }}
-            >
-              Mode
-            </button>
-            <div class="theme-controls">
-              {#each themeControls as control}
-                <label>
-                  <span>{control.label}</span>
-                  <input
-                    type="color"
-                    bind:value={control.value}
-                    onchange={(event) => select_theme_color(event, control)}
-                  />
-                </label>
-              {/each}
-            </div>
+        </ul>
+        <div class="theme-panel" aria-label="Theme controls">
+          <div class="lang-switch" role="group" aria-label={$t("language_switch")}>
+            {#each LOCALES as code (code)}
+              <!-- the same page in the other language: a plain link, as the language lives in the address -->
+              <a
+                href={switchLanguagePath(page.url.pathname, code)}
+                class:on={$locale === code}
+                aria-current={$locale === code ? "true" : undefined}
+                hreflang={code === "cz" ? "cs" : code}
+                lang={code === "cz" ? "cs" : code}
+                onclick={close_menu}
+              >
+                <svg class="flag" viewBox="0 0 30 20" aria-hidden="true">
+                  {#if code === "cz"}
+                    <rect width="30" height="10" fill="#fff" />
+                    <rect y="10" width="30" height="10" fill="#d7141a" />
+                    <path d="M0 0 15 10 0 20z" fill="#11457e" />
+                  {:else}
+                    <rect width="30" height="20" fill="#012169" />
+                    <path d="M0 0 30 20M30 0 0 20" stroke="#fff" stroke-width="4" />
+                    <path d="M0 0 30 20M30 0 0 20" stroke="#c8102e" stroke-width="1.6" />
+                    <path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6" />
+                    <path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.4" />
+                  {/if}
+                </svg>
+                {FLAG_LABELS[code]}
+              </a>
+            {/each}
           </div>
-        </nav>
-      {:catch error}
-        <p>oooo</p>
-      {/await}
+          <button
+            type="button"
+            onclick={() => {
+              switch_mode();
+              close_menu();
+            }}
+          >
+            Mode
+          </button>
+          <div class="theme-controls">
+            {#each themeControls as control}
+              <label>
+                <span>{control.label}</span>
+                <input
+                  type="color"
+                  bind:value={control.value}
+                  onchange={(event) => select_theme_color(event, control)}
+                />
+              </label>
+            {/each}
+          </div>
+        </div>
+      </nav>
     </aside>
   {/if}
   <!-- This is where the page will be rendered -->
@@ -290,6 +296,67 @@
     margin: 0;
     min-height: var(--header-height);
     color: var(--menu-foreground);
+  }
+
+  .menu-heading {
+    margin: 0.25rem 0 0;
+    color: color-mix(in srgb, var(--component-foreground) 62%, transparent);
+    font-size: var(--font-size-0);
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .tool-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tool-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.6rem 0.7rem;
+    font-size: var(--font-size-1);
+  }
+
+  .tool-list span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .lang-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .lang-switch a {
+    border: 1px solid var(--border-subtle);
+    padding: 0.55rem 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .lang-switch a.on {
+    color: var(--menu-foreground);
+    background: var(--menu-background);
+    border-color: var(--menu-background);
+  }
+
+  .flag {
+    width: 1.5rem;
+    height: 1rem;
+    flex: none;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15);
   }
 
   .theme-panel,

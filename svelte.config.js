@@ -19,7 +19,7 @@ const config = {
 			// '*' = every route's entries(): all enc codes and tools; /tools/* are redirects to them
 			entries: ['*', '/tools', '/tools/astro', '/tools/calc', '/tools/color', '/tools/map', '/tools/planets', '/tools/qr-code', '/tools/time', '/tools/whiteboard'],
 			handleHttpError: ({ path, status }) => {
-				if (status === 404 && /^\/assets\/\d{3}\.md$/i.test(path)) {
+				if (status === 404 && /^\/assets\/(en\/)?\d{3}\.md$/i.test(path)) {
 					return;
 				}
 

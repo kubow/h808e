@@ -31,13 +31,17 @@ function occursOn(entry, month, day, date, easter) {
   return typeof offset === "number" && date === easter + offset * DAY_MS;
 }
 
-export function calendarMessages(entries, year, month, day) {
+/**
+ * Messages of one day. `nameDay` words the name-day line (Czech by default);
+ * holiday names are SQLite data and stay as stored.
+ */
+export function calendarMessages(entries, year, month, day, { nameDay = (name) => `Dnes má svátek ${name}` } = {}) {
   const easter = gregorianEaster(year);
   const date = Date.UTC(year, month - 1, day);
   return entries
     .filter((entry) => occursOn(entry, month, day, date, easter))
     .map((entry) => {
-      if (entry.calendar === "cz_jmena") return `Dnes má svátek ${entry.day_name}`;
+      if (entry.calendar === "cz_jmena") return nameDay(entry.day_name);
       if (entry.calendar === "cz_other" && entry.day_memo) {
         return `${entry.day_name} (${entry.day_memo})`;
       }

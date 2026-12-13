@@ -7,12 +7,14 @@
     type = "button",
     variant = "default",
     size = "md",
+    /** toggle button: sets aria-pressed and the pressed look */
+    pressed = undefined,
     class: className = "",
     ...rest
   } = $props();
 
   let classes = $derived(
-    ["ui-button", variant, size, className].filter(Boolean).join(" ")
+    ["ui-button", variant, size, pressed ? "pressed" : "", className].filter(Boolean).join(" ")
   );
 
   let linkRel = $derived(rel || (target === "_blank" ? "noreferrer" : undefined));
@@ -23,7 +25,7 @@
     {@render children?.()}
   </a>
 {:else}
-  <button {...rest} class={classes} type={type}>
+  <button {...rest} class={classes} type={type} aria-pressed={pressed}>
     {@render children?.()}
   </button>
 {/if}
@@ -50,7 +52,7 @@
   }
 
   .ui-button:focus-visible {
-    outline: 3px solid hsl(var(--ring) / 0.45);
+    outline: 3px solid var(--ui-ring);
     outline-offset: 2px;
   }
 
@@ -67,12 +69,12 @@
   }
 
   .ui-button.default {
-    color: hsl(var(--primary-foreground));
-    background: hsl(var(--primary));
+    color: var(--ui-action-foreground);
+    background: var(--ui-action);
   }
 
   .ui-button.default:hover {
-    background: color-mix(in srgb, hsl(var(--primary)) 86%, black);
+    background: color-mix(in srgb, var(--ui-action) 86%, black);
   }
 
   .ui-button.secondary {
@@ -101,6 +103,20 @@
 
   .ui-button.ghost:hover {
     background: color-mix(in srgb, var(--component-foreground) 8%, transparent);
+  }
+
+  /* after the variants: a pressed toggle of any variant looks selected */
+  .ui-button.pressed,
+  .ui-button.pressed:hover {
+    color: var(--ui-action-foreground);
+    background: var(--ui-action);
+    border-color: var(--ui-highlight);
+  }
+
+  .ui-button.sm.icon,
+  .ui-button.md.icon {
+    padding: 0;
+    aspect-ratio: 1;
   }
 
   .ui-button:disabled,

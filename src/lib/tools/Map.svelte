@@ -1,6 +1,8 @@
 <script>
   import Button from "$lib/ui/Button.svelte";
   import Card from "$lib/ui/Card.svelte";
+  import Stat from "$lib/ui/Stat.svelte";
+  import { t } from "$lib/i18n";
 
   const MAP_URL =
     "https://umap.openstreetmap.fr/en/map/czech_places_435461?scaleControl=false&miniMap=false&scrollWheelZoom=false&zoomControl=true&allowEdit=false&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=undefined&captionBar=false";
@@ -8,255 +10,155 @@
   let embedLoaded = $state(false);
   let topologySummary = $state(null);
   let topologyLoading = $state(false);
-  let topologyError = $state("");
-
-  function loadEmbed() {
-    embedLoaded = true;
-  }
+  let topologyError = $state(false);
 
   async function loadTopologySummary() {
     if (topologyLoading || topologySummary) return;
 
     topologyLoading = true;
-    topologyError = "";
+    topologyError = false;
 
     try {
       const module = await import("$lib/store/model.json");
       const topology = module.default;
       const collections = Object.entries(topology.objects ?? {});
-      const geometryCount = collections.reduce(
-        (total, [, collection]) => total + (collection.geometries?.length ?? 0),
-        0
-      );
 
       topologySummary = {
         collections: collections.length,
-        geometries: geometryCount,
+        geometries: collections.reduce((total, [, collection]) => total + (collection.geometries?.length ?? 0), 0),
         arcs: topology.arcs?.length ?? 0,
       };
-    } catch (error) {
-      topologyError = error.message || "Unable to load topology data.";
+    } catch {
+      topologyError = true;
     } finally {
       topologyLoading = false;
     }
   }
 </script>
 
-
-<section class="tool-root">
-
-  <div class="layout">
-    <Card class="map-card" variant="panel" padding="none">
-      <div class="map-shell">
-        {#if embedLoaded}
-          <iframe
-            title="Czech places map"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-            src={MAP_URL}
-          ></iframe>
-        {:else}
-          <div class="map-placeholder">
-            <div>
-              <p class="eyebrow">External Map</p>
-              <h2>Czech Places</h2>
-            </div>
-            <div class="map-actions">
-              <Button onclick={loadEmbed}>Load Map</Button>
-              <Button variant="outline" href={MAP_URL} target="_blank">Open Full Map</Button>
-            </div>
-          </div>
-        {/if}
-      </div>
-    </Card>
-
-    <aside class="sidebar">
-      <Card class="info-card" variant="panel">
-        <div>
-          <p class="eyebrow">Local Data</p>
-          <h2>Topology Model</h2>
+<div class="map-tool">
+  <Card class="map-card" variant="panel" padding="none">
+    {#if embedLoaded}
+      <iframe
+        title={$t("map_title")}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+        src={MAP_URL}
+      ></iframe>
+    {:else}
+      <div class="map-placeholder">
+        <div class="intro">
+          <p class="ui-eyebrow">{$t("map_source")}</p>
+          <p class="lead">{$t("map_title")}</p>
+          <p class="ui-muted">{$t("map_privacy")}</p>
         </div>
+        <div class="actions">
+          <Button onclick={() => (embedLoaded = true)}>{$t("map_load")}</Button>
+          <Button variant="outline" href={MAP_URL} target="_blank">{$t("map_open_full")}</Button>
+        </div>
+      </div>
+    {/if}
+  </Card>
 
+  <aside class="side">
+    <Card variant="panel" eyebrow={$t("map_local_data")} title={$t("map_topology")}>
+      <div class="side-body">
         {#if topologySummary}
-          <dl class="stats">
-            <div>
-              <dt>Collections</dt>
-              <dd>{topologySummary.collections}</dd>
-            </div>
-            <div>
-              <dt>Geometries</dt>
-              <dd>{topologySummary.geometries}</dd>
-            </div>
-            <div>
-              <dt>Arcs</dt>
-              <dd>{topologySummary.arcs}</dd>
-            </div>
-          </dl>
+          <div class="stats">
+            <Stat label={$t("map_collections")} value={topologySummary.collections} />
+            <Stat label={$t("map_geometries")} value={topologySummary.geometries} />
+            <Stat label={$t("map_arcs")} value={topologySummary.arcs} />
+          </div>
         {:else}
-          <p class="muted">Deferred until requested.</p>
+          <p class="ui-muted">{$t("map_deferred")}</p>
         {/if}
 
         {#if topologyError}
-          <p class="error">{topologyError}</p>
+          <p class="ui-error">{$t("map_load_error")}</p>
         {/if}
 
-        <Button variant="outline" disabled={topologyLoading || topologySummary} onclick={loadTopologySummary}>
-          {topologyLoading ? "Loading..." : topologySummary ? "Loaded" : "Load Summary"}
+        <Button variant="outline" size="sm" disabled={topologyLoading || Boolean(topologySummary)} onclick={loadTopologySummary}>
+          {topologyLoading ? $t("tool_working") : topologySummary ? $t("tool_loaded") : $t("map_load_summary")}
         </Button>
-      </Card>
-
-      <Card class="info-card" variant="panel">
-        <div>
-          <p class="eyebrow">Renderer</p>
-          <h2>D3 Experiment</h2>
-        </div>
-        <p class="muted">Disabled: missing renderer libraries.</p>
-      </Card>
-    </aside>
-  </div>
-</section>
+      </div>
+    </Card>
+  </aside>
+</div>
 
 <style>
-  .tool-root {
+  /* the map takes the whole height of the popup body, the summary sits beside it */
+  .map-tool {
     display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem);
     gap: 1rem;
+    min-height: min(100%, 52rem);
   }
 
-  .layout {
+  .map-tool :global(.map-card) {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
-    gap: 1rem;
-    align-items: start;
-  }
-
-  :global(.map-card),
-  :global(.info-card) {
-    min-width: 0;
-  }
-
-  .map-shell {
-    position: relative;
-    min-height: clamp(24rem, 64vh, 46rem);
+    min-height: 24rem;
     overflow: hidden;
-    border-radius: var(--radius);
-    background:
-      linear-gradient(90deg, color-mix(in srgb, hsl(var(--primary)) 14%, transparent) 1px, transparent 1px),
-      linear-gradient(color-mix(in srgb, hsl(var(--primary)) 12%, transparent) 1px, transparent 1px),
-      color-mix(in srgb, var(--component-background) 88%, hsl(var(--primary)) 12%);
-    background-size: 42px 42px;
   }
 
   iframe {
-    width: 100%;
-    height: clamp(24rem, 64vh, 46rem);
-    border: 0;
     display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 24rem;
+    border: 0;
   }
 
+  /* grid paper standing in for the map until it is loaded */
   .map-placeholder {
-    min-height: inherit;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 1rem;
     padding: clamp(1rem, 3vw, 2rem);
-    color: var(--component-foreground);
-    background: linear-gradient(
-      135deg,
-      transparent 0 48%,
-      color-mix(in srgb, hsl(var(--accent)) 28%, transparent) 48% 52%,
-      transparent 52%
-    );
+    background:
+      linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px),
+      linear-gradient(var(--border-subtle) 1px, transparent 1px);
+    background-size: 42px 42px;
   }
 
-  .map-actions {
+  .intro {
+    display: grid;
+    gap: 0.3rem;
+    max-width: 30rem;
+  }
+
+  .lead {
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+    font-weight: 700;
+  }
+
+  .actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
     gap: 0.5rem;
   }
 
-  .sidebar,
-  :global(.info-card) {
+  .side-body {
     display: grid;
-    gap: 1rem;
-  }
-
-  h2,
-  p,
-  dl {
-    margin: 0;
-  }
-
-  h2 {
-    font-size: clamp(1.35rem, 2vw, 2rem);
-    letter-spacing: 0;
-  }
-
-  .eyebrow {
-    color: hsl(var(--primary));
-    font-size: var(--font-size-1);
-    font-weight: 750;
-    text-transform: uppercase;
-  }
-
-  .muted {
-    color: color-mix(in srgb, var(--component-foreground) 68%, transparent);
-    line-height: 1.55;
-  }
-
-  .error {
-    color: hsl(var(--destructive));
+    gap: 0.75rem;
+    justify-items: start;
   }
 
   .stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.5rem;
+    width: 100%;
   }
 
-  .stats div {
-    display: grid;
-    gap: 0.25rem;
-    padding: 0.75rem;
-    border-radius: calc(var(--radius) - 0.2rem);
-    background: color-mix(in srgb, var(--component-foreground) 6%, transparent);
-  }
-
-  dt {
-    color: color-mix(in srgb, var(--component-foreground) 58%, transparent);
-    font-size: var(--font-size-0);
-  }
-
-  dd {
+  p {
     margin: 0;
-    font-size: var(--font-size-4);
-    font-weight: 750;
   }
 
   @media (max-width: 920px) {
-    .tool-root {
-      padding: 1rem;
-    }
-
-    .layout {
-      grid-template-columns: 1fr;
-    }
-
-    .map-placeholder {
-      align-items: flex-start;
-      flex-direction: column;
-      justify-content: flex-end;
-    }
-
-    .map-actions {
-      justify-content: flex-start;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .stats {
+    .map-tool {
       grid-template-columns: 1fr;
     }
   }

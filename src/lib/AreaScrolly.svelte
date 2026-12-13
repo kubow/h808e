@@ -7,7 +7,8 @@
   import { page } from "$app/state";
   import CategoryPanel from "$lib/CategoryPanel.svelte";
   import Icon from "$lib/tools/Icon.svelte";
-  import { toolsForCode } from "$lib/tools";
+  import { TOOLS, toolsForCode } from "$lib/tools";
+  import { link, nameOf, t } from "$lib/i18n";
 
   /**
    * Scroll-driven tour of the main areas. One polygon morphs between
@@ -62,7 +63,7 @@
     event?.preventDefault();
     if (!popupOpen) returnFocus = document.activeElement;
     loading = next;
-    const path = app ? `/${next}/${app}` : `/${next}`;
+    const path = $link(app ? `/${next}/${app}` : `/${next}`);
     opened.push({ from: bare(page.url.pathname), to: path });
     goto(`${path}/`, { noScroll: true, keepFocus: true });
   }
@@ -71,10 +72,10 @@
 
   /** One level up: tool -> its text, topic -> its section -> the area. */
   function closeTop() {
-    const target = tool ? `/${code}` : topic ? `/${section.code}` : `/${areas[active]?.code ?? ""}`;
+    const target = $link(tool ? `/${code}` : topic ? `/${section.code}` : `/${areas[active]?.code ?? ""}`);
     const last = opened.at(-1);
-    // walk back when the previous entry is the parent (or the plain index, which shows the same tour)
-    if (last && last.to === bare(page.url.pathname) && (last.from === target || (!topic && !tool && last.from === "/"))) {
+    // walk back when the previous entry is the parent (or the plain index /cz/, which shows the same tour)
+    if (last && last.to === bare(page.url.pathname) && (last.from === target || (!topic && !tool && last.from === bare($link("/"))))) {
       opened.pop();
       walkingBack = true;
       history.back();
@@ -248,8 +249,9 @@
   }
 
   function onKey(event) {
-    const t = event.target;
-    if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement) return;
+    if (event.defaultPrevented) return; // a tool in the popup already used the key
+    const target = event.target;
+    if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
     if (popupOpen) {
       // the record detail of ItemList handles its own Escape first
       if (event.key === "Escape" && !document.querySelector(".detail-layer")) closeTop();
@@ -318,9 +320,8 @@
         <header class="head" bind:clientHeight={headHeight}>
           {#each areas as area, index (area.code)}
             <div class="head-item group" class:on={index === active} inert={index !== active}>
-              <p class="kicker">{area.code} · {area.theme.label}</p>
-              <h2><a href={area.href}>{area.name}</a> <span class="en">{area.nameEn}</span></h2>
-              {#if area.intro}<p class="intro">{@html area.intro}</p>{/if}
+              <h2><a href={$link(area.href)}><span class="area-code">{area.code}</span> · {$nameOf(area)}</a></h2>
+              {#if area.intro}<p class="intro" lang={area.introLang === "en" ? "en" : "cs"}>{@html area.intro}</p>{/if}
             </div>
           {/each}
         </header>
@@ -370,11 +371,11 @@
                   class="wedge-label"
                   class:picked={slot.section.code === pickedCode}
                   class:loading={loading === slot.section.code}
-                  href={slot.section.href}
+                  href={$link(slot.section.href)}
                   onclick={(event) => openCode(slot.section.code, event)}
                   style={`left:${slot.lx}px; top:${slot.ly}px;`}>
                   <span class="wl-code">{slot.section.code}{slot.section.element ? ` · ${slot.section.element}` : ""}</span>
-                  <span class="wl-name">{slot.section.name}</span>
+                  <span class="wl-name">{$nameOf(slot.section)}</span>
                 </a>
                 {#if !mobile && slot.section.topics.length}
                   <ul
@@ -384,14 +385,14 @@
                     style={`left:${slot.tx}px; top:${slot.ty}px; --dx:${slot.dx}; --dy:${slot.dy};`}
                   >
                     {#each slot.section.topics as topic (topic.code)}
-                      <li><a href={topic.href} class:loading={loading === topic.code} onclick={(event) => openCode(topic.code, event)} title={`${topic.code} ${topic.nameEn || topic.name}`}>{topic.name}{#each toolsForCode(topic.code) as item (item.app)}<span class="chip-tool" title={item.name}><Icon name={item.app} size={13} /></span>{/each}</a></li>
+                      <li><a href={$link(topic.href)} class:loading={loading === topic.code} onclick={(event) => openCode(topic.code, event)} title={`${topic.code} ${$nameOf(topic)}`}>{$nameOf(topic)}{#each toolsForCode(topic.code) as item (item.app)}<span class="chip-tool" title={$t(item.key, null, item.name)}><Icon name={item.app} size={13} /></span>{/each}</a></li>
                     {/each}
                   </ul>
                 {/if}
               {:else}
-                <span class="wedge-label free" style={`left:${slot.lx}px; top:${slot.ly}px;`} title="Volné místo ve struktuře">
+                <span class="wedge-label free" style={`left:${slot.lx}px; top:${slot.ly}px;`} title={$t("free_slot_title")}>
                   <span class="wl-code">{slot.freeCode}</span>
-                  <span class="wl-name">volné</span>
+                  <span class="wl-name">{$t("free_slot")}</span>
                 </span>
               {/if}
             {/each}
@@ -401,9 +402,9 @@
             <div class="mobile-list group" class:on={index === active} inert={index !== active} style={`top:${geo.cy + geo.R + 16}px;`}>
               {#each area.sections as section (section.code)}
                 <p>
-                  <a class="ml-section" href={section.href} onclick={(event) => openCode(section.code, event)}>{section.code} {section.name}</a>
+                  <a class="ml-section" href={$link(section.href)} onclick={(event) => openCode(section.code, event)}>{section.code} {$nameOf(section)}</a>
                   {#each section.topics as topic (topic.code)}
-                    <a class="ml-topic" href={topic.href} onclick={(event) => openCode(topic.code, event)}>{topic.name}</a>
+                    <a class="ml-topic" href={$link(topic.href)} onclick={(event) => openCode(topic.code, event)}>{$nameOf(topic)}</a>
                   {/each}
                 </p>
               {/each}
@@ -413,7 +414,7 @@
 
         {#if active < areas.length - 1}
           <button type="button" class="next" onclick={() => goTo(active + 1)}>
-            ↓ {areas[active + 1].code} {areas[active + 1].name}
+            ↓ {areas[active + 1].code} {$nameOf(areas[active + 1])}
           </button>
         {/if}
       </div>
@@ -424,7 +425,7 @@
     <button
       type="button"
       class="scrim"
-      aria-label="Zavřít"
+      aria-label={$t("close")}
       tabindex="-1"
       onclick={closeTop}
       transition:fade={{ duration: reducedMotion ? 0 : 300 }}
@@ -438,9 +439,10 @@
         data={topic ?? section}
         {tool}
         crumbs={[
-          area && { code: area.code, name: area.name, href: area.href },
-          { code: section.code, name: section.entry.area_cz, href: `/${section.code}` },
-          topic && { code: topic.code, name: topic.entry.area_cz, href: `/${topic.code}` },
+          area && { code: area.code, name: $nameOf(area), href: $link(area.href) },
+          { code: section.code, name: $nameOf(section.entry), href: $link(`/${section.code}`) },
+          topic && { code: topic.code, name: $nameOf(topic.entry), href: $link(`/${topic.code}`) },
+          tool && TOOLS[tool] && { code: `${code}/${tool}`, name: TOOLS[tool].name, href: $link(`/${code}/${tool}/`), tool },
         ].filter(Boolean)}
         theme={area?.theme ?? current.theme}
         {loading}
@@ -450,17 +452,17 @@
     </div>
   {/if}
 
-  <nav class="rail" aria-label="Hlavní oblasti" inert={popupOpen}>
+  <nav class="rail" aria-label={$t("main_areas")} inert={popupOpen}>
     {#each areas as area, index (area.code)}
       <button
         type="button"
         class:on={index === active}
         aria-current={index === active ? "step" : undefined}
-        aria-label={`${area.code} ${area.name}`}
+        aria-label={`${area.code} ${$nameOf(area)}`}
         onclick={() => goTo(index)}
         style={`--accent:${area.theme.accent}; --primary:${area.theme.primary};`}
       >
-        <span class="rail-name">{area.name}</span>
+        <span class="rail-name">{$nameOf(area)}</span>
         <span class="rail-num">{area.code[0]}</span>
       </button>
     {/each}
@@ -558,12 +560,10 @@
     grid-area: 1 / 1;
   }
 
-  .kicker {
-    margin: 0;
-    font-size: var(--font-size-0);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    opacity: 0.7;
+
+  .area-code {
+    opacity: 0.6;
+    font-variant-numeric: tabular-nums;
   }
 
   h2 {
@@ -581,13 +581,6 @@
     text-decoration: underline;
   }
 
-  .en {
-    font-size: 0.45em;
-    font-weight: 400;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    opacity: 0.6;
-  }
 
   .intro {
     max-width: 52rem;

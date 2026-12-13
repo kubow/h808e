@@ -1,6 +1,7 @@
 <script>
   import { getMoonData } from "$lib/moonPhase.js";
   import { toolHref } from "$lib/tools";
+  import { link, t } from "$lib/i18n";
 
   let date = new Date();
 
@@ -11,14 +12,14 @@
 
   const moon = getMoonData(date);
 
-  const details = [
-    moon.name,
-    `${moon.isWaxing ? "Waxing" : "Waning"} phase`,
-    `Illumination ${roundTo(moon.illumination)}%`,
-    `Lunar age ${roundTo(moon.lunarAge, 2)} days`,
-    `Cycle position ${moon.phaseIndex + 1}/8`,
-    `Next phase in about ${roundTo(moon.daysUntilNext, 1)} days`,
-  ];
+  let details = $derived([
+    $t(`moon_phase_${moon.phaseIndex}`),
+    $t(moon.isWaxing ? "moon_waxing_phase" : "moon_waning_phase"),
+    $t("moon_illumination", { n: roundTo(moon.illumination) }),
+    $t("moon_age", { n: roundTo(moon.lunarAge, 2) }),
+    $t("moon_cycle", { n: moon.phaseIndex + 1 }),
+    $t("moon_next", { n: roundTo(moon.daysUntilNext, 1) }),
+  ]);
 </script>
 
 <svelte:head></svelte:head>
@@ -27,8 +28,8 @@
   <div class="moonWrapper">
     <a
       class="moonDisplay"
-      href={toolHref("astro")}
-      aria-label="Open astronomy tool"
+      href={$link(toolHref("astro"))}
+      aria-label={$t("moon_open")}
       style={`--moon-mask: url("${moon.image}")`}
     >
       <span class="moonTip">
@@ -51,8 +52,6 @@
 
   section {
     overflow: visible;
-    min-width: 10%;
-    width: 3.5rem;
   }
 
   .moonWrapper {
@@ -62,11 +61,15 @@
     width: 100%;
   }
 
+  /* same chip as the clock next to it: height, frame and background */
   .moonDisplay {
     position: relative;
-    display: block;
-    width: 100%;
-    min-height: 50px;
+    width: var(--header-chip-height);
+    height: var(--header-chip-height);
+    box-sizing: border-box;
+    border: 1px solid color-mix(in srgb, var(--menu-foreground) 14%, transparent);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--menu-background) 88%, black);
     color: var(--menu-foreground);
     text-decoration: none;
     cursor: pointer;
@@ -75,7 +78,7 @@
   .moonDisplay::before {
     content: "";
     display: block;
-    width: 2.35rem;
+    width: 1.5rem;
     aspect-ratio: 1;
     background: currentColor;
     -webkit-mask: var(--moon-mask) center / contain no-repeat;

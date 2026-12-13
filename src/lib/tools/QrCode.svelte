@@ -1,6 +1,9 @@
 <script>
   import Button from "$lib/ui/Button.svelte";
   import Card from "$lib/ui/Card.svelte";
+  import Field from "$lib/ui/Field.svelte";
+  import Stat from "$lib/ui/Stat.svelte";
+  import { t } from "$lib/i18n";
 
   const QR_VERSIONS = [
     null,
@@ -21,19 +24,20 @@
   };
 
   const types = [
-    { id: "text", label: "Text" },
-    { id: "url", label: "URL" },
-    { id: "email", label: "Email" },
-    { id: "tel", label: "Phone Number" },
-    { id: "sms", label: "SMS" },
-    { id: "wifi", label: "WiFi Network" },
+    { id: "text", label: "qr_type_text" },
+    { id: "url", label: "qr_type_url" },
+    { id: "email", label: "qr_type_email" },
+    { id: "tel", label: "qr_type_tel" },
+    { id: "sms", label: "qr_type_sms" },
+    { id: "wifi", label: "qr_type_wifi" },
   ];
 
   let type = $state("text");
   let size = $state(256);
   let foreground = $state("#000000");
   let background = $state("#FFFFFF");
-  let message = $state("");
+  /** translation key of the message shown when there is no QR code */
+  let errorKey = $state("");
   let qr = $state(null);
 
   let fields = $state({
@@ -93,17 +97,17 @@
 
     if (!payload) {
       qr = null;
-      message = "Fill in the required fields.";
+      errorKey = "qr_error_required";
       return;
     }
 
     try {
       const encoded = encodeQr(payload);
       qr = encoded;
-      message = `${encoded.byteLength} bytes, version ${encoded.version}, ${encoded.size} modules`;
+      errorKey = "";
     } catch (error) {
       qr = null;
-      message = error.message;
+      errorKey = error.message;
     }
   }
 
@@ -145,13 +149,13 @@
     const config = QR_VERSIONS.find((entry) => entry && canFitBytes(entry, bytes.length));
 
     if (!config) {
-      throw new Error("Content is too long for this compact generator. Keep it under about 100 bytes.");
+      throw new Error("qr_error_too_long");
     }
 
     const dataCodewords = makeDataCodewords(bytes, config.dataCodewords, config.version);
     const finalCodewords = addErrorCorrection(dataCodewords, config);
     if (finalCodewords.length !== config.totalCodewords) {
-      throw new Error("QR code generation failed.");
+      throw new Error("qr_error_failed");
     }
     const modules = buildMatrix(finalCodewords, config);
 
@@ -421,104 +425,89 @@
   });
 </script>
 
-
-<section class="tool-root">
-
-  <div class="layout">
-    <Card class="controls" variant="panel">
-      <div class="field">
-        <label for="qr-type">QR Code Type</label>
-        <select id="qr-type" bind:value={type}>
-          {#each types as option}
-            <option value={option.id}>{option.label}</option>
-          {/each}
-        </select>
-      </div>
-
-      {#if type === "text"}
-        <div class="field">
-          <label for="qr-text">Text</label>
-          <textarea id="qr-text" rows="5" value={fields.text} oninput={(event) => updateField("text", event)}></textarea>
-        </div>
-      {:else if type === "url"}
-        <div class="field">
-          <label for="qr-url">URL</label>
-          <input id="qr-url" type="url" value={fields.url} oninput={(event) => updateField("url", event)} />
-        </div>
-      {:else if type === "email"}
-        <div class="field">
-          <label for="qr-email">Email</label>
-          <input id="qr-email" type="email" value={fields.email} oninput={(event) => updateField("email", event)} />
-        </div>
-        <div class="field">
-          <label for="qr-subject">Subject</label>
-          <input id="qr-subject" value={fields.subject} oninput={(event) => updateField("subject", event)} />
-        </div>
-      {:else if type === "tel"}
-        <div class="field">
-          <label for="qr-tel">Phone Number</label>
-          <input id="qr-tel" type="tel" value={fields.tel} oninput={(event) => updateField("tel", event)} />
-        </div>
-      {:else if type === "sms"}
-        <div class="field">
-          <label for="qr-sms-phone">Phone Number</label>
-          <input id="qr-sms-phone" type="tel" value={fields.smsPhone} oninput={(event) => updateField("smsPhone", event)} />
-        </div>
-        <div class="field">
-          <label for="qr-sms-message">Message</label>
-          <input id="qr-sms-message" value={fields.smsMessage} oninput={(event) => updateField("smsMessage", event)} />
-        </div>
-      {:else if type === "wifi"}
-        <div class="field">
-          <label for="qr-ssid">Network Name</label>
-          <input id="qr-ssid" value={fields.ssid} oninput={(event) => updateField("ssid", event)} />
-        </div>
-        <div class="field">
-          <label for="qr-password">Password</label>
-          <input id="qr-password" type="password" value={fields.password} oninput={(event) => updateField("password", event)} />
-        </div>
-        <div class="field">
-          <label for="qr-encryption">Encryption</label>
-          <select id="qr-encryption" value={fields.encryption} oninput={(event) => updateField("encryption", event)}>
-            <option value="WPA">WPA/WPA2</option>
-            <option value="WEP">WEP</option>
-            <option value="nopass">No Password</option>
+<div class="qr-tool">
+  <div class="controls">
+    <Card variant="panel" title={$t("qr_content")}>
+      <div class="stack">
+        <Field label={$t("qr_type")}>
+          <select bind:value={type}>
+            {#each types as option}
+              <option value={option.id}>{$t(option.label)}</option>
+            {/each}
           </select>
-        </div>
-      {/if}
+        </Field>
 
-      <div class="settings">
-        <div class="field">
-          <label for="qr-size">Size</label>
-          <select id="qr-size" bind:value={size}>
-            <option value={128}>Small</option>
-            <option value={256}>Medium</option>
-            <option value={512}>Large</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="qr-foreground">Foreground</label>
-          <input id="qr-foreground" type="color" bind:value={foreground} />
-        </div>
-        <div class="field">
-          <label for="qr-background">Background</label>
-          <input id="qr-background" type="color" bind:value={background} />
-        </div>
-      </div>
-
-      <div class="actions">
-        <Button onclick={generateQr}>Generate</Button>
-        <Button variant="outline" disabled={!qr} onclick={downloadPng}>Download PNG</Button>
+        {#if type === "text"}
+          <Field label={$t("qr_field_text")}>
+            <textarea rows="5" value={fields.text} oninput={(event) => updateField("text", event)}></textarea>
+          </Field>
+        {:else if type === "url"}
+          <Field label={$t("qr_field_url")}>
+            <input type="url" value={fields.url} oninput={(event) => updateField("url", event)} />
+          </Field>
+        {:else if type === "email"}
+          <Field label={$t("qr_field_email")}>
+            <input type="email" value={fields.email} oninput={(event) => updateField("email", event)} />
+          </Field>
+          <Field label={$t("qr_field_subject")}>
+            <input value={fields.subject} oninput={(event) => updateField("subject", event)} />
+          </Field>
+        {:else if type === "tel"}
+          <Field label={$t("qr_field_phone")}>
+            <input type="tel" value={fields.tel} oninput={(event) => updateField("tel", event)} />
+          </Field>
+        {:else if type === "sms"}
+          <Field label={$t("qr_field_phone")}>
+            <input type="tel" value={fields.smsPhone} oninput={(event) => updateField("smsPhone", event)} />
+          </Field>
+          <Field label={$t("qr_field_message")}>
+            <input value={fields.smsMessage} oninput={(event) => updateField("smsMessage", event)} />
+          </Field>
+        {:else if type === "wifi"}
+          <Field label={$t("qr_field_ssid")}>
+            <input value={fields.ssid} oninput={(event) => updateField("ssid", event)} />
+          </Field>
+          <Field label={$t("qr_field_password")}>
+            <input type="password" value={fields.password} oninput={(event) => updateField("password", event)} />
+          </Field>
+          <Field label={$t("qr_field_encryption")}>
+            <select value={fields.encryption} oninput={(event) => updateField("encryption", event)}>
+              <option value="WPA">WPA/WPA2</option>
+              <option value="WEP">WEP</option>
+              <option value="nopass">{$t("qr_encryption_none")}</option>
+            </select>
+          </Field>
+        {/if}
       </div>
     </Card>
 
-    <Card class="preview" variant="panel">
-      <div class="qr-frame" style={`--qr-size: ${size}px; --qr-foreground: ${foreground}; --qr-background: ${background};`}>
+    <Card variant="panel" title={$t("qr_appearance")}>
+      <div class="settings">
+        <Field label={$t("qr_size")}>
+          <select bind:value={size}>
+            <option value={128}>{$t("qr_size_small")}</option>
+            <option value={256}>{$t("qr_size_medium")}</option>
+            <option value={512}>{$t("qr_size_large")}</option>
+          </select>
+        </Field>
+        <Field label={$t("qr_foreground")}>
+          <input type="color" bind:value={foreground} />
+        </Field>
+        <Field label={$t("qr_background")}>
+          <input type="color" bind:value={background} />
+        </Field>
+      </div>
+    </Card>
+  </div>
+
+  <Card class="qr-preview" variant="panel" title={$t("qr_preview")}>
+    <div class="preview-body">
+      <div class="qr-frame" class:has-code={qr} style={`--qr-size: ${size}px; --qr-background: ${background};`}>
         {#if qr}
           <svg
             viewBox={`0 0 ${qr.size + 8} ${qr.size + 8}`}
             role="img"
-            aria-label="Generated QR code"
+            aria-label={$t("qr_generated_alt")}
             shape-rendering="crispEdges"
           >
             <rect width={qr.size + 8} height={qr.size + 8} fill={background}></rect>
@@ -531,90 +520,82 @@
             {/each}
           </svg>
         {:else}
-          <div class="empty-preview">No QR code</div>
+          <div class="empty-preview ui-muted">{$t("qr_empty")}</div>
         {/if}
       </div>
 
-      <p class:error={!qr}>{message}</p>
-    </Card>
-  </div>
-</section>
+      {#if qr}
+        <div class="stats">
+          <Stat label={$t("qr_stat_bytes")} value={qr.byteLength} />
+          <Stat label={$t("qr_stat_version")} value={qr.version} />
+          <Stat label={$t("qr_stat_modules")} value={`${qr.size} × ${qr.size}`} />
+        </div>
+      {:else if errorKey}
+        <p class="ui-error">{$t(errorKey)}</p>
+      {/if}
+
+      <div class="actions">
+        <Button onclick={generateQr}>{$t("qr_generate")}</Button>
+        <Button variant="outline" disabled={!qr} onclick={downloadPng}>{$t("qr_download_png")}</Button>
+      </div>
+    </div>
+  </Card>
+</div>
 
 <style>
-  .tool-root {
+  /* controls on the left, the code itself takes the rest of the popup */
+  .qr-tool {
     display: grid;
-    gap: 1rem;
-  }
-
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(18rem, 28rem) minmax(0, 1fr);
+    grid-template-columns: minmax(18rem, 26rem) minmax(0, 1fr);
     gap: 1rem;
     align-items: start;
+    min-height: 100%;
   }
 
-  :global(.controls),
-  :global(.preview) {
+  .controls,
+  .stack {
     display: grid;
     gap: 1rem;
   }
 
-  .field {
-    display: grid;
-    gap: 0.4rem;
-  }
-
-  label {
-    font-size: var(--font-size-1);
-    color: color-mix(in srgb, var(--component-foreground) 68%, transparent);
-  }
-
-  input,
-  select,
-  textarea {
-    width: 100%;
-    border: 1px solid var(--border-subtle);
-    border-radius: calc(var(--radius) - 0.15rem);
-    padding: 0.75rem;
-    color: var(--component-foreground);
-    background: hsl(var(--card));
-  }
-
-  textarea {
-    resize: vertical;
-    min-height: 8rem;
-  }
-
-  input[type="color"] {
-    min-height: 2.85rem;
-    padding: 0.25rem;
+  .stack {
+    gap: 0.75rem;
   }
 
   .settings {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) auto auto;
     gap: 0.75rem;
+    align-items: end;
   }
 
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+  .qr-tool :global(.qr-preview) {
+    align-self: stretch;
   }
 
+  .preview-body {
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+    align-content: center;
+    min-height: calc(100% - 2.5rem);
+  }
+
+  /* a QR needs contrast, so the frame keeps the chosen (usually light) background */
   .qr-frame {
     width: min(100%, calc(var(--qr-size) + 2rem));
     display: grid;
     place-items: center;
-    justify-self: center;
     padding: 1rem;
     border-radius: var(--radius);
-    background:
-      linear-gradient(135deg, rgb(255 255 255 / 0.22), rgb(0 0 0 / 0.06)),
-      var(--qr-background);
+    background: var(--ui-field);
     box-shadow:
       inset 0 0 0 1px var(--border-subtle),
-      0 18px 36px rgb(15 23 42 / 0.14);
+      var(--ui-shadow);
+  }
+
+  .qr-frame.has-code {
+    background: var(--qr-background);
   }
 
   svg,
@@ -624,35 +605,32 @@
     aspect-ratio: 1;
   }
 
-  svg {
-    background: var(--qr-background);
-  }
-
   .empty-preview {
     display: grid;
     place-items: center;
-    color: color-mix(in srgb, var(--component-foreground) 64%, transparent);
-    background: color-mix(in srgb, var(--component-foreground) 7%, transparent);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    width: min(100%, 28rem);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
   }
 
   p {
     margin: 0;
     text-align: center;
-    font-size: var(--font-size-1);
-    color: color-mix(in srgb, var(--component-foreground) 70%, transparent);
   }
 
-  p.error {
-    color: hsl(var(--destructive));
-  }
-
-  @media (max-width: 820px) {
-    .tool-root {
-      padding: 1rem;
-    }
-
-    .layout,
-    .settings {
+  @media (max-width: 920px) {
+    .qr-tool {
       grid-template-columns: 1fr;
     }
   }

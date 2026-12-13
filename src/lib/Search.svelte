@@ -1,4 +1,5 @@
 <script>
+  import { link } from "$lib/i18n";
   import { onMount } from "svelte";
   import enc from "$lib/store/enc.json";
   import { buildCategoryHref } from "$lib/h808";
@@ -96,7 +97,7 @@
     {#if showResults}
       <div class="search-results">
         {#each results as result}
-          <a class="search-result" href={result.href} onclick={handleSelect}>
+          <a class="search-result" href={$link(result.href)} onclick={handleSelect}>
             <span class="result-code">{result.code}</span>
             <span class="result-copy">
               <strong>{result.title}</strong>

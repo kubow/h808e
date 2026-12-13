@@ -3,13 +3,16 @@
   import { untrack } from "svelte";
   import { base } from "$app/paths";
   import "dygraphs/dist/dygraph.css";
+  import Button from "$lib/ui/Button.svelte";
+  import Card from "$lib/ui/Card.svelte";
+  import { link, t } from "$lib/i18n";
 
   const series = [
-    { id: "jup_lon", label: "Jupiter", color: "#f7b267" },
-    { id: "sat_lon", label: "Saturn", color: "#f4845f" },
-    { id: "urn_lon", label: "Uranus", color: "#6fd6ff" },
-    { id: "npt_lon", label: "Neptune", color: "#5b6ee1" },
-    { id: "plt_lon", label: "Pluto", color: "#c86bfa" },
+    { id: "jup_lon", key: "planet_jupiter", color: "#f7b267" },
+    { id: "sat_lon", key: "planet_saturn", color: "#f4845f" },
+    { id: "urn_lon", key: "planet_uranus", color: "#6fd6ff" },
+    { id: "npt_lon", key: "planet_neptune", color: "#5b6ee1" },
+    { id: "plt_lon", key: "planet_pluto", color: "#c86bfa" },
   ];
 
   const LONG_RANGE_DATASETS = [
@@ -66,8 +69,8 @@
         dateWindow: untrack(() => dateWindow),
         legend: "follow",
         labelsSeparateLines: true,
-        xlabel: "Year",
-        ylabel: "Geocentric longitude (°)",
+        xlabel: untrack(() => $t("astro_axis_year")),
+        ylabel: untrack(() => $t("astro_axis_longitude")),
       });
     })();
 
@@ -84,119 +87,73 @@
   }
 </script>
 
-
-<section class="tool-root">
-
-  <p class="note">
-    Historical planet longitude data from precomputed datasets. For live
-    positions computed right now instead, see the <a href={toolHref("planets")}>planets tool</a>.
-  </p>
-
-  <section class="panel">
-    <div class="panel-head">
-      <div>
-        <h2>Long-range explorer</h2>
-        <p>
-          20,000 years of monthly longitude data across four datasets, with a
-          Dygraphs range selector for scrubbing and zooming. Pick a range and
-          the planets to plot.
-        </p>
-      </div>
-      <div class="series-switcher">
+<div class="astro-tool">
+  <Card variant="panel" padding="md" class="chart-card">
+    <div class="controls">
+      <div class="group" role="group" aria-label={$t("astro_range")}>
         {#each PRESET_RANGES as preset}
-          <button
-            type="button"
-            class:active={selectedDataset === preset.dataset && dateWindow === preset.window}
+          <Button
+            variant="secondary"
+            size="sm"
+            pressed={selectedDataset === preset.dataset && dateWindow === preset.window}
             onclick={() => selectPreset(preset)}
-          >
-            {preset.label}
-          </button>
+          >{preset.label}</Button>
         {/each}
         {#each LONG_RANGE_DATASETS as dataset}
-          <button
-            type="button"
-            class:active={selectedDataset === dataset.id && !dateWindow}
+          <Button
+            variant="secondary"
+            size="sm"
+            pressed={selectedDataset === dataset.id && !dateWindow}
             onclick={() => selectDataset(dataset.id)}
-          >
-            {dataset.label}
-          </button>
+          >{dataset.label}</Button>
+        {/each}
+      </div>
+
+      <div class="group" role="group" aria-label={$t("astro_series")}>
+        {#each series as option, index}
+          <Button variant="outline" size="sm" pressed={dygraphVisible[index]} onclick={() => toggleDygraphSeries(index)}>
+            <span class="swatch" style={`--swatch: ${option.color}`}></span>
+            {$t(option.key)}
+          </Button>
         {/each}
       </div>
     </div>
 
-    <div class="series-switcher">
-      {#each series as option, index}
-        <button
-          type="button"
-          class:active={dygraphVisible[index]}
-          style={`--swatch: ${option.color}`}
-          onclick={() => toggleDygraphSeries(index)}
-        >
-          <span class="swatch"></span>
-          {option.label}
-        </button>
-      {/each}
-    </div>
-
+    <!-- Dygraphs draws dark text on a light plot, so the plot keeps a light frame -->
     <div class="dygraph-frame"><div class="dygraph-shell" bind:this={dygraphChart}></div></div>
+  </Card>
 
-    <p class="hint">
-      Source: `static/data/planets/{LONG_RANGE_DATASETS.find((d) => d.id === selectedDataset)?.file}`,
-      a ~2.5MB CSV derived from the matching 30MB JSON via `npm run data:planets:csv`
-      - fetched by Dygraphs directly, never bundled or imported.
-    </p>
-  </section>
-</section>
+  <p class="ui-muted">
+    {$t("astro_note")}
+    <a href={$link(toolHref("planets"))}>{$t("astro_see_planets")}</a>
+  </p>
+</div>
 
 <style>
-  .tool-root {
+  .astro-tool {
     display: grid;
-    gap: 1rem;
+    grid-template-rows: 1fr auto;
+    gap: 0.75rem;
+    min-height: min(100%, 48rem);
   }
 
-  .panel {
+  .astro-tool :global(.chart-card) {
     display: grid;
-    gap: 1rem;
-    padding: 1.25rem;
-    border-radius: var(--radius);
-    color: var(--component-foreground);
-    background: var(--component-background);
-    box-shadow: inset 0 0 0 1px var(--border-subtle);
+    grid-template-rows: auto 1fr;
+    gap: 0.75rem;
   }
 
-  h2,
-  p {
-    margin: 0;
-  }
-
-  .panel-head {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .series-switcher {
+  .controls {
     display: flex;
-    gap: 0.5rem;
     flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
   }
 
-  .series-switcher button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    border: 0;
-    border-radius: var(--radius);
-    padding: 0.55rem 0.9rem;
-    color: var(--component-foreground);
-    background: color-mix(in srgb, var(--component-foreground) 8%, transparent);
-    cursor: pointer;
-    font: inherit;
-    opacity: 0.5;
-  }
-
-  .series-switcher button.active {
-    background: color-mix(in srgb, var(--menu-background) 18%, transparent);
-    opacity: 1;
+  .group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
   }
 
   .swatch {
@@ -207,31 +164,16 @@
     background: var(--swatch);
   }
 
-  /* Dygraphs wants a padding-free chart div, so the frame carries it */
   .dygraph-frame {
+    min-height: 24rem;
     padding: 1rem;
-    border-radius: var(--radius);
-    background: hsl(var(--card));
+    border-radius: calc(var(--radius) - 0.15rem);
+    color: rgb(15 23 42);
+    background: rgb(255 255 255 / 0.92);
   }
 
   .dygraph-shell {
+    height: 100%;
     min-height: 22rem;
   }
-
-  .hint {
-    margin: 0;
-    font-size: 0.8rem;
-    opacity: 0.64;
-  }
-
-  .note {
-    padding: 0 0.2rem;
-    font-size: 0.9rem;
-    opacity: 0.8;
-  }
-
-  .note a {
-    color: inherit;
-  }
-
 </style>

@@ -1,4 +1,5 @@
 <script>
+  import { link } from "$lib/i18n";
   import CategoryBackground from "$lib/CategoryBackground.svelte";
 
   let { items = [], compact = false } = $props();
@@ -6,7 +7,7 @@
 
 <section class="catalog" class:compact>
   {#each items as item}
-    <a class="card" href={item.href}>
+    <a class="card" href={$link(item.href)}>
       <div class="visual">
         <CategoryBackground
           code={item.code}

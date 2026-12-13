@@ -5,6 +5,7 @@
   import { headerSearchQuery } from "$lib/stores";
   import { TOOLS, toolsForCode } from "$lib/tools";
   import Icon from "$lib/tools/Icon.svelte";
+  import { link, locale, nameOf, t } from "$lib/i18n";
 
   /**
    * The one popup over the area tour, showing a 2nd level section or a
@@ -13,7 +14,7 @@
    * only the active (last) item carries its code.
    * @type {{
    *   data: any,
-   *   crumbs: Array<{ code: string, name: string, href: string }>,
+   *   crumbs: Array<{ code: string, name: string, href: string, tool?: string }>,
    *   theme: any,
    *   tool?: string,
    *   loading?: string,
@@ -65,11 +66,16 @@
 
   onMount(() => closeButton?.focus({ preventScroll: true }));
 
+  /** the article with its internal links (/NNN, /NNN/app/) in the reader language */
+  let html = $derived(
+    (data.html ?? "").replace(/href="(\/\d{3}(?:[/#][^"]*)?)"/g, (_, path) => `href="${$link(path)}"`)
+  );
+
   /** Internal /NNN links inside the markdown open in the popups too. */
   function onBodyClick(event) {
-    const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
-    // /NNN, /NNN#anchor or a tool address /NNN/app/
-    const match = link?.getAttribute("href")?.match(/^\/(\d{3})(?:\/([a-z-]+))?\/?(?:#.*)?$/);
+    const anchor = event.target instanceof Element ? event.target.closest("a[href]") : null;
+    // /cz/NNN, /cz/NNN#anchor or a tool address /cz/NNN/app/ (see `html` above)
+    const match = anchor?.getAttribute("href")?.match(/^\/(?:cz|en)\/(\d{3})(?:\/([a-z-]+))?\/?(?:#.*)?$/);
     if (!match || (match[2] && !TOOLS[match[2]])) return;
     onopen(match[1], event, match[2] ?? "");
   }
@@ -80,14 +86,16 @@
   role="dialog"
   aria-modal="true"
   aria-labelledby="panel-title"
-  style={`--surface:${theme.surface}; --primary:${theme.primary}; --accent:${theme.accent}; --glow:${theme.glow};`}
+  style={`--area-surface:${theme.surface}; --area-primary:${theme.primary}; --area-accent:${theme.accent}; --area-glow:${theme.glow};`}
 >
   <header class="panel-head">
     <h3 id="panel-title" class="crumbs">
       {#each crumbs as crumb, index (crumb.code)}
         {#if index > 0}<span class="sep" aria-hidden="true">|</span>{/if}
         {#if index < crumbs.length - 1}
-          <a href={crumb.href} onclick={(event) => onopen(crumb.code, event)}>{crumb.name}</a>
+          <a href={crumb.href} onclick={(event) => onopen(crumb.code, event)}>{#if crumb.code === data.code && activeTool}<span class="code">{crumb.code}</span>&nbsp;{/if}{crumb.name}</a>
+        {:else if crumb.tool}
+          <span class="current" aria-current="page"><span class="code crumb-icon"><Icon name={crumb.tool} size={20} /></span> {$t(TOOLS[crumb.tool]?.key ?? "", null, crumb.name)}</span>
         {:else}
           <span class="current" aria-current="page"><span class="code">{crumb.code}</span> {crumb.name}</span>
         {/if}
@@ -95,36 +103,37 @@
     </h3>
     <div class="actions">
       {#if switchable}
-        <div class="views" role="toolbar" aria-label="Zobrazení">
+        <div class="views" role="toolbar" aria-label={$t("view_switch", null, "Zobrazení")}>
           {#if data.html || data.children.length}
-            <button type="button" class:on={shown === "text"} aria-pressed={shown === "text"} title="Text" onclick={() => showLocal("text")}><Icon name="text" /></button>
+            <button type="button" class:on={shown === "text"} aria-pressed={shown === "text"} title={$t("view_text", null, "Text")} aria-label={$t("view_text", null, "Text")} onclick={() => showLocal("text")}><Icon name="text" /></button>
           {/if}
           {#if hasList}
-            <button type="button" class="wide" class:on={shown === "list"} aria-pressed={shown === "list"} title={`Seznam (${items.length})`} onclick={() => showLocal("list")}>
+            <button type="button" class="wide" class:on={shown === "list"} aria-pressed={shown === "list"} title={`${$t("view_list", null, "Seznam")} (${items.length})`} onclick={() => showLocal("list")}>
               <Icon name="list" /> <small>{items.length}</small>
             </button>
           {/if}
           {#each tools as item (item.app)}
             <a
-              href={`/${data.code}/${item.app}/`}
+              href={$link(`/${data.code}/${item.app}/`)}
               class:on={tool === item.app}
               aria-current={tool === item.app ? "page" : undefined}
-              title={item.name}
+              title={$t(item.key, null, item.name)}
+              aria-label={$t(item.key, null, item.name)}
               onclick={(event) => onopen(data.code, event, item.app)}
             ><Icon name={item.app} /></a>
           {/each}
         </div>
       {/if}
-      <button type="button" class="close" bind:this={closeButton} onclick={onclose} aria-label="Zavřít">×</button>
+      <button type="button" class="close" bind:this={closeButton} onclick={onclose} aria-label={$t("close", null, "Zavřít")} title={$t("close", null, "Zavřít")}>×</button>
     </div>
   </header>
 
   <div class="panel-body">
     {#if activeTool}
-      <p class="list-meta tool-name"><Icon name={activeTool.app} size={16} /> {activeTool.name}</p>
-      <div class="tool-surface">
+      <!-- the tool's name is the last crumb of the header; the tool itself fills the body -->
+      <div class="tool-stage">
         {#await activeTool.load()}
-          <p class="empty">Načítám nástroj…</p>
+          <p class="empty">{$t("tool_loading", null, "Načítám nástroj…")}</p>
         {:then module}
           {#key activeTool.app}
             <module.default />
@@ -133,45 +142,46 @@
       </div>
     {:else}
     {#if data.children.length}
-      <nav class="topics" aria-label="Témata">
+      <nav class="topics" aria-label={$t("topics")}>
         {#each data.children as child (child.code)}
           <a
-            href={child.href}
+            href={$link(child.href)}
             class:loading={loading === child.code}
             onclick={(event) => onopen(child.code, event)}
           >
-            <span class="t-code">{child.code}{#each toolsForCode(child.code) as item (item.app)}<span class="t-tool" title={item.name}><Icon name={item.app} size={14} /></span>{/each}</span>
-            <span class="t-name">{child.area_cz}</span>
+            <span class="t-code">{child.code}{#each toolsForCode(child.code) as item (item.app)}<span class="t-tool" title={$t(item.key, null, item.name)}><Icon name={item.app} size={14} /></span>{/each}</span>
+            <span class="t-name">{$nameOf(child)}</span>
           </a>
         {/each}
       </nav>
     {/if}
 
     {#if shown === "text" && data.html}
+      {#if $locale !== "cz" && data.htmlLang === "cz"}<p class="list-meta">{$t("article_czech_only")}</p>{/if}
       <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-      <article class="markdown" onclick={onBodyClick}>{@html data.html}</article>
+      <article class="markdown" lang={data.htmlLang === "en" ? "en" : "cs"} onclick={onBodyClick}>{@html html}</article>
     {:else if hasList}
       {#if data.code === "547"}
-        <div class="tabs inline" aria-label="Přehledy míst">
-          <button type="button" class:on={!localitiesOpen} aria-pressed={!localitiesOpen} onclick={() => (localitiesOpen = false)}>Státy</button>
-          <button type="button" class:on={localitiesOpen} aria-pressed={localitiesOpen} onclick={() => (localitiesOpen = true)}>České obce</button>
+        <div class="tabs inline" aria-label={$t("places_overviews")}>
+          <button type="button" class:on={!localitiesOpen} aria-pressed={!localitiesOpen} onclick={() => (localitiesOpen = false)}>{$t("places_countries")}</button>
+          <button type="button" class:on={localitiesOpen} aria-pressed={localitiesOpen} onclick={() => (localitiesOpen = true)}>{$t("places_cz_municipalities")}</button>
         </div>
       {/if}
       {#if data.code === "547" && localitiesOpen}
         <div class="list"><LocalityDirectory /></div>
       {:else}
         <p class="list-meta">
-          {data.datasets.map((d) => d.title).join(" / ")} · {shownItems.length} záznamů
-          {#if searchTerm}· filtr „{$headerSearchQuery}“{/if}
+          {data.datasets.map((d) => d.title).join(" / ")} · {$t("records_count", { n: shownItems.length })}
+          {#if searchTerm}· {$t("filter_by", { q: $headerSearchQuery })}{/if}
         </p>
         {#if shownItems.length}
           <div class="list"><ItemList data_set={shownItems} /></div>
         {:else}
-          <p class="empty">Nic neodpovídá hledání, zkuste obecnější výraz.</p>
+          <p class="empty">{$t("no_match")}</p>
         {/if}
       {/if}
     {:else if !data.children.length}
-      <p class="empty">Pro tuto kategorii zatím není obsah.</p>
+      <p class="empty">{$t("no_content")}</p>
     {/if}
     {/if}
   </div>
@@ -185,10 +195,10 @@
     overflow: hidden;
     color: white;
     background:
-      radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--glow) 60%, transparent), transparent 55%),
-      color-mix(in srgb, var(--surface) 62%, rgb(0 0 0 / 0.35));
+      radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--area-glow) 60%, transparent), transparent 55%),
+      color-mix(in srgb, var(--area-surface) 62%, rgb(0 0 0 / 0.35));
     box-shadow:
-      inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--area-accent) 35%, transparent),
       0 24px 60px rgb(0 0 0 / 0.45);
     backdrop-filter: blur(10px);
     transition:
@@ -197,11 +207,12 @@
       opacity 350ms ease;
   }
 
-  /* centred over the tour, the shape stays visible around and through it */
+  /* Centred over the tour and filling most of it; the app header stays above and a
+     margin of the tour stays visible around the panel, so the place is never lost. */
   .panel {
     inset: 0;
-    width: min(60rem, 100% - 3rem);
-    height: min(46rem, 100% - 3rem);
+    width: min(84rem, 100% - 4rem);
+    height: calc(100% - 2.5rem);
     margin: auto;
     border-radius: 1.25rem;
   }
@@ -250,29 +261,45 @@
 
   .views .on {
     color: white;
-    background: color-mix(in srgb, var(--primary) 75%, transparent);
-    box-shadow: 0 0 0 1px var(--accent);
+    background: color-mix(in srgb, var(--area-primary) 75%, transparent);
+    box-shadow: 0 0 0 1px var(--area-accent);
   }
 
-  .tool-name {
-    display: flex;
-    gap: 0.4rem;
-    align-items: center;
+
+  .crumb-icon {
+    display: inline-flex;
+    vertical-align: -3px;
   }
 
   .t-tool {
     display: inline-flex;
     vertical-align: -2px;
     margin-left: 0.35rem;
-    color: color-mix(in srgb, var(--accent) 70%, white);
+    color: color-mix(in srgb, var(--area-accent) 70%, white);
   }
 
-  /* tools keep the regular light component look of the site */
-  .tool-surface {
-    padding: 1rem;
-    border-radius: 0.9rem;
+  /* Tools sit right on the themed glass of the popup: the ui/ components and the
+     tools read these roles (src/app.css), so nothing inside needs its own colours. */
+  .tool-stage {
+    --component-background: rgb(255 255 255 / 0.07);
+    --component-foreground: white;
+    --border-subtle: rgb(255 255 255 / 0.16);
+    --menu-background: var(--area-primary);
+    --menu-foreground: white;
+    --link-color: color-mix(in srgb, var(--area-accent) 55%, white);
+    --link-hover-color: white;
+    --ui-action: color-mix(in srgb, var(--area-primary) 80%, white 20%);
+    --ui-action-foreground: white;
+    --ui-highlight: var(--area-accent);
+    --ui-highlight-foreground: rgb(15 23 42);
+    --ui-field: rgb(0 0 0 / 0.24);
+    --ui-ring: color-mix(in srgb, var(--area-accent) 70%, transparent);
+    --ui-danger: #fca5a5;
+    --ui-eyebrow: color-mix(in srgb, var(--area-accent) 70%, white);
+    --ui-shadow: 0 0 0 transparent;
+    display: grid;
+    min-height: 100%;
     color: var(--component-foreground);
-    background: var(--component-background);
   }
 
   .tabs.inline {
@@ -318,7 +345,7 @@
   }
 
   .code {
-    color: color-mix(in srgb, var(--accent) 65%, white);
+    color: color-mix(in srgb, var(--area-accent) 65%, white);
     font-variant-numeric: tabular-nums;
   }
 
@@ -345,7 +372,7 @@
   }
 
   .actions > button:hover {
-    background: color-mix(in srgb, var(--primary) 70%, transparent);
+    background: color-mix(in srgb, var(--area-primary) 70%, transparent);
   }
 
   .tabs {
@@ -400,8 +427,8 @@
 
   .topics a:hover,
   .topics a:focus-visible {
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--primary) 45%, transparent);
+    border-color: var(--area-accent);
+    background: color-mix(in srgb, var(--area-primary) 45%, transparent);
   }
 
   .topics a.loading {
@@ -410,7 +437,7 @@
 
   @keyframes pulse {
     to {
-      background: color-mix(in srgb, var(--primary) 60%, transparent);
+      background: color-mix(in srgb, var(--area-primary) 60%, transparent);
     }
   }
 
@@ -442,7 +469,7 @@
   }
 
   .markdown :global(a) {
-    color: color-mix(in srgb, var(--accent) 55%, white);
+    color: color-mix(in srgb, var(--area-accent) 55%, white);
   }
 
   .markdown :global(table) {
@@ -479,12 +506,11 @@
     color: var(--component-foreground);
   }
 
-  /* mobile: both levels become bottom sheets */
   /* mobile: bottom sheet */
   :global(.mobile) .panel {
     inset: auto 0 0;
     width: auto;
-    height: 82%;
+    height: calc(100% - 1rem);
     margin: 0;
     border-radius: 1.25rem 1.25rem 0 0;
   }

@@ -1,6 +1,9 @@
 <script>
   let {
     children,
+    /** optional heading of the card; `eyebrow` is the small line above it */
+    title = "",
+    eyebrow = "",
     as = "section",
     variant = "surface",
     padding = "md",
@@ -25,6 +28,12 @@
 </script>
 
 <svelte:element this={as} {...rest} class={classes}>
+  {#if title || eyebrow}
+    <header class="ui-card-head">
+      {#if eyebrow}<p class="ui-eyebrow">{eyebrow}</p>{/if}
+      {#if title}<h4>{title}</h4>{/if}
+    </header>
+  {/if}
   {@render children?.()}
 </svelte:element>
 
@@ -35,6 +44,21 @@
     color: var(--component-foreground);
     background: var(--component-background);
     box-shadow: inset 0 0 0 1px var(--border-subtle);
+  }
+
+  .ui-card-head {
+    display: grid;
+    gap: 0.15rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .ui-card-head h4 {
+    margin: 0;
+  }
+
+  .ui-card-head h4 {
+    font-size: var(--font-size-3);
+    line-height: 1.25;
   }
 
   .ui-card.padding-none {
@@ -52,7 +76,7 @@
   .ui-card.surface {
     box-shadow:
       inset 0 0 0 1px var(--border-subtle),
-      0 18px 40px rgba(15, 23, 42, 0.14);
+      var(--ui-shadow);
   }
 
   .ui-card.panel {
@@ -94,7 +118,7 @@
   }
 
   .ui-card.interactive:focus-visible {
-    outline: 3px solid hsl(var(--ring) / 0.48);
+    outline: 3px solid var(--ui-ring);
     outline-offset: 3px;
   }
 </style>
